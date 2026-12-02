@@ -31,7 +31,21 @@ npm run android:sync && npm run android:build   # → dist/highland-tactics.apk
 
 ## Releases
 
-Every release carries the binaries of all platforms, built from GameForgeJS.Demos `master`:
+**The rule: every change that affects the game ships as a release with its binaries.** Nothing
+reaches players as source only.
+
+- **Game and engine changes** (GameForgeJS.Demos `examples/highland-tactics-3d`, GameForgeJS `src`):
+  the Game sync workflow checks them every 30 minutes. When either moved since `game.lock.json`, it
+  bumps the patch version, records the two commits, tags `vX.Y.Z`, runs the release for that tag and
+  rebuilds highlandtactics.com/play from the same game commit. Run it by hand (Actions → Game sync)
+  to release at once.
+- **App changes in this repository** (`src-tauri`, `android`, `ios`, `capacitor.config.json`, the
+  build scripts): bump the version in the same pull request. CI fails the pull request otherwise, and
+  merging the bump releases it.
+- **Site-only changes** (`site/`) deploy the site and need no release.
+
+Every release carries the binaries of all platforms, built from the game and engine commits in
+`game.lock.json`:
 
 - **Windows:** NSIS installer and MSI.
 - **Linux:** .deb and AppImage.
@@ -52,7 +66,9 @@ any of the seven is missing. Each binary is stamped with the release's version (
    exists, its commit is built and the binaries are attached to its release, so a release created on
    github.com, which holds only the source archives, gets its binaries this way.
 
-Don't create the release on github.com first: if you do, run the workflow with its tag (way 3).
+Don't create the release on github.com first: a release made there holds only the source archives
+(that is what happened to v0.5.1). If one exists, run the workflow with its tag (way 3) to attach the
+binaries.
 `npm run release:check` (also run by CI) fails when the manifests disagree on the version.
 
 Secrets the workflows use:
