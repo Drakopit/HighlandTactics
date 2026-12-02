@@ -50,6 +50,18 @@ jobs:
       - name: Build the game into site/play
         working-directory: HighlandTactics
         run: node scripts/build-web.mjs --out site/play
+      # The Downloads buttons link straight to the newest release's files (prereleases included),
+      # read from site/release.json; the browser asks GitHub's API only if that file is missing.
+      # release.yml runs this workflow again once a release's binaries are uploaded.
+      - name: Record the newest release for the Downloads buttons
+        working-directory: HighlandTactics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=5" \
+            --jq '[.[] | select(.draft | not) | select(.assets | length > 0)][0] | if . then {tag_name, assets: [.assets[] | {name, browser_download_url}]} else null end' \
+            > site/release.json || echo 'null' > site/release.json
+          cat site/release.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: HighlandTactics/site }

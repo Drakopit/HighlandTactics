@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-title="guidepage.meta.title" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide · Highland Tactics</title>
+  <meta name="description" data-i18n-attr="content:guidepage.lead" content="Your first steps, the controls, how battles work and how far a hero can grow. The game has the same guide in its menu [H].">
+  <meta property="og:title" content="Guide · Highland Tactics">
+  <meta property="og:image" content="../assets/screenshot-battle.jpg">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js" defer></script>
+  <script src="../guide.js" defer></script>
+  <script src="../i18n.js" defer></script>
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
+      <img src="../assets/icon.png" alt="" width="32" height="32">
+      <span>HIGHLAND <small>TACTICS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="../" data-i18n="nav.overview">Game</a>
+      <a href="../guide/" aria-current="page" data-i18n="nav.guide">Guide</a>
+      <a href="../classes/" data-i18n="nav.classes">Classes</a>
+      <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+      <a href="../lore/" data-i18n="nav.lore">Lore</a>
+      <a href="../updates/" data-i18n="nav.updates">Updates</a>
+      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    </nav>
+    <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+      <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
+      <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+  </header>
+
+  <main id="top">
+    <section class="band page-head">
+      <div class="wrap">
+        <h1 data-i18n="guidepage.title">How to play</h1>
+        <p class="lead" data-i18n="guidepage.lead">Your first steps, the controls, how battles work and how far a hero can grow. The game has the same guide in its menu [H].</p>
+        <nav class="zone-jump" aria-label="Guide">
+          <a href="#start" data-i18n="guide.start.title">First steps</a>
+          <a href="#controls" data-i18n="guide.controls.title">Controls</a>
+          <a href="#conditions" data-i18n="guide.conditions.title">Battle conditions</a>
+          <a href="#progress" data-i18n="guide.progress.title">Levels and milestones</a>
+          <a href="#quests" data-i18n="guide.quests.title">Quests</a>
+          <a href="#crypt" data-i18n="guide.crypt.title">The Sunken Crypt and its Echo depths</a>
+          <a href="#faq" data-i18n="guide.faq.title">Questions</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="start" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="guide.start.title">First steps</h2>
+        <ol class="eras" data-guide-start></ol>
+      </div>
+    </section>
+
+    <section id="controls" class="band">
+      <div class="wrap">
+        <h2 data-i18n="guide.controls.title">Controls</h2>
+        <div class="cards" data-guide-controls></div>
+      </div>
+    </section>
+
+    <section id="conditions" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="guide.conditions.title">Battle conditions</h2>
+        <p class="lead" data-i18n="guide.conditions.text">Skills leave marks on the units they hit. The icons over a unit show which.</p>
+        <dl class="conditions" data-guide-conditions></dl>
+      </div>
+    </section>
+
+    <section id="progress" class="band">
+      <div class="wrap two">
+        <div>
+          <h2 data-i18n="guide.progress.title">Levels and milestones</h2>
+          <p data-i18n="guide.progress.text">Heroes grow to level 30. Every level gives 1 skill point, 5 attribute points and 6 HP; past level 10 each level costs more experience, and enemies grow tougher too. Reaching these levels pays a reward once:</p>
+          <table class="table" data-guide-milestones></table>
+        </div>
+        <div>
+          <h2 data-i18n="classes.mastery.title">Skill mastery</h2>
+          <p data-i18n="classes.mastery.text">A calling's seven skills are usually learned by level 8. After that, a skill point spent on a learned skill raises its rank: rank 2 from level 12, rank 3 from level 20. Each rank adds 15% power, 4 healing and 3 shield to an active skill; a passive adds its bonus again.</p>
+          <p><a class="more" href="../classes/" data-i18n="more.classes">Every skill of every calling →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quests" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="guide.quests.title">Quests</h2>
+        <p class="lead" data-i18n="guide.quests.text">The people of Hearthvale and the Crypt Keeper ask for help. Speak to them [F]: whoever has work for you talks first. The Codex [J] opens on your quest journal, with each objective's progress and the reward.</p>
+        <div class="cards" data-guide-chapters></div>
+      </div>
+    </section>
+
+    <section id="crypt" class="band">
+      <div class="wrap">
+        <h2 data-i18n="guide.crypt.title">The Sunken Crypt and its Echo depths</h2>
+        <p class="lead" data-i18n="guide.crypt.text">Below the Sunken Ruins, Ysolde the Crypt Keeper guards a stair. Each depth is four halls fought in a row, ending with a boss whose first defeat pays its own item. Deeper depths replay the halls stronger, as the Echo remembers them.</p>
+        <div class="table-scroll"><table class="table" data-guide-depths></table></div>
+        <p><a class="more" href="../worlds/#sunken-ruins" data-i18n="more.worlds">Explore every zone →</a></p>
+      </div>
+    </section>
+
+    <section id="faq" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="guide.faq.title">Questions</h2>
+        <div class="faq" data-guide-faq></div>
+        <div class="actions">
+          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
+          <a class="button" href="../#downloads" data-i18n="hero.download">Download</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+  </footer>
+</body>
+</html>

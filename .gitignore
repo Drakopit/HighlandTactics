@@ -6,3 +6,5 @@ src-tauri/gen/
 android/
 ios/
 site/play/
+
+site/release.json

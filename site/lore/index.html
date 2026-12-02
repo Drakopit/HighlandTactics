@@ -20,12 +20,16 @@
       <img src="../assets/icon.png" alt="" width="32" height="32">
       <span>HIGHLAND <small>TACTICS</small></span>
     </a>
-    <nav aria-label="Sections">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" aria-label="Sections">
       <a href="../" data-i18n="nav.overview">Game</a>
-      <a href="./" aria-current="page" data-i18n="nav.lore">Lore</a>
+      <a href="../guide/" data-i18n="nav.guide">Guide</a>
+      <a href="../classes/" data-i18n="nav.classes">Classes</a>
       <a href="../worlds/" data-i18n="nav.world">Worlds</a>
-      <a href="../#classes" data-i18n="nav.classes">Classes</a>
-      <a href="../#news" data-i18n="nav.news">News</a>
+      <a href="../lore/" aria-current="page" data-i18n="nav.lore">Lore</a>
+      <a href="../updates/" data-i18n="nav.updates">Updates</a>
       <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
     </nav>
     <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
