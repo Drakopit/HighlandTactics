@@ -1,27 +1,88 @@
 name: Release
 
-# A tag like v0.5.0 builds every platform from the game on GameForgeJS.Demos master and publishes
-# a GitHub release with the installers. `workflow_dispatch` builds the same artifacts without a
-# release (for checking a build before tagging).
+# Builds every platform (Windows NSIS + MSI, Linux deb + AppImage, macOS dmg, Android APK, iOS
+# unsigned ipa) from the game on GameForgeJS.Demos master and attaches them all to a GitHub release.
+# A release is published by any of:
+#   - pushing a tag vX.Y.Z (`npm run release -- X.Y.Z` bumps every manifest, tags and pushes);
+#   - merging a version bump of package.json into main: the tag vX.Y.Z is created for it;
+#   - running the workflow by hand with a tag: builds that tag and attaches the binaries to its
+#     release, also one created on github.com (which holds only the source archives).
+# Every binary is stamped with the release's version, and publishing fails unless all seven kinds
+# are there. Run by hand without a tag, it only builds (to check before releasing).
 on:
   push:
     tags: ['v*']
+    branches: [main]
+    paths: [package.json]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish or complete (e.g. v0.5.2). Empty: build only.'
+        required: false
+        default: ''
 
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref }}
+  cancel-in-progress: false
+
 env:
   NODE_VERSION: 22
+  # version.mjs edits the checkout in the workspace, wherever the script itself comes from.
+  VERSION_ROOT: ${{ github.workspace }}
 
 jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.pick.outputs.tag }}
+      ref: ${{ steps.pick.outputs.ref }}
+      version: ${{ steps.pick.outputs.version }}
+      build: ${{ steps.pick.outputs.build }}
+      publish: ${{ steps.pick.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}' }
+      - id: pick
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          tag=''; ref="$GITHUB_SHA"; build=true; publish=false
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"; publish=true
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            # A version bump merged into main: release it, unless that tag exists already.
+            tag="v$(node scripts/version.mjs)"; publish=true
+            if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+              echo "$tag already exists: nothing to release."; build=false; publish=false
+            fi
+          elif [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"; publish=true
+            case "$tag" in v*) ;; *) tag="v$tag" ;; esac
+            # An existing tag builds its own commit; a new one is created on this commit.
+            if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then ref="refs/tags/$tag"; fi
+          fi
+          if [ -n "$tag" ]; then
+            version=$(node --input-type=module -e "import { Normalize } from './scripts/version.mjs'; console.log(Normalize(process.argv[1]))" "$tag")
+          else
+            version=$(node scripts/version.mjs)
+          fi
+          echo "tag=$tag ref=$ref version=$version build=$build publish=$publish"
+          { echo "tag=$tag"; echo "ref=$ref"; echo "version=$version"; echo "build=$build"; echo "publish=$publish"; } >> "$GITHUB_OUTPUT"
+
   web:
     name: Web build (player)
+    needs: version
+    if: needs.version.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       # Sibling layout, as on a developer machine: the game's config finds the engine at ../GameForgeJS.
       - uses: actions/checkout@v4
-        with: { path: HighlandTactics }
+        with: { path: HighlandTactics, ref: '${{ needs.version.outputs.ref }}' }
       - uses: actions/checkout@v4
         with: { repository: Drakopit/GameForgeJS, path: GameForgeJS }
       - uses: actions/checkout@v4
@@ -41,7 +102,7 @@ jobs:
 
   desktop:
     name: Desktop (${{ matrix.name }})
-    needs: web
+    needs: [version, web]
     strategy:
       fail-fast: false
       matrix:
@@ -52,6 +113,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ needs.version.outputs.ref }}' }
+      # The version script from this workflow's commit: an older tag being re-released may lack it.
+      - uses: actions/checkout@v4
+        with: { path: .release-tools, sparse-checkout: scripts/version.mjs, sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v4
         with: { name: app, path: app }
       - uses: actions/setup-node@v4
@@ -66,6 +131,8 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: npm ci
       - run: npx tauri icon assets/icon.png -o src-tauri/icons
+      - name: Stamp the version
+        run: node .release-tools/scripts/version.mjs set ${{ needs.version.outputs.version }}
       - name: Build
         run: npx tauri build --bundles ${{ matrix.bundles }} ${{ matrix.args }}
       - uses: actions/upload-artifact@v4
@@ -81,10 +148,14 @@ jobs:
 
   android:
     name: Android
-    needs: web
+    needs: [version, web]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ needs.version.outputs.ref }}' }
+      # The version script from this workflow's commit: an older tag being re-released may lack it.
+      - uses: actions/checkout@v4
+        with: { path: .release-tools, sparse-checkout: scripts/version.mjs, sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v4
         with: { name: app, path: app }
       - uses: actions/setup-node@v4
@@ -98,6 +169,8 @@ jobs:
           npx tauri icon assets/icon.png -o icons-out
           cp -r icons-out/android/* android/app/src/main/res/
           npx cap sync android
+      - name: Stamp the version (versionName and versionCode)
+        run: node .release-tools/scripts/version.mjs set ${{ needs.version.outputs.version }}
       - name: Keystore (release signing, when the secrets exist)
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -116,10 +189,14 @@ jobs:
 
   ios:
     name: iOS (unsigned)
-    needs: web
+    needs: [version, web]
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ needs.version.outputs.ref }}' }
+      # The version script from this workflow's commit: an older tag being re-released may lack it.
+      - uses: actions/checkout@v4
+        with: { path: .release-tools, sparse-checkout: scripts/version.mjs, sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v4
         with: { name: app, path: app }
       - uses: actions/setup-node@v4
@@ -134,9 +211,12 @@ jobs:
       # No Apple signing identity yet: an unsigned device build, packaged as an .ipa to sign later.
       # cap add ios makes a CocoaPods project: build the workspace, which brings in the Capacitor pods.
       - name: Build (unsigned)
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$(node .release-tools/scripts/version.mjs code "$VERSION")" build
           mkdir -p Payload dist
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
           zip -qr dist/highland-tactics-unsigned.ipa Payload
@@ -145,19 +225,36 @@ jobs:
 
   release:
     name: Publish release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [desktop, android, ios]
+    if: needs.version.outputs.publish == 'true'
+    needs: [version, desktop, android, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with: { path: artifacts }
-      - name: Create the release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Collect the binaries (all seven kinds, or fail)
         run: |
           mkdir upload
           find artifacts -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.deb' -o -name '*.AppImage' -o -name '*.dmg' -o -name '*.apk' -o -name '*.ipa' \) -exec cp {} upload/ \;
           ls -la upload
-          gh release create "$GITHUB_REF_NAME" upload/* --repo "$GITHUB_REPOSITORY" --title "Highland Tactics $GITHUB_REF_NAME" --generate-notes --prerelease
+          missing=''
+          for kind in exe msi deb AppImage dmg apk ipa; do ls upload/*."$kind" >/dev/null 2>&1 || missing="$missing $kind"; done
+          if [ -n "$missing" ]; then echo "::error::Missing binaries:$missing"; exit 1; fi
+      # A release made on github.com (or by an earlier run) already exists: attach the binaries to
+      # it, replacing older copies, and make sure it is not a draft. Otherwise create it (and the
+      # tag, when the release comes from a version bump on main).
+      - name: Create or complete the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" upload/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          else
+            gh release create "$TAG" upload/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Highland Tactics $TAG" --generate-notes --prerelease
+          fi
+          echo "Assets of $TAG:"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'

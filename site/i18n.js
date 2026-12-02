@@ -11,6 +11,13 @@ window.HighlandI18n = (function () {
   const dictionaries = {
     en: {
       'meta.title': 'Highland Tactics: a turn-based tale of the shared Highlands',
+      'meta.description': 'Highland Tactics is a free turn-based tactics MMO in your browser. The Ash Legion\'s patrols return: choose a calling, set out from Hearthvale with other heroes and fight grid battles across seven zones. Powered by GameForgeJS & LostDreams.',
+      'meta.og': 'A free turn-based tactics MMO in the shared Highlands. Play in your browser, or download for Windows, Linux, macOS, Android and iOS.',
+      'nav.world': 'World',
+      'world.title': 'The seven zones', 'world.text': 'From Hearthvale the roads climb toward the passes. Every zone has its own patrols, and the packs that survive grow stronger.',
+      'legion.title': 'The Ash Legion',
+      'legion.p1': 'Long ago the Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return from the Ashen Ridge.',
+      'legion.p2': 'Who leads them, and why they came back, no one in Hearthvale can say for certain. Travellers\' tales disagree, and the old accounts of the defeat are incomplete.',
       'nav.lore': 'Lore', 'nav.classes': 'Classes', 'nav.media': 'Media', 'nav.news': 'News', 'nav.downloads': 'Downloads', 'nav.support': 'Support',
       'nav.play': 'Play free', 'nav.home': 'Highland Tactics home', 'nav.language': 'Language',
       'hero.tagline': 'A turn-based tale of the shared Highlands',
@@ -38,6 +45,13 @@ window.HighlandI18n = (function () {
     },
     'pt-BR': {
       'meta.title': 'Highland Tactics: uma saga tática por turnos nas Terras Altas compartilhadas',
+      'meta.description': 'Highland Tactics é um MMO tático por turnos gratuito no navegador. As patrulhas da Legião de Cinzas voltaram: escolha uma vocação, parta de Hearthvale com outros heróis e lute batalhas em grade por sete zonas. Powered by GameForgeJS & LostDreams.',
+      'meta.og': 'Um MMO tático por turnos gratuito nas Terras Altas compartilhadas. Jogue no navegador ou baixe para Windows, Linux, macOS, Android e iOS.',
+      'nav.world': 'Mundo',
+      'world.title': 'As sete zonas', 'world.text': 'De Hearthvale as estradas sobem rumo aos passos. Cada zona tem suas patrulhas, e os bandos que sobrevivem ficam mais fortes.',
+      'legion.title': 'A Legião de Cinzas',
+      'legion.p1': 'Há muito tempo a Legião se partiu contra as muralhas da Cidadela das Terras Altas e se dispersou na névoa. Agora suas patrulhas voltam da Cordilheira Cinzenta.',
+      'legion.p2': 'Quem as lidera, e por que voltaram, ninguém em Hearthvale sabe dizer ao certo. Os relatos dos viajantes divergem, e as antigas crônicas da derrota estão incompletas.',
       'nav.lore': 'História', 'nav.classes': 'Classes', 'nav.media': 'Mídia', 'nav.news': 'Notícias', 'nav.downloads': 'Downloads', 'nav.support': 'Apoie',
       'nav.play': 'Jogar grátis', 'nav.home': 'Início do Highland Tactics', 'nav.language': 'Idioma',
       'hero.tagline': 'Uma saga tática por turnos nas Terras Altas compartilhadas',
