@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-title="lorepage.meta.title" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lore · Highland Tactics</title>
+  <meta name="description" data-i18n-attr="content:lorepage.tagline" content="The Highlands remember. What will you leave behind?">
+  <meta property="og:title" content="Highland Tactics · Lore">
+  <meta property="og:image" content="../assets/screenshot-battle.jpg">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js" defer></script>
+  <script src="../lore.js" defer></script>
+  <script src="../i18n.js" defer></script>
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
+      <img src="../assets/icon.png" alt="" width="32" height="32">
+      <span>HIGHLAND <small>TACTICS</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="../" data-i18n="nav.overview">Game</a>
+      <a href="./" aria-current="page" data-i18n="nav.lore">Lore</a>
+      <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+      <a href="../#classes" data-i18n="nav.classes">Classes</a>
+      <a href="../#news" data-i18n="nav.news">News</a>
+      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    </nav>
+    <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+      <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
+      <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+  </header>
+
+  <main id="top">
+    <section class="band page-head">
+      <div class="wrap">
+        <h1 data-i18n="lore.title">The Highlands remember</h1>
+        <p class="tagline" data-i18n="lorepage.tagline">The Highlands remember. What will you leave behind?</p>
+        <p class="lead" data-i18n="lorepage.intro">Stones, trees and still water here keep what happened in them. Scholars call it the Echo. You are not a chosen hero. You are one of many who set out from Hearthvale, and the Highlands will remember what you all leave behind.</p>
+      </div>
+    </section>
+
+    <section id="eras" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="eras.title">The Five Eras</h2>
+        <p class="lead" data-i18n="eras.text">As the chronicles of Hearthvale tell it.</p>
+        <ol class="eras" data-eras></ol>
+      </div>
+    </section>
+
+    <section id="legion" class="band">
+      <div class="wrap">
+        <article class="faction">
+          <h2 data-i18n="legion.title">The Ash Legion</h2>
+          <p data-i18n="legion.p1">Long ago the Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return from the Ashen Ridge.</p>
+          <p data-i18n="legion.p2">Who leads them, and why they came back, no one in Hearthvale can say for certain.</p>
+          <p data-i18n="legion.p3">What accounts survive are short and oddly alike, as if copied from one another. The chronicles, the old soldiers say, were written by the side that survived.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="principles" class="band dark">
+      <div class="wrap two">
+        <div>
+          <h2 data-i18n="principles.title">Root, Echo and Ash</h2>
+          <p class="lead" data-i18n="principles.text">Scholars name three forces in the Highlands. None of them is good or evil.</p>
+          <div class="cards" data-principles></div>
+        </div>
+        <div>
+          <h2 data-i18n="covenant.title">The Covenant of Three</h2>
+          <p class="lead" data-i18n="covenant.text">The faith of most of the Highlands honours three aspects, and clerics heal in its name.</p>
+          <div class="cards" data-covenant></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="peoples" class="band">
+      <div class="wrap">
+        <h2 data-i18n="peoples.title">The peoples</h2>
+        <p class="lead" data-i18n="peoples.text">Six peoples share the Highlands. None of them is evil by birth.</p>
+        <div class="cards" data-peoples></div>
+      </div>
+    </section>
+
+    <section id="factions" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="factions.title">Factions</h2>
+        <p class="lead" data-i18n="factions.text">No faction rules a whole region, and none is simply right.</p>
+        <div class="cards" data-factions></div>
+      </div>
+    </section>
+
+    <section id="characters" class="band">
+      <div class="wrap">
+        <h2 data-i18n="characters.title">People you will meet</h2>
+        <div class="cards" data-characters></div>
+      </div>
+    </section>
+
+    <section id="questions" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="questions.title">Open questions</h2>
+        <p class="lead" data-i18n="questions.text">What no one in Hearthvale can answer yet.</p>
+        <ul class="questions" data-questions></ul>
+        <div class="actions">
+          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
+          <a class="button" href="../worlds/" data-i18n="more.worlds">Explore every zone →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+  </footer>
+</body>
+</html>

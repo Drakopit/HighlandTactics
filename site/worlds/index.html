@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-title="worldspage.meta.title" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worlds · Highland Tactics</title>
+  <meta name="description" data-i18n-attr="content:worldspage.lead" content="Seven zones, from the last market town to the Citadel walls. The roads open in order as you break the patrols that hold them.">
+  <meta property="og:title" content="Highland Tactics · Worlds">
+  <meta property="og:image" content="../assets/screenshot-battle.jpg">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js" defer></script>
+  <script src="../i18n.js" defer></script>
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
+      <img src="../assets/icon.png" alt="" width="32" height="32">
+      <span>HIGHLAND <small>TACTICS</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="../" data-i18n="nav.overview">Game</a>
+      <a href="../lore/" data-i18n="nav.lore">Lore</a>
+      <a href="./" aria-current="page" data-i18n="nav.world">Worlds</a>
+      <a href="../#classes" data-i18n="nav.classes">Classes</a>
+      <a href="../#news" data-i18n="nav.news">News</a>
+      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    </nav>
+    <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+      <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
+      <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+  </header>
+
+  <main id="top">
+    <section class="band page-head">
+      <div class="wrap">
+        <h1 data-i18n="worldspage.title">The worlds of the Highlands</h1>
+        <p class="lead" data-i18n="worldspage.lead">Seven zones, from the last market town to the Citadel walls. The roads open in order as you break the patrols that hold them.</p>
+        <nav class="zone-jump" aria-label="Zones" data-i18n-attr="aria-label:worlds.jump" data-zone-jump></nav>
+      </div>
+    </section>
+
+    <section class="band dark">
+      <div class="wrap zones" data-zones></div>
+      <div class="wrap">
+        <div class="actions">
+          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
+          <a class="button" href="../lore/" data-i18n="more.lore">Read the full lore →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+  </footer>
+</body>
+</html>
