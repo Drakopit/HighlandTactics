@@ -9,8 +9,8 @@ import vm from 'node:vm';
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const problems = [];
 
-// The pages: the home page, and the Lore and Worlds pages one folder down.
-const Pages = ['index.html', 'lore/index.html', 'worlds/index.html'];
+// The pages: the home page, and the others one folder down.
+const Pages = ['index.html', 'guide/index.html', 'classes/index.html', 'worlds/index.html', 'lore/index.html', 'updates/index.html'];
 const pages = Object.fromEntries(Pages.map(page => [page, existsSync(path.join(site, page)) ? readFileSync(path.join(site, page), 'utf8') : '']));
 
 for (const [page, text] of Object.entries(pages)) {
@@ -21,6 +21,15 @@ for (const [page, text] of Object.entries(pages)) {
     }
     if (!/Powered by <strong>GameForgeJS<\/strong> &amp; <strong>LostDreams<\/strong>/.test(text)) problems.push(`${page}: the "Powered by GameForgeJS & LostDreams" credit is missing`);
     for (const locale of ['en', 'pt-BR']) if (!text.includes(`data-locale="${locale}"`)) problems.push(`${page}: no switch button for ${locale}`);
+    if (!text.includes('data-menu')) problems.push(`${page}: no menu button (the links fold into it on phones)`);
+}
+
+// One navigation: every page links to the same pages, in the same order (checked by their text keys).
+const NavKeys = page => [...(pages[page].match(/<nav id="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/data-i18n="([^"]+)"/g)].map(match => match[1]).join(' ');
+for (const page of Pages) if (pages[page] && NavKeys(page) !== NavKeys('index.html')) problems.push(`${page}: its navigation differs from the home page's (${NavKeys(page) || 'none'})`);
+for (const page of Pages.slice(1)) {
+    const folder = page.split('/')[0];
+    if (pages[page] && !pages[page].includes(`href="../${folder}/" aria-current="page"`)) problems.push(`${page}: its own link in the navigation is not marked aria-current`);
 }
 
 const context = { window: {} };
@@ -32,6 +41,12 @@ else {
     for (const [key, value] of Object.entries(config.links ?? {}))
         if (value && !/^https:\/\//.test(value)) problems.push(`links.${key} is not an https URL: ${value}`);
     if (config.classes?.length !== 4) problems.push('classes: expected the four callings');
+    if (!/^https:\/\/api\.github\.com\//.test(config.releasesApi ?? '')) problems.push('releasesApi: the GitHub releases API URL (Downloads buttons)');
+    for (const calling of config.classes ?? []) {
+        if (calling.skills?.length !== 7) problems.push(`class ${calling.id}: expected its seven skills (Classes page)`);
+        for (const skill of calling.skills ?? [])
+            if (!skill.name || !skill.text || !skill.pt?.name || !skill.pt?.text || !['active', 'passive'].includes(skill.kind)) problems.push(`class ${calling.id}: skill ${skill.name}: kind, and name and text in both languages`);
+    }
     for (const calling of config.classes ?? [])
         if (!calling.name || !calling.text || !/^#[0-9a-f]{6}$/i.test(calling.color)) problems.push(`class ${calling.id}: name, text and a #rrggbb colour`);
     if (!config.downloads?.length) problems.push('downloads: none listed');
@@ -58,12 +73,26 @@ for (const [list, count] of Object.entries(LoreLists)) {
         if (!entry.text || !entry.pt?.text) problems.push(`lore.${list}[${index}]: English and Portuguese text`);
 }
 
+// Guide page data: every entry in both languages.
+const guideContext = { window: {} };
+vm.runInNewContext(readFileSync(path.join(site, 'guide.js'), 'utf8'), guideContext);
+const guide = guideContext.window.HighlandGuide;
+const GuideLists = { start: ['name', 'text'], controls: ['name', 'text'], conditions: ['name', 'text'], milestones: ['text'], chapters: ['name', 'quests'], depths: ['opens', 'reward'], faq: ['name', 'text'] };
+for (const [list, fields] of Object.entries(GuideLists)) {
+    const entries = guide?.[list] ?? [];
+    if (!entries.length) problems.push(`guide.${list}: no entries`);
+    for (const [index, entry] of entries.entries())
+        for (const field of fields) if (!entry[field] || !entry.pt?.[field]) problems.push(`guide.${list}[${index}]: ${field} in English and Portuguese`);
+}
+for (const chapter of guide?.chapters ?? []) if (chapter.quests.length !== chapter.pt?.quests?.length) problems.push(`guide: ${chapter.name}: the Portuguese quest list does not match`);
+
 // Languages: every key the pages use has English and Portuguese text.
 const i18nContext = { window: {}, location: { search: '' }, navigator: { languages: ['en'] }, localStorage: { getItem: () => null, setItem() {} }, document: { addEventListener() {} }, URLSearchParams };
 vm.runInNewContext(readFileSync(path.join(site, 'i18n.js'), 'utf8'), i18nContext);
 const i18n = i18nContext.window.HighlandI18n;
 // Keys site.js uses, and each page's title key.
-const used = new Set(['meta.title', 'factions.goal', 'worlds.dangers', 'worlds.people']);
+const used = new Set(['meta.title', 'factions.goal', 'worlds.dangers', 'worlds.people', 'classes.skills', 'classes.active', 'classes.passive',
+    'guide.level', 'guide.reward', 'guide.crypt.depth', 'guide.crypt.opens', 'guide.crypt.rooms', 'guide.crypt.reward', 'downloads.latest']);
 for (const text of Object.values(pages)) {
     for (const [, key] of text.matchAll(/data-i18n="([^"]+)"/g)) used.add(key);
     for (const [, pairs] of text.matchAll(/data-i18n-attr="([^"]+)"/g)) for (const pair of pairs.split(';')) used.add(pair.split(':')[1]);
@@ -71,12 +100,12 @@ for (const text of Object.values(pages)) {
 }
 for (const key of used) {
     if (i18n.T(key) === key) problems.push(`i18n: no English text for ${key}`);
-    if (i18n.T(key, 'pt-BR') === i18n.T(key, 'en') && !['nav.classes', 'nav.downloads', 'downloads.title', 'newsletter.title'].includes(key)) problems.push(`i18n: no Portuguese text for ${key}`);
+    if (i18n.T(key, 'pt-BR') === i18n.T(key, 'en') && !['nav.classes', 'nav.downloads', 'nav.menu', 'downloads.title', 'newsletter.title', 'classespage.meta.title'].includes(key)) problems.push(`i18n: no Portuguese text for ${key}`);
 }
 for (const calling of config?.classes ?? []) if (!calling.pt?.name || !calling.pt?.text) problems.push(`class ${calling.id}: Portuguese name and text (pt)`);
 
 // Canon: "Highlands" is a name and stays untranslated.
-const copy = [...['i18n.js', 'config.js', 'lore.js'].map(file => readFileSync(path.join(site, file), 'utf8')), ...Object.values(pages)].join('\n').toLowerCase();
+const copy = [...['i18n.js', 'config.js', 'lore.js', 'guide.js'].map(file => readFileSync(path.join(site, file), 'utf8')), ...Object.values(pages)].join('\n').toLowerCase();
 if (copy.includes('terras altas')) problems.push('canon: "Highlands" is translated somewhere (keep the name)');
 
 if (problems.length) {

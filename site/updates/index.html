@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-title="updatespage.meta.title" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updates · Highland Tactics</title>
+  <meta name="description" data-i18n-attr="content:updatespage.lead" content="Everything that changed in the Highlands, newest first. Every game update ships to the browser and to all the apps at once.">
+  <meta property="og:title" content="Updates · Highland Tactics">
+  <meta property="og:image" content="../assets/screenshot-battle.jpg">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js" defer></script>
+  <script src="../i18n.js" defer></script>
+  <script src="../site.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
+      <img src="../assets/icon.png" alt="" width="32" height="32">
+      <span>HIGHLAND <small>TACTICS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="../" data-i18n="nav.overview">Game</a>
+      <a href="../guide/" data-i18n="nav.guide">Guide</a>
+      <a href="../classes/" data-i18n="nav.classes">Classes</a>
+      <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+      <a href="../lore/" data-i18n="nav.lore">Lore</a>
+      <a href="../updates/" aria-current="page" data-i18n="nav.updates">Updates</a>
+      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    </nav>
+    <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+      <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
+      <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+  </header>
+
+  <main id="top">
+    <section class="band page-head">
+      <div class="wrap">
+        <h1 data-i18n="updatespage.title">News and patch notes</h1>
+        <p class="lead" data-i18n="updatespage.lead">Everything that changed in the Highlands, newest first. Every game update ships to the browser and to all the apps at once.</p>
+      </div>
+    </section>
+
+    <section class="band dark">
+      <div class="wrap two">
+        <div>
+          <h2 data-i18n="news.title">News</h2>
+          <div data-news></div>
+        </div>
+        <div>
+          <h2 data-i18n="patches.title">Patch notes</h2>
+          <div data-patches></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="actions">
+          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
+          <a class="button" href="../#downloads" data-i18n="hero.download">Download</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+  </footer>
+</body>
+</html>

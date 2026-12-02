@@ -239,6 +239,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/download-artifact@v4
         with: { path: artifacts }
@@ -270,3 +271,10 @@ jobs:
           fi
           echo "Assets of $TAG:"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+      # The site's Downloads buttons point at the newest release's files: redeploy it now that they
+      # exist, with the game from the same commit.
+      - name: Refresh the site's download links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEMOS: ${{ needs.version.outputs.demos }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f demos_ref="${DEMOS:-master}"
