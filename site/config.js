@@ -11,7 +11,7 @@ window.HighlandSite = {
     newsletter: '',
     source: 'https://github.com/Drakopit/GameForgeJS.Demos/tree/master/examples/highland-tactics-3d',
     // Release downloads: `latest` resolves the newest tagged release.
-    releases: 'https://github.com/Drakopit/HighlandTactics/releases/latest',
+    releases: 'https://github.com/Drakopit/HighlandTactics/releases',
   },
   classes: [
     { id: 'vanguard', name: 'Vanguard', color: '#77c9cf', stats: { HP: 48, ATK: 14, MAG: 6, DEF: 5 },
