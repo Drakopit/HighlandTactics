@@ -36,6 +36,16 @@
         stats));
     }
 
+    const regions = document.querySelector('[data-regions]');
+    if (regions) {
+      regions.replaceChildren();
+      for (const region of site.regions || [])
+        regions.append(element('article', { class: `region ${region.id}` },
+          element('h3', {}, pick(region, 'name')),
+          element('p', { class: 'level' }, pick(region, 'level')),
+          element('p', {}, pick(region, 'text'))));
+    }
+
     const news = document.querySelector('[data-news]');
     news.replaceChildren();
     for (const item of site.news)

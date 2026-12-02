@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Highland Tactics: a turn-based tale of the shared Highlands</title>
-  <meta name="description" content="Highland Tactics is a free turn-based tactics MMO in your browser: choose a calling, explore the Highlands with other heroes and fight grid battles. Powered by GameForgeJS.">
+  <meta name="description" data-i18n-attr="content:meta.description" content="Highland Tactics is a free turn-based tactics MMO in your browser. The Ash Legion's patrols return: choose a calling, set out from Hearthvale with other heroes and fight grid battles across seven zones. Powered by GameForgeJS &amp; LostDreams.">
   <meta property="og:title" content="Highland Tactics">
-  <meta property="og:description" content="A free turn-based tactics MMO. Play in your browser, or download for Windows, Linux, macOS and Android.">
+  <meta property="og:description" data-i18n-attr="content:meta.og" content="A free turn-based tactics MMO in the shared Highlands. Play in your browser, or download for Windows, Linux, macOS, Android and iOS.">
   <meta property="og:image" content="assets/screenshot-battle.jpg">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -22,6 +22,7 @@
     </a>
     <nav aria-label="Sections">
       <a href="#lore" data-i18n="nav.lore">Lore</a>
+      <a href="#world" data-i18n="nav.world">World</a>
       <a href="#classes" data-i18n="nav.classes">Classes</a>
       <a href="#media" data-i18n="nav.media">Media</a>
       <a href="#news" data-i18n="nav.news">News</a>
@@ -84,7 +85,20 @@
       </div>
     </section>
 
-    <section id="classes" class="band dark">
+    <section id="world" class="band dark">
+      <div class="wrap">
+        <h2 data-i18n="world.title">The seven zones</h2>
+        <p class="lead" data-i18n="world.text">From Hearthvale the roads climb toward the passes. Every zone has its own patrols, and the packs that survive grow stronger.</p>
+        <div class="regions" data-regions></div>
+        <article class="faction">
+          <h3 data-i18n="legion.title">The Ash Legion</h3>
+          <p data-i18n="legion.p1">Long ago the Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return from the Ashen Ridge.</p>
+          <p data-i18n="legion.p2">Who leads them, and why they came back, no one in Hearthvale can say for certain. Travellers' tales disagree, and the old accounts of the defeat are incomplete.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="classes" class="band">
       <div class="wrap">
         <h2 data-i18n="classes.title">Choose your calling</h2>
         <div class="classes" data-classes></div>

@@ -87,6 +87,15 @@ p { margin: 0 0 1em; }
 .emblem.arcanist::after { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 .emblem.cleric::after { clip-path: polygon(38% 0, 62% 0, 62% 30%, 100% 30%, 100% 54%, 62% 54%, 62% 100%, 38% 100%, 38% 54%, 0 54%, 0 30%, 38% 30%); }
 
+.lead { color: var(--muted); max-width: 720px; }
+.regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 1.4em 0 2em; }
+.region { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold-deep); border-radius: var(--radius); }
+.region h3 { color: var(--gold); margin-bottom: .2em; }
+.region .level { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: .5em; }
+.region.highland-citadel, .region.ashen-ridge { border-left-color: #c8643c; }
+.faction { padding: 22px; background: linear-gradient(135deg, rgba(200, 100, 60, .14), transparent 60%), var(--panel); border: 1px solid var(--line); border-radius: var(--radius); max-width: 820px; }
+.faction h3 { color: #e9926a; }
+
 .shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
 .shot figcaption { padding: 10px 14px; color: var(--muted); font-size: .9rem; }
 

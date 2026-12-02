@@ -26,6 +26,11 @@ else {
     for (const calling of config.classes ?? [])
         if (!calling.name || !calling.text || !/^#[0-9a-f]{6}$/i.test(calling.color)) problems.push(`class ${calling.id}: name, text and a #rrggbb colour`);
     if (!config.downloads?.length) problems.push('downloads: none listed');
+    if (config.regions?.length !== 7) problems.push('regions: expected the seven zones');
+    for (const region of config.regions ?? [])
+        if (!region.name || !region.text || !region.pt?.text || !region.pt?.level) problems.push(`region ${region.id}: name, text and Portuguese level and text`);
+    for (const kind of ['exe', 'AppImage', 'dmg', 'apk', 'ipa'])
+        if (!config.downloads?.some(build => build.file.endsWith(`.${kind}`))) problems.push(`downloads: no .${kind} listed`);
 }
 if (!/Powered by <strong>GameForgeJS<\/strong> &amp; <strong>LostDreams<\/strong>/.test(html)) problems.push('footer: the "Powered by GameForgeJS & LostDreams" credit is missing');
 
