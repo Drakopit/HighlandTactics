@@ -40,3 +40,28 @@ jobs:
       - run: mkdir -p app && echo '<!doctype html><title>Highland Tactics</title>' > app/index.html
       - run: npx tauri icon assets/icon.png -o src-tauri/icons
       - run: cargo check --manifest-path src-tauri/Cargo.toml
+
+  release-rule:
+    name: App changes bump the version
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      # Changes that alter what the apps ship must release: bump the version in the same pull
+      # request (`node scripts/version.mjs set X.Y.Z`); merging it publishes the binaries. Game
+      # changes in GameForgeJS.Demos release on their own (game-sync.yml).
+      - name: Check the version moved when the apps changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          app=$(git diff --name-only "$BASE" HEAD -- src-tauri android ios capacitor.config.json scripts/build-web.mjs scripts/android-build.mjs assets/icon.png | grep -v '^src-tauri/icons/' || true)
+          if [ -z "$app" ]; then echo "No app changes."; exit 0; fi
+          before=$(git show "$BASE:package.json" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          after=$(node scripts/version.mjs)
+          echo "App files changed:"; echo "$app"
+          if [ "$before" = "$after" ]; then
+            echo "::error::These changes alter the apps but the version is still $before. Bump it (node scripts/version.mjs set X.Y.Z) so merging publishes a release with the binaries."
+            exit 1
+          fi
+          echo "Version $before -> $after: merging releases it."
