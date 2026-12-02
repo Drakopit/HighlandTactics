@@ -2,7 +2,9 @@
 // player build: `network.dev: false` (Online only, even on the apps' tauri.localhost /
 // https://localhost origins).
 //
-//   node scripts/build-web.mjs [--game <highland-tactics-3d folder>] [--tools <GameForgeJS.Tools>]
+//   node scripts/build-web.mjs [--game <highland-tactics-3d folder>] [--tools <GameForgeJS.Tools>] [--out <folder>]
+//
+// The Site workflow builds into site/play (--out site/play): www.highlandtactics.com/play.
 //
 // Defaults are sibling checkouts (../GameForgeJS.Demos/examples/highland-tactics-3d and
 // ../GameForgeJS.Tools); CI checks them out next to this repository.
@@ -18,7 +20,7 @@ const option = (name, fallback) => {
 };
 const game = option('game', path.resolve(root, '..', 'GameForgeJS.Demos', 'examples', 'highland-tactics-3d'));
 const tools = option('tools', path.resolve(root, '..', 'GameForgeJS.Tools'));
-const out = path.join(root, 'app');
+const out = option('out', path.join(root, 'app'));
 
 for (const [label, folder] of [['game', game], ['tools', tools]])
     if (!existsSync(folder)) throw new Error(`No ${label} folder at ${folder} (pass --${label}).`);

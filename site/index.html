@@ -11,23 +11,28 @@
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Highland Tactics home">
+    <a class="brand" href="#top" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
       <img src="assets/icon.png" alt="" width="32" height="32">
       <span>HIGHLAND <small>TACTICS</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#lore">Lore</a>
-      <a href="#classes">Classes</a>
-      <a href="#media">Media</a>
-      <a href="#news">News</a>
-      <a href="#downloads">Downloads</a>
-      <a href="#donate">Support</a>
+      <a href="#lore" data-i18n="nav.lore">Lore</a>
+      <a href="#classes" data-i18n="nav.classes">Classes</a>
+      <a href="#media" data-i18n="nav.media">Media</a>
+      <a href="#news" data-i18n="nav.news">News</a>
+      <a href="#downloads" data-i18n="nav.downloads">Downloads</a>
+      <a href="#donate" data-i18n="nav.support">Support</a>
     </nav>
-    <a class="button small" data-link="play" href="#">Play free</a>
+    <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+      <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
+      <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
   </header>
 
   <main id="top">
@@ -53,45 +58,45 @@
       </svg>
       <div class="hero-copy">
         <h1>HIGHLAND <span>TACTICS</span></h1>
-        <p class="tagline">A turn-based tale of the shared Highlands</p>
-        <p>Choose a calling, gather a party and fight grid battles in a living world with other heroes, free in your browser.</p>
+        <p class="tagline" data-i18n="hero.tagline">A turn-based tale of the shared Highlands</p>
+        <p data-i18n="hero.text">Choose a calling, gather a party and fight grid battles in a living world with other heroes, free in your browser.</p>
         <div class="actions">
-          <a class="button primary" data-link="play" href="#">Play Free Now</a>
-          <a class="button" href="#downloads">Download</a>
+          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
+          <a class="button" href="#downloads" data-i18n="hero.download">Download</a>
         </div>
-        <p class="status" data-status>Open alpha · free to play</p>
+        <p class="status" data-status data-i18n="hero.status">Open alpha · free to play</p>
       </div>
     </section>
 
     <section id="lore" class="band">
       <div class="wrap two">
         <div>
-          <h2>The Highlands remember</h2>
-          <p>Long ago the Ash Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return. They pour out of the Ashen Ridge, haunt the Whispering Woods and wake old things in the Sunken Ruins.</p>
-          <p>From Hearthvale, the last market town before the passes, heroes set out together. Every hill is a battlefield: high ground, flanks and a well-timed shield decide who walks home.</p>
+          <h2 data-i18n="lore.title">The Highlands remember</h2>
+          <p data-i18n="lore.p1">Long ago the Ash Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return. They pour out of the Ashen Ridge, haunt the Whispering Woods and wake old things in the Sunken Ruins.</p>
+          <p data-i18n="lore.p2">From Hearthvale, the last market town before the passes, heroes set out together. Every hill is a battlefield: high ground, flanks and a well-timed shield decide who walks home.</p>
         </div>
         <ul class="facts">
-          <li><strong>Turn-based grid battles</strong>Action and movement points, facing, height and splash: tactics in the spirit of the classics.</li>
-          <li><strong>A shared world</strong>Parties, guilds, trade, chat and a bank, with heroes from everywhere in the same Highlands.</li>
-          <li><strong>Seven zones</strong>From the Sunlit Meadow to the Highland Citadel, with roaming packs that grow stronger the longer they live.</li>
-          <li><strong>Free to play</strong>Runs in any modern browser, on desktop and mobile. No downloads required.</li>
+          <li><strong data-i18n="fact.grid.title">Turn-based grid battles</strong><span data-i18n="fact.grid">Action and movement points, facing, height and splash: tactics in the spirit of the classics.</span></li>
+          <li><strong data-i18n="fact.world.title">A shared world</strong><span data-i18n="fact.world">Parties, guilds, trade, chat and a bank, with heroes from everywhere in the same Highlands.</span></li>
+          <li><strong data-i18n="fact.zones.title">Seven zones</strong><span data-i18n="fact.zones">From the Sunlit Meadow to the Highland Citadel, with roaming packs that grow stronger the longer they live.</span></li>
+          <li><strong data-i18n="fact.free.title">Free to play</strong><span data-i18n="fact.free">Runs in any modern browser, on desktop and mobile. No downloads required.</span></li>
         </ul>
       </div>
     </section>
 
     <section id="classes" class="band dark">
       <div class="wrap">
-        <h2>Choose your calling</h2>
+        <h2 data-i18n="classes.title">Choose your calling</h2>
         <div class="classes" data-classes></div>
       </div>
     </section>
 
     <section id="media" class="band">
       <div class="wrap">
-        <h2>Media</h2>
+        <h2 data-i18n="media.title">Media</h2>
         <figure class="shot">
-          <img src="assets/screenshot-battle.jpg" alt="A battle in the Mistfell arena: heroes deployed on a terraced grid facing an Ash patrol" loading="lazy">
-          <figcaption>Deploying for battle in the Mistfell arena.</figcaption>
+          <img src="assets/screenshot-battle.jpg" data-i18n-attr="alt:media.alt" alt="A battle in the Mistfell arena: heroes deployed on a terraced grid facing an Ash patrol" loading="lazy">
+          <figcaption data-i18n="media.caption">Deploying for battle in the Mistfell arena.</figcaption>
         </figure>
       </div>
     </section>
@@ -99,11 +104,11 @@
     <section id="news" class="band dark">
       <div class="wrap two">
         <div>
-          <h2>News</h2>
+          <h2 data-i18n="news.title">News</h2>
           <div data-news></div>
         </div>
         <div>
-          <h2>Patch notes</h2>
+          <h2 data-i18n="patches.title">Patch notes</h2>
           <div data-patches></div>
         </div>
       </div>
@@ -111,24 +116,24 @@
 
     <section id="downloads" class="band">
       <div class="wrap">
-        <h2>Downloads</h2>
-        <p>The browser version is always the newest. The apps run the same game in their own window and connect to the same world.</p>
+        <h2 data-i18n="downloads.title">Downloads</h2>
+        <p data-i18n="downloads.text">The browser version is always the newest. The apps run the same game in their own window and connect to the same world.</p>
         <div class="downloads" data-downloads></div>
-        <p class="fine">Builds come from the tagged release on GitHub. Unsigned alpha builds may show a warning from Windows SmartScreen or macOS Gatekeeper.</p>
+        <p class="fine" data-i18n="downloads.fine">Builds come from the tagged release on GitHub. Unsigned alpha builds may show a warning from Windows SmartScreen or macOS Gatekeeper.</p>
       </div>
     </section>
 
     <section id="donate" class="band dark">
       <div class="wrap two">
         <div>
-          <h2>Support the Highlands</h2>
-          <p>Highland Tactics is free and made by a small team. Donations keep the servers running and the next zone coming. Nothing in the game is for sale.</p>
-          <a class="button primary" data-link="donate" href="#">Donate</a>
+          <h2 data-i18n="donate.title">Support the Highlands</h2>
+          <p data-i18n="donate.text">Highland Tactics is free and made by a small team. Donations keep the servers running and the next zone coming. Nothing in the game is for sale.</p>
+          <a class="button primary" data-link="donate" href="#" data-i18n="donate.button">Donate</a>
         </div>
         <div>
-          <h2>Newsletter</h2>
-          <p>Patch notes and events, about once a month.</p>
-          <a class="button" data-link="newsletter" href="#">Subscribe</a>
+          <h2 data-i18n="newsletter.title">Newsletter</h2>
+          <p data-i18n="newsletter.text">Patch notes and events, about once a month.</p>
+          <a class="button" data-link="newsletter" href="#" data-i18n="newsletter.button">Subscribe</a>
         </div>
       </div>
     </section>
@@ -136,7 +141,7 @@
 
   <footer class="footer">
     <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
-    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#">Source</a></p>
+    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
   </footer>
 </body>
 </html>

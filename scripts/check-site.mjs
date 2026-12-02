@@ -29,6 +29,20 @@ else {
 }
 if (!/Powered by <strong>GameForgeJS<\/strong> &amp; <strong>LostDreams<\/strong>/.test(html)) problems.push('footer: the "Powered by GameForgeJS & LostDreams" credit is missing');
 
+// Languages: every key the page uses has English and Portuguese text, and both switch buttons exist.
+const i18nContext = { window: {}, location: { search: '' }, navigator: { languages: ['en'] }, localStorage: { getItem: () => null, setItem() {} }, document: { addEventListener() {} }, URLSearchParams };
+vm.runInNewContext(readFileSync(path.join(site, 'i18n.js'), 'utf8'), i18nContext);
+const i18n = i18nContext.window.HighlandI18n;
+const used = new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map(match => match[1]));
+for (const [, pairs] of html.matchAll(/data-i18n-attr="([^"]+)"/g)) for (const pair of pairs.split(';')) used.add(pair.split(':')[1]);
+used.add('meta.title');
+for (const key of used) {
+    if (i18n.T(key) === key) problems.push(`i18n: no English text for ${key}`);
+    if (i18n.T(key, 'pt-BR') === i18n.T(key, 'en') && !['nav.classes', 'nav.downloads', 'downloads.title', 'newsletter.title'].includes(key)) problems.push(`i18n: no Portuguese text for ${key}`);
+}
+for (const locale of ['en', 'pt-BR']) if (!html.includes(`data-locale="${locale}"`)) problems.push(`i18n: no switch button for ${locale}`);
+for (const calling of config?.classes ?? []) if (!calling.pt?.name || !calling.pt?.text) problems.push(`class ${calling.id}: Portuguese name and text (pt)`);
+
 if (problems.length) {
     console.error(problems.map(problem => `✖ ${problem}`).join('\n'));
     process.exit(1);

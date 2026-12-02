@@ -1,12 +1,18 @@
 name: Site
 
-# Publishes site/ to GitHub Pages (highlandtactics.com through site/CNAME) on every push to main.
-# Needs Pages enabled with "GitHub Actions" as the source, and the domain's DNS pointing at Pages.
+# Publishes site/ to GitHub Pages on every push to main, with the player build of the game in
+# site/play (www.highlandtactics.com/play, the main way in). Needs Pages enabled with "GitHub
+# Actions" as the source, and the domain's DNS pointing at Pages. The game comes from
+# GameForgeJS.Demos (`demos_ref`, master by default): run the workflow by hand after a game change.
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'scripts/build-web.mjs', 'scripts/check-site.mjs', '.github/workflows/pages.yml']
   workflow_dispatch:
+    inputs:
+      demos_ref:
+        description: GameForgeJS.Demos branch, tag or commit to build the game from
+        default: master
 
 permissions:
   contents: read
@@ -24,12 +30,28 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Sibling layout, as on a developer machine (the same as the release's web build).
       - uses: actions/checkout@v4
+        with: { path: HighlandTactics }
+      - uses: actions/checkout@v4
+        with: { repository: Drakopit/GameForgeJS, path: GameForgeJS }
+      - uses: actions/checkout@v4
+        with: { repository: Drakopit/GameForgeJS.Demos, path: GameForgeJS.Demos, ref: '${{ inputs.demos_ref || ''master'' }}', token: '${{ secrets.TOOLS_TOKEN }}' }
+      - uses: actions/checkout@v4
+        with: { repository: Drakopit/GameForgeJS.Tools, path: GameForgeJS.Tools, token: '${{ secrets.TOOLS_TOKEN }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/check-site.mjs
+      - name: Check the site
+        working-directory: HighlandTactics
+        run: node scripts/check-site.mjs
+      - name: Install the tools' dependencies
+        working-directory: GameForgeJS.Tools
+        run: npm ci --omit=dev
+      - name: Build the game into site/play
+        working-directory: HighlandTactics
+        run: node scripts/build-web.mjs --out site/play
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
+        with: { path: HighlandTactics/site }
       - id: deployment
         uses: actions/deploy-pages@v4
