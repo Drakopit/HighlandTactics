@@ -48,7 +48,12 @@ p { margin: 0 0 1em; }
 .button:hover { border-color: var(--gold); color: var(--gold); }
 .button.primary { background: linear-gradient(#f0cf78, var(--gold-deep)); color: #1b1408; border-color: #f0cf78; }
 .button.primary:hover { filter: brightness(1.08); color: #1b1408; }
-.button.small { padding: .45em 1em; font-size: .9rem; }
+.button.small { padding: .45em 1em; font-size: .9rem; white-space: nowrap; }
+.locales { display: flex; gap: 2px; margin-left: 18px; }
+.locales button { font: inherit; font-size: .8rem; font-weight: 700; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: .3em .55em; cursor: pointer; }
+.locales button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.locales button:hover { color: var(--gold); }
+.topbar .locales + .button { margin-left: 12px; }
 
 .hero { position: relative; min-height: min(86vh, 760px); display: grid; align-items: center; overflow: hidden; }
 .hero .backdrop { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -101,5 +106,6 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 760px) {
   .topbar nav { display: none; }
-  .topbar .button { margin-left: auto; }
+  .topbar .locales { margin-left: auto; }
+  .topbar .locales + .button { margin-left: 8px; }
 }

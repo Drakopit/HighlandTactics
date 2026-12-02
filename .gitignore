@@ -5,3 +5,4 @@ src-tauri/target/
 src-tauri/gen/
 android/
 ios/
+site/play/
