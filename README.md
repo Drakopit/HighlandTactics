@@ -9,8 +9,8 @@ and its server in Highland.Server. This repository holds:
 | `site/` | highlandtactics.com: lore, classes, media, news, downloads and support. A static page; links and copy are in `site/config.js`. |
 | `src-tauri/` | The desktop app (Windows, Linux, macOS): a Tauri window around the web build. |
 | `capacitor.config.json` | The mobile apps (Android, iOS). Capacitor generates `android/` and `ios/`. |
-| `scripts/` | The web build, icon generator, Android build and site check. |
-| `.github/workflows/` | CI, the site deploy (GitHub Pages), and the release builds for every platform on a `v*` tag. |
+| `scripts/` | The web build, icon generator, Android build, site check and version tool (`version.mjs`). |
+| `.github/workflows/` | CI, the site deploy (GitHub Pages), and the release builds for every platform (see Releases). |
 
 ## Building locally
 
@@ -31,7 +31,7 @@ npm run android:sync && npm run android:build   # → dist/highland-tactics.apk
 
 ## Releases
 
-Push a tag such as `v0.5.0`. The release workflow builds the web app from GameForgeJS.Demos `master`, then:
+Every release carries the binaries of all platforms, built from GameForgeJS.Demos `master`:
 
 - **Windows:** NSIS installer and MSI.
 - **Linux:** .deb and AppImage.
@@ -39,7 +39,21 @@ Push a tag such as `v0.5.0`. The release workflow builds the web app from GameFo
 - **Android:** APK. It is debug-signed until a keystore is configured.
 - **iOS:** unsigned .ipa.
 
-Everything is attached to a GitHub prerelease.
+The release workflow publishes them as a GitHub prerelease, and fails instead of publishing when
+any of the seven is missing. Each binary is stamped with the release's version (Android
+`versionCode` = major·10000 + minor·100 + patch). There are three ways to start one:
+
+1. **Version bump on main (the usual way).** `npm run release:version -- 0.5.3` writes the version
+   into package.json, the lock file, tauri.conf.json, Cargo.toml and Cargo.lock. Commit it, open a
+   PR and merge: the push to `main` creates the tag `v0.5.3` and the release.
+2. **Straight from your machine.** `npm run release -- 0.5.3` bumps, commits, tags and pushes the
+   branch and `v0.5.3` together.
+3. **By hand on GitHub.** Actions → Release → Run workflow with a tag (`v0.5.3`). If that tag already
+   exists, its commit is built and the binaries are attached to its release, so a release created on
+   github.com, which holds only the source archives, gets its binaries this way.
+
+Don't create the release on github.com first: if you do, run the workflow with its tag (way 3).
+`npm run release:check` (also run by CI) fails when the manifests disagree on the version.
 
 Secrets the workflows use:
 
