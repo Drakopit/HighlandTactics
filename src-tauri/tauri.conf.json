@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Highland Tactics",
+  "version": "0.5.0",
+  "identifier": "com.highlandtactics.game",
+  "build": {
+    "frontendDist": "../app"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Highland Tactics",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 520,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi", "deb", "appimage", "dmg", "app"],
+    "publisher": "LostDreams",
+    "category": "StrategyGame",
+    "shortDescription": "A turn-based tactics MMO",
+    "longDescription": "Highland Tactics: choose a calling, explore the shared Highlands and fight turn-based grid battles with other heroes. Powered by GameForgeJS.",
+    "homepage": "https://highlandtactics.com",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}

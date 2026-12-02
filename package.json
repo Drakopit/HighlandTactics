@@ -1,0 +1,27 @@
+{
+  "name": "highland-tactics",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Highland Tactics: product site, desktop (Tauri) and mobile (Capacitor) apps around the GameForgeJS web game.",
+  "type": "module",
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs assets/icon.png",
+    "build:web": "node scripts/build-web.mjs",
+    "desktop:icons": "tauri icon assets/icon.png",
+    "desktop:build": "tauri build",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:build": "node scripts/android-build.mjs",
+    "ios:add": "cap add ios",
+    "ios:sync": "cap sync ios",
+    "site:check": "node scripts/check-site.mjs",
+    "test": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.highlandtactics.game",
+  "appName": "Highland Tactics",
+  "webDir": "app",
+  "backgroundColor": "#0f1720",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}
