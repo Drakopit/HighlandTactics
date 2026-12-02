@@ -19,7 +19,8 @@ const signing = signed ? [
     `-Pandroid.injected.signing.key.alias=${process.env.ANDROID_KEY_ALIAS}`,
     `-Pandroid.injected.signing.key.password=${process.env.ANDROID_KEY_PASSWORD ?? process.env.ANDROID_KEYSTORE_PASSWORD}`,
 ] : [];
-const gradle = process.platform === 'win32' ? 'gradlew.bat' : './gradlew';
+// The full path: Windows shells do not look for gradlew.bat in the working directory.
+const gradle = process.platform === 'win32' ? `"${path.join(android, 'gradlew.bat')}"` : './gradlew';
 execFileSync(gradle, [task, '--no-daemon', ...signing], { cwd: android, stdio: 'inherit', shell: process.platform === 'win32' });
 
 const variant = signed ? 'release' : 'debug';
