@@ -45,7 +45,7 @@ Secrets the workflows use:
 
 | Secret | Why | Without it |
 | --- | --- | --- |
-| `TOOLS_TOKEN` | Read access to the private GameForgeJS.Tools repository, for the web build. | The release cannot build. |
+| `TOOLS_TOKEN` | Read access to the private GameForgeJS.Demos and GameForgeJS.Tools repositories, for the web build. | The release cannot build. |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Release signing for the APK. | The APK is debug-signed (it still installs by sideloading). |
 
 An App Store or TestFlight build also needs an Apple Developer account and signing set up. Until then the iOS artifact is an unsigned .ipa.
