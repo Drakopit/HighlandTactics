@@ -109,7 +109,8 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: node scripts/android-build.mjs
+        # Maven Central sometimes answers a busy runner with 429 Too Many Requests: try again after a pause.
+        run: node scripts/android-build.mjs || (sleep 60 && node scripts/android-build.mjs) || (sleep 180 && node scripts/android-build.mjs)
       - uses: actions/upload-artifact@v4
         with: { name: android, path: dist/highland-tactics.apk, if-no-files-found: error }
 
@@ -131,9 +132,10 @@ jobs:
           cp icons-out/ios/AppIcon-512@2x.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
           npx cap sync ios
       # No Apple signing identity yet: an unsigned device build, packaged as an .ipa to sign later.
+      # cap add ios makes a CocoaPods project: build the workspace, which brings in the Capacitor pods.
       - name: Build (unsigned)
         run: |
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos \
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
           mkdir -p Payload dist
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
