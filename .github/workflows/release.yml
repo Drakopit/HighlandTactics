@@ -30,6 +30,9 @@ jobs:
         with: { repository: Drakopit/GameForgeJS.Tools, path: GameForgeJS.Tools, token: '${{ secrets.TOOLS_TOKEN }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '${{ env.NODE_VERSION }}' }
+      - name: Install the tools' dependencies
+        working-directory: GameForgeJS.Tools
+        run: npm ci --omit=dev
       - name: Build the player web app
         working-directory: HighlandTactics
         run: node scripts/build-web.mjs
