@@ -20,7 +20,7 @@ jobs:
       - name: Every manifest has the same version
         run: node scripts/version.mjs check
       - name: Launcher logic
-        run: node --test launcher/
+        run: node --test launcher/launcher.test.mjs
       - name: Configs parse
         run: node -e "for (const f of ['package.json','capacitor.config.json','src-tauri/tauri.conf.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))"
       - name: Icon generator runs
