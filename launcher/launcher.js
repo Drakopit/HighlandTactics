@@ -74,7 +74,8 @@ async function InstallUpdate() {
         }
         catch (error) {
             $('status').textContent = Say(language, 'installFailed', { error: error?.message ?? String(error) });
-            return OpenExternal('https://github.com/Drakopit/HighlandTactics/releases/latest');
+            // Every alpha build is a prerelease, which GitHub's releases/latest skips (a 404): open the newest one.
+            return OpenExternal(status.url || 'https://github.com/Drakopit/HighlandTactics/releases');
         }
     }
     OpenExternal(status.url);

@@ -192,11 +192,13 @@
 
   // The newest published release (prereleases included), read once per visit from GitHub's public API.
   let release = null;
+  const ReleaseCacheMs = 5 * 60 * 1000;
   async function LoadRelease() {
     const CacheKey = 'highland-site-release';
     try {
+      // Kept for a few minutes only: a tab left open across a release must not keep the old links.
       const cached = JSON.parse(sessionStorage.getItem(CacheKey) || 'null');
-      if (cached) return cached;
+      if (cached && cached.at && Date.now() - cached.at < ReleaseCacheMs) return cached.release;
     }
     catch (error) { /* storage blocked */ }
     // The Site workflow writes release.json at deploy time; GitHub's API (60 calls an hour per
@@ -214,7 +216,7 @@
     }
     if (!newest || !newest.assets) return null;
     const found = { tag_name: newest.tag_name, assets: newest.assets.map(entry => ({ name: entry.name, browser_download_url: entry.browser_download_url })) };
-    try { sessionStorage.setItem(CacheKey, JSON.stringify(found)); }
+    try { sessionStorage.setItem(CacheKey, JSON.stringify({ at: Date.now(), release: found })); }
     catch (error) { /* storage blocked */ }
     return found;
   }
