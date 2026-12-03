@@ -1,7 +1,14 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "The game window: no native APIs beyond the defaults.",
-  "windows": ["main"],
-  "permissions": ["core:default"]
+  "description": "The game window: the defaults, plus fullscreen, size and centering for the Display settings.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-set-size",
+    "core:window:allow-center"
+  ]
 }
