@@ -1,6 +1,6 @@
 // Builds the portable web game into app/ (what the desktop and mobile apps load), then marks it a
 // player build: `network.dev: false` (Online only, even on the apps' tauri.localhost /
-// https://localhost origins).
+// https://localhost origins) and `release.version` from package.json (the in-game footer shows it).
 //
 //   node scripts/build-web.mjs [--game <highland-tactics-3d folder>] [--tools <GameForgeJS.Tools>] [--out <folder>]
 //
@@ -31,6 +31,8 @@ execFileSync(process.execPath, [path.join(tools, 'index.cjs'), 'build', '--root'
 const configPath = path.join(out, 'config', 'game.config.json');
 const config = JSON.parse(readFileSync(configPath, 'utf8'));
 config.network = { ...config.network, dev: false };
+const { version } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+config.release = { ...config.release, version };
 writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`);
 if (!config.network.onlineUrl) throw new Error('The game config has no network.onlineUrl: a player build needs a server.');
-console.log(`Player build ready in ${path.relative(root, out)} (server ${config.network.onlineUrl}).`);
+console.log(`Player build v${version} ready in ${path.relative(root, out)} (server ${config.network.onlineUrl}).`);
