@@ -9,7 +9,7 @@
 // Defaults are sibling checkouts (../GameForgeJS.Demos/examples/highland-tactics-3d and
 // ../GameForgeJS.Tools); CI checks them out next to this repository.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,4 +35,8 @@ const { version } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'ut
 config.release = { ...config.release, version };
 writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`);
 if (!config.network.onlineUrl) throw new Error('The game config has no network.onlineUrl: a player build needs a server.');
+// The desktop app opens the launcher first (src-tauri/tauri.conf.json → launcher/index.html); the
+// site's /play and the mobile apps start the game directly, so only the app build carries it.
+if (out === path.join(root, 'app'))
+    cpSync(path.join(root, 'launcher'), path.join(out, 'launcher'), { recursive: true, filter: source => !source.endsWith('.test.mjs') });
 console.log(`Player build v${version} ready in ${path.relative(root, out)} (server ${config.network.onlineUrl}).`);

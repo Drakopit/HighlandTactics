@@ -1,6 +1,6 @@
 {
   "name": "highland-tactics",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "private": true,
   "description": "Highland Tactics: product site, desktop (Tauri) and mobile (Capacitor) apps around the GameForgeJS web game.",
   "type": "module",
@@ -18,7 +18,7 @@
     "release:version": "node scripts/version.mjs set",
     "release:check": "node scripts/version.mjs check",
     "release": "node scripts/version.mjs release",
-    "test": "node scripts/check-site.mjs && node scripts/version.mjs check"
+    "test": "node scripts/check-site.mjs && node scripts/version.mjs check && node --test launcher/"
   },
   "devDependencies": {
     "@capacitor/android": "^7.0.0",

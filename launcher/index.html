@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highland Tactics — Launcher</title>
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <main class="launcher">
+    <header>
+      <h1>HIGHLAND <small>TACTICS</small></h1>
+      <p class="subtitle" data-say="title">Launcher</p>
+    </header>
+    <section class="actions" aria-label="Launcher">
+      <button id="play" class="primary" data-say="play">PLAY</button>
+      <button id="update" class="update" hidden></button>
+      <button id="check" data-say="check">CHECK FOR UPDATES</button>
+      <button id="site" data-say="site">WEBSITE</button>
+      <button id="language" data-say="language">PORTUGUÊS</button>
+      <button id="exit" class="exit" data-say="exit">EXIT LAUNCHER</button>
+    </section>
+    <section class="status" aria-live="polite">
+      <p id="version" class="fine"></p>
+      <p id="status"></p>
+    </section>
+    <section class="notes">
+      <h2 data-say="notes">Patch notes</h2>
+      <div id="notes"></div>
+    </section>
+    <footer>
+      <p class="fine" data-say="hint"></p>
+      <p data-say="powered">Powered by GameForgeJS &amp; LostDreams</p>
+    </footer>
+  </main>
+  <script type="module" src="launcher.js"></script>
+</body>
+</html>

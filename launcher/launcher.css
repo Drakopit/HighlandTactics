@@ -1,0 +1,44 @@
+:root {
+  --ink: #e7e1d0; --muted: #a3acb0; --gold: #e7c46a; --gold-deep: #b98f35;
+  --night: #0f1720; --panel: #16212c; --line: #2b3a48;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(ellipse at 70% 10%, #23344a 0%, var(--night) 60%);
+  color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.launcher {
+  display: grid; grid-template-columns: minmax(240px, 320px) 1fr; grid-template-rows: auto 1fr auto;
+  gap: 18px 32px; height: 100%; padding: 28px 36px;
+}
+header { grid-column: 1 / -1; }
+h1 { margin: 0; font: 700 2.4rem Georgia, serif; letter-spacing: .08em; color: var(--gold); }
+h1 small { display: block; font-size: .8rem; letter-spacing: .5em; color: var(--ink); }
+.subtitle { margin: 4px 0 0; color: var(--muted); letter-spacing: .2em; text-transform: uppercase; font-size: .75rem; }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+button {
+  font: 600 .95rem system-ui, sans-serif; letter-spacing: .06em; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; cursor: pointer;
+}
+button:hover, button:focus-visible { border-color: var(--gold); outline: none; box-shadow: 0 0 0 2px rgba(231, 196, 106, .35); }
+button.primary { background: linear-gradient(#c9a24a, #8e6a22); color: #1a1408; border-color: var(--gold); font-size: 1.15rem; padding: 16px; }
+button.update { border-color: #7cddc5; color: #7cddc5; }
+button.exit { margin-top: auto; border-color: #6b3b3b; }
+button.exit:hover, button.exit:focus-visible { border-color: #e08a8a; box-shadow: 0 0 0 2px rgba(224, 138, 138, .35); }
+.status { grid-column: 1; }
+.status p { margin: 0 0 6px; }
+.notes { grid-column: 2; grid-row: 2 / 4; overflow: auto; background: rgba(22, 33, 44, .8); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+.notes h2 { margin: 0 0 10px; font: 700 1.2rem Georgia, serif; color: var(--gold); }
+.notes h3 { margin: 14px 0 4px; font-size: 1rem; }
+.notes time { color: var(--muted); font-size: .8rem; margin-left: 8px; }
+.notes ul { margin: 0; padding-left: 18px; }
+.fine { color: var(--muted); font-size: .85rem; }
+footer { grid-column: 1; align-self: end; }
+footer p { margin: 0 0 4px; }
+@media (max-width: 720px) {
+  .launcher { grid-template-columns: 1fr; height: auto; }
+  .notes, .status, footer { grid-column: 1; grid-row: auto; }
+}
