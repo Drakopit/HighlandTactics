@@ -1,6 +1,6 @@
 {
   "name": "highland-tactics",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "Highland Tactics: product site, desktop (Tauri) and mobile (Capacitor) apps around the GameForgeJS web game.",
   "type": "module",
