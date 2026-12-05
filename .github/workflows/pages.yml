@@ -62,6 +62,21 @@ jobs:
             --jq '[.[] | select(.draft | not) | select(.assets | length > 0)][0] | if . then {tag_name, assets: [.assets[] | {name, browser_download_url}]} else null end' \
             > site/release.json || echo 'null' > site/release.json
           cat site/release.json
+      # The launcher's update manifest (tauri.conf.json plugins.updater): the newest release's
+      # latest.json, published at /updates/latest.json. A release without one (no signing key yet)
+      # leaves it out, and the launcher falls back to the installer download.
+      - name: Publish the updater manifest
+        working-directory: HighlandTactics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(node -p "(require('./site/release.json') || {}).tag_name || ''")
+          rm -f site/updates/latest.json
+          if [ -n "$tag" ] && gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern latest.json --dir site/updates 2>/dev/null; then
+            echo "updates/latest.json from $tag"
+          else
+            echo "No latest.json in ${tag:-the newest release}: none published"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: HighlandTactics/site }

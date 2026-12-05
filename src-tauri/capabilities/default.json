@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "The game window: the defaults, fullscreen, size and centering for the Display settings, closing (the launcher's and the game's Exit) and opening links in the system browser.",
+  "description": "The game window: the defaults, fullscreen, size and centering for the Display settings, closing (the launcher's and the game's Exit) and opening links in the system browser, and the launcher's in-place update (check, download, install) and relaunch.",
   "windows": [
     "main"
   ],
@@ -11,6 +11,8 @@
     "core:window:allow-set-size",
     "core:window:allow-center",
     "core:window:allow-close",
-    "opener:default"
+    "opener:default",
+    "updater:default",
+    "process:allow-restart"
   ]
 }

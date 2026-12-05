@@ -15,6 +15,7 @@
     <section class="actions" aria-label="Launcher">
       <button id="play" class="primary" data-say="play">PLAY</button>
       <button id="update" class="update" hidden></button>
+      <button id="retry" hidden></button>
       <button id="check" data-say="check">CHECK FOR UPDATES</button>
       <button id="site" data-say="site">WEBSITE</button>
       <button id="language" data-say="language">PORTUGUÊS</button>
@@ -23,6 +24,10 @@
     <section class="status" aria-live="polite">
       <p id="version" class="fine"></p>
       <p id="status"></p>
+      <div id="progress" class="progress" hidden>
+        <pre id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></pre>
+        <p id="progress-text" class="fine"></p>
+      </div>
     </section>
     <section class="notes">
       <h2 data-say="notes">Patch notes</h2>

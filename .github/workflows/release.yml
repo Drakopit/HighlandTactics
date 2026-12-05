@@ -142,8 +142,27 @@ jobs:
       - run: npx tauri icon assets/icon.png -o src-tauri/icons
       - name: Stamp the version
         run: node .release-tools/scripts/version.mjs set ${{ needs.version.outputs.version }}
+      # In-place updates (the launcher's Update button) need signed updater files. Only when the
+      # signing key exists: then the build also makes the .sig files (and the macOS .app.tar.gz),
+      # with the public key from the TAURI_UPDATER_PUBKEY variable. Without the key nothing changes.
+      - name: Updater signing (when the key exists)
+        id: updater
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+        shell: bash
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then echo "No updater key: plain build."; echo "config=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$PUBKEY" ]; then echo "::error::TAURI_SIGNING_PRIVATE_KEY is set but the TAURI_UPDATER_PUBKEY variable is not"; exit 1; fi
+          node -e "require('fs').writeFileSync('updater.conf.json', JSON.stringify({ bundle: { createUpdaterArtifacts: true }, plugins: { updater: { pubkey: process.env.PUBKEY } } }))"
+          echo "config=--config updater.conf.json" >> "$GITHUB_OUTPUT"
       - name: Build
-        run: npx tauri build --bundles ${{ matrix.bundles }} ${{ matrix.args }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        shell: bash
+        # The macOS updater file is the .app archive: add the app bundle when signing.
+        run: npx tauri build --bundles ${{ matrix.bundles }}${{ matrix.name == 'macOS' && steps.updater.outputs.config != '' && ',app' || '' }} ${{ matrix.args }} ${{ steps.updater.outputs.config }}
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.name }}
@@ -154,6 +173,8 @@ jobs:
             src-tauri/target/**/release/bundle/deb/*.deb
             src-tauri/target/**/release/bundle/appimage/*.AppImage
             src-tauri/target/**/release/bundle/dmg/*.dmg
+            src-tauri/target/**/release/bundle/**/*.sig
+            src-tauri/target/**/release/bundle/macos/*.app.tar.gz
 
   android:
     name: Android
@@ -241,6 +262,10 @@ jobs:
       contents: write
       actions: write
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/updater-manifest.mjs, sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}' }
       - uses: actions/download-artifact@v4
         with: { path: artifacts }
       - name: Collect the binaries (all seven kinds, or fail)
@@ -251,6 +276,17 @@ jobs:
           missing=''
           for kind in exe msi deb AppImage dmg apk ipa; do ls upload/*."$kind" >/dev/null 2>&1 || missing="$missing $kind"; done
           if [ -n "$missing" ]; then echo "::error::Missing binaries:$missing"; exit 1; fi
+      # Signed builds: add the updater files and latest.json (what the launcher's Update installs).
+      - name: Updater files and latest.json (signed builds only)
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          find artifacts -type f \( -name '*.sig' -o -name '*.app.tar.gz' \) -exec cp {} upload/ \;
+          if ls upload/*.sig >/dev/null 2>&1; then
+            node scripts/updater-manifest.mjs upload "$GITHUB_REPOSITORY" "$TAG" "See the patch notes: https://www.highlandtactics.com/updates/"
+          else
+            echo "No .sig files: this release has no in-place update (the launcher offers the download)."
+          fi
       # A release made on github.com (or by an earlier run) already exists: attach the binaries to
       # it, replacing older copies, and make sure it is not a draft. Otherwise create it (and the
       # tag, when the release comes from a version bump on main).

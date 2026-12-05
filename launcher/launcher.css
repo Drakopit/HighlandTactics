@@ -35,6 +35,13 @@ button.exit:hover, button.exit:focus-visible { border-color: #e08a8a; box-shadow
 .notes h3 { margin: 14px 0 4px; font-size: 1rem; }
 .notes time { color: var(--muted); font-size: .8rem; margin-left: 8px; }
 .notes ul { margin: 0; padding-left: 18px; }
+button:disabled { opacity: .55; cursor: default; box-shadow: none; }
+.progress { margin-top: 8px; }
+.progress pre {
+  margin: 0 0 4px; padding: 8px 10px; overflow: hidden; white-space: pre;
+  font: 600 .9rem ui-monospace, "Cascadia Mono", Consolas, monospace; color: #7cddc5;
+  background: rgba(10, 16, 22, .85); border: 1px solid var(--line); border-radius: 6px;
+}
 .fine { color: var(--muted); font-size: .85rem; }
 footer { grid-column: 1; align-self: end; }
 footer p { margin: 0 0 4px; }
