@@ -1,6 +1,6 @@
 /**
  * The Guide page (guide/): how to play, progression, quests, the Sunken Crypt and the FAQ, in the
- * game's own words and numbers (GameForgeJS.Demos highland-tactics-3d: the in-game guide text,
+ * game's own words and numbers (HighlandTactics3D: the in-game guide text,
  * HighlandCampaign.js, Quests.js and Dungeons.js; docs/PROGRESSION.md). Public knowledge only.
  * A `pt` object on an entry holds its Brazilian Portuguese copy. "Highlands" stays untranslated.
  */

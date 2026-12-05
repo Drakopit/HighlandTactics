@@ -1,7 +1,7 @@
 # Highland Tactics
 
 The product around the game. The game itself lives in
-[GameForgeJS.Demos](https://github.com/Drakopit/GameForgeJS.Demos/tree/master/examples/highland-tactics-3d)
+[HighlandTactics3D](https://github.com/Drakopit/HighlandTactics3D)
 and its server in Highland.Server. This repository holds:
 
 | Folder | What |
@@ -14,7 +14,7 @@ and its server in Highland.Server. This repository holds:
 
 ## Building locally
 
-The checkouts sit side by side: `GameForgeJS`, `GameForgeJS.Tools`, `GameForgeJS.Demos` and this folder.
+The checkouts sit side by side: `GameForgeJS`, `GameForgeJS.Tools`, `HighlandTactics3D` and this folder.
 
 ```sh
 npm install
@@ -34,7 +34,7 @@ npm run android:sync && npm run android:build   # → dist/highland-tactics.apk
 **The rule: every change that affects the game ships as a release with its binaries.** Nothing
 reaches players as source only.
 
-- **Game and engine changes** (GameForgeJS.Demos `examples/highland-tactics-3d`, GameForgeJS `src`):
+- **Game and engine changes** (HighlandTactics3D, GameForgeJS `src`):
   the Game sync workflow checks them every 30 minutes. When either moved since `game.lock.json`, it
   bumps the patch version, records the two commits, tags `vX.Y.Z`, runs the release for that tag and
   rebuilds highlandtactics.com/play from the same game commit. Run it by hand (Actions → Game sync)
@@ -75,7 +75,7 @@ Secrets the workflows use:
 
 | Secret | Why | Without it |
 | --- | --- | --- |
-| `TOOLS_TOKEN` | Read access to the private GameForgeJS.Demos and GameForgeJS.Tools repositories, for the web build. | The release cannot build. |
+| `TOOLS_TOKEN` | Read access to the private HighlandTactics3D and GameForgeJS.Tools repositories, for the web build. | The release cannot build. |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Release signing for the APK. | The APK is debug-signed (it still installs by sideloading). |
 | `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (+ the variable `TAURI_UPDATER_PUBKEY`) | Signs the desktop updater files and writes `latest.json`, so the launcher's **Update** installs in place. | No in-place update: the launcher offers the installer download, as before. |
 

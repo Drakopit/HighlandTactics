@@ -11,7 +11,7 @@ window.HighlandSite = {
     donate: '',
     // Set when a newsletter list exists.
     newsletter: '',
-    source: 'https://github.com/Drakopit/GameForgeJS.Demos/tree/master/examples/highland-tactics-3d',
+    source: 'https://github.com/Drakopit/HighlandTactics3D',
     // Every release, newest first (the Downloads buttons fall back to this page).
     releases: 'https://github.com/Drakopit/HighlandTactics/releases',
   },
@@ -69,7 +69,7 @@ window.HighlandSite = {
         { name: "Sanctuary", kind: 'active', text: "Shield an ally from 10 damage.", pt: { name: "Santuário", text: "Protege um aliado de 10 de dano." } },
       ] },
   ],
-  // The seven zones, in the game's words (GameForgeJS.Demos highland-tactics-3d: WorldMaps.js and
+  // The seven zones, in the game's words (HighlandTactics3D: WorldMaps.js and
   // the zone.<id>.subtitle dictionary entries). Keep both in step with the Game Bible canon.
   // `story`, `dangers` and `people` fill the Worlds page (worlds/), as the in-game Codex tells them.
   regions: [
@@ -136,6 +136,12 @@ window.HighlandSite = {
       pt: { title: 'O alfa de Highland está aberto', body: 'Highland Tactics pode ser jogado no navegador num mundo compartilhado. Crie uma conta, escolha uma vocação e encontre outros heróis em Hearthvale.' } },
   ],
   patches: [
+    { version: 'alpha 0.7.5', date: '2026-12-05',
+      lines: ['The game now builds from its own home, so updates reach the apps and the browser together as before.'],
+      pt: { lines: ['O jogo agora é montado a partir do seu próprio repositório, e as atualizações continuam chegando juntas aos aplicativos e ao navegador.'] } },
+    { version: 'alpha 0.7.4', date: '2026-12-05',
+      lines: ['Maps can now block the tiles around a building or prop, not just the one it stands on, ready for the larger structures in upcoming maps.', 'A new ground warp, a glowing circle of rings and rising motes, is ready for upcoming routes between maps.'],
+      pt: { lines: ['Os mapas agora podem bloquear as casas ao redor de uma construção ou objeto, não só aquela onde ele está, prontos para as estruturas maiores dos próximos mapas.', 'Um novo portal de chão, um círculo brilhante de anéis e partículas subindo, está pronto para as próximas rotas entre mapas.'] } },
     { version: 'alpha 0.7.2', date: '2026-12-05',
       lines: ['The desktop launcher updates itself: click Update and watch the progress bar (percentage, size and speed) while it downloads, installs and restarts. Offline or if an update fails, you can still play or download the installer.'],
       pt: { lines: ['O inicializador para computador se atualiza sozinho: clique em Atualizar e acompanhe a barra de progresso (porcentagem, tamanho e velocidade) enquanto ele baixa, instala e reinicia. Sem internet ou se a atualização falhar, você ainda pode jogar ou baixar o instalador.'] } },

@@ -1,7 +1,7 @@
 name: Release
 
 # Builds every platform (Windows NSIS + MSI, Linux deb + AppImage, macOS dmg, Android APK, iOS
-# unsigned ipa) from the game and engine commits in game.lock.json (GameForgeJS.Demos and GameForgeJS
+# unsigned ipa) from the game and engine commits in game.lock.json (HighlandTactics3D and GameForgeJS
 # master when the release's commit has no lock) and attaches them all to a GitHub release.
 # Game changes release themselves: game-sync.yml bumps the version and runs this workflow.
 # A release is published by any of:
@@ -45,7 +45,7 @@ jobs:
       version: ${{ steps.pick.outputs.version }}
       build: ${{ steps.pick.outputs.build }}
       publish: ${{ steps.pick.outputs.publish }}
-      demos: ${{ steps.pick.outputs.demos }}
+      game: ${{ steps.pick.outputs.game }}
       engine: ${{ steps.pick.outputs.engine }}
     steps:
       - uses: actions/checkout@v4
@@ -78,10 +78,11 @@ jobs:
           # The game and engine commits this release is built from (game.lock.json at the release's commit).
           if [ "$ref" = "$GITHUB_SHA" ]; then source=HEAD; else git fetch -q --depth=1 origin "$ref" && source=FETCH_HEAD; fi
           lock=$(git show "$source:game.lock.json" 2>/dev/null || echo '{}')
-          demos=$(printf '%s' "$lock" | node -p "const l = JSON.parse(require('fs').readFileSync(0, 'utf8')); /^[0-9a-f]{40}$/.test(l.demos ?? '') ? l.demos : 'master'")
+          # Locks from before the game had its own repository name a GameForgeJS.Demos commit (`demos`): those build HighlandTactics3D master.
+          game=$(printf '%s' "$lock" | node -p "const l = JSON.parse(require('fs').readFileSync(0, 'utf8')); /^[0-9a-f]{40}$/.test(l.game ?? '') ? l.game : 'master'")
           engine=$(printf '%s' "$lock" | node -p "const l = JSON.parse(require('fs').readFileSync(0, 'utf8')); /^[0-9a-f]{40}$/.test(l.engine ?? '') ? l.engine : 'master'")
-          echo "tag=$tag ref=$ref version=$version build=$build publish=$publish demos=$demos engine=$engine"
-          { echo "tag=$tag"; echo "ref=$ref"; echo "version=$version"; echo "build=$build"; echo "publish=$publish"; echo "demos=$demos"; echo "engine=$engine"; } >> "$GITHUB_OUTPUT"
+          echo "tag=$tag ref=$ref version=$version build=$build publish=$publish game=$game engine=$engine"
+          { echo "tag=$tag"; echo "ref=$ref"; echo "version=$version"; echo "build=$build"; echo "publish=$publish"; echo "game=$game"; echo "engine=$engine"; } >> "$GITHUB_OUTPUT"
 
   web:
     name: Web build (player)
@@ -95,7 +96,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { repository: Drakopit/GameForgeJS, path: GameForgeJS, ref: '${{ needs.version.outputs.engine }}' }
       - uses: actions/checkout@v4
-        with: { repository: Drakopit/GameForgeJS.Demos, path: GameForgeJS.Demos, ref: '${{ needs.version.outputs.demos }}', token: '${{ secrets.TOOLS_TOKEN }}' }
+        with: { repository: Drakopit/HighlandTactics3D, path: HighlandTactics3D, ref: '${{ needs.version.outputs.game }}', token: '${{ secrets.TOOLS_TOKEN }}' }
       - uses: actions/checkout@v4
         with: { repository: Drakopit/GameForgeJS.Tools, path: GameForgeJS.Tools, token: '${{ secrets.TOOLS_TOKEN }}' }
       - uses: actions/setup-node@v4
@@ -294,7 +295,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
-          DEMOS: ${{ needs.version.outputs.demos }}
+          GAME: ${{ needs.version.outputs.game }}
           ENGINE: ${{ needs.version.outputs.engine }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -303,7 +304,7 @@ jobs:
           else
             gh release create "$TAG" upload/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
               --title "Highland Tactics $TAG" --prerelease --generate-notes \
-              --notes "Game build: GameForgeJS.Demos ${DEMOS:0:7}, engine GameForgeJS ${ENGINE:0:7}."
+              --notes "Game build: HighlandTactics3D ${GAME:0:7}, engine GameForgeJS ${ENGINE:0:7}."
           fi
           echo "Assets of $TAG:"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
@@ -312,5 +313,5 @@ jobs:
       - name: Refresh the site's download links
         env:
           GH_TOKEN: ${{ github.token }}
-          DEMOS: ${{ needs.version.outputs.demos }}
-        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f demos_ref="${DEMOS:-master}"
+          GAME: ${{ needs.version.outputs.game }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f game_ref="${GAME:-master}"
