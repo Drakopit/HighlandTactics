@@ -136,6 +136,9 @@ window.HighlandSite = {
       pt: { title: 'O alfa de Highland está aberto', body: 'Highland Tactics pode ser jogado no navegador num mundo compartilhado. Crie uma conta, escolha uma vocação e encontre outros heróis em Hearthvale.' } },
   ],
   patches: [
+    { version: 'alpha 0.7.2', date: '2026-12-05',
+      lines: ['The desktop launcher updates itself: click Update and watch the progress bar (percentage, size and speed) while it downloads, installs and restarts. Offline or if an update fails, you can still play or download the installer.'],
+      pt: { lines: ['O inicializador para computador se atualiza sozinho: clique em Atualizar e acompanhe a barra de progresso (porcentagem, tamanho e velocidade) enquanto ele baixa, instala e reinicia. Sem internet ou se a atualização falhar, você ainda pode jogar ou baixar o instalador.'] } },
     { version: 'alpha 0.7.1', date: '2026-12-04',
       lines: ['Doors and roads now land you on a clean tile right beside the way back, facing into the map; no more arriving on an odd spot (Hearthvale, Ashen Ridge and Mistfell roads fixed).', 'Answering a party battle call or being moved by staff lands you on the nearest free tile, never inside a building or on a door.', 'Party, guild and trade messages now read in Portuguese too.', 'The merchant’s item card compares the item with what you wear instead of calling it equipped.'],
       pt: { lines: ['Portas e estradas agora deixam você numa casa livre logo ao lado do caminho de volta, virado para o mapa; nada de chegar num ponto estranho (estradas de Hearthvale, Cordilheira Cinzenta e Mistfell corrigidas).', 'Atender a um chamado de batalha do grupo ou ser levado pela equipe deixa você na casa livre mais próxima, nunca dentro de um prédio ou sobre uma porta.', 'Mensagens de grupo, guilda e troca agora também aparecem em português.', 'A carta de item do mercador compara o item com o que você usa, em vez de dizer que ele está equipado.'] } },

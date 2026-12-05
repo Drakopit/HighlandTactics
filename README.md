@@ -77,6 +77,31 @@ Secrets the workflows use:
 | --- | --- | --- |
 | `TOOLS_TOKEN` | Read access to the private GameForgeJS.Demos and GameForgeJS.Tools repositories, for the web build. | The release cannot build. |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Release signing for the APK. | The APK is debug-signed (it still installs by sideloading). |
+| `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (+ the variable `TAURI_UPDATER_PUBKEY`) | Signs the desktop updater files and writes `latest.json`, so the launcher's **Update** installs in place. | No in-place update: the launcher offers the installer download, as before. |
+
+### In-place updates (the launcher)
+
+The desktop launcher checks `https://www.highlandtactics.com/updates/latest.json` (the Tauri updater,
+`plugins.updater` in `src-tauri/tauri.conf.json`) and, when a newer version exists, shows **Update
+vX.Y.Z / Atualizar vX.Y.Z**: it downloads with a live progress bar (percentage, MB, speed), verifies
+the signature, installs and relaunches. Offline, it says so and still plays; without a manifest or
+when the update fails, it offers the installer download instead.
+
+The manifest exists only for signed releases. One-time setup, done by the owner on their own machine
+(never paste the private key or its password anywhere else):
+
+```powershell
+npx tauri signer generate -w $HOME\.tauri\highland.key        # asks for a password
+gh secret set TAURI_SIGNING_PRIVATE_KEY -R Drakopit/HighlandTactics -f $HOME\.tauri\highland.key
+gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD -R Drakopit/HighlandTactics   # type the password
+gh variable set TAURI_UPDATER_PUBKEY -R Drakopit/HighlandTactics -f $HOME\.tauri\highland.key.pub
+```
+
+The next release then builds the `.sig` files (and the macOS `.app.tar.gz`), writes `latest.json`
+with `scripts/updater-manifest.mjs` and attaches it; the Site workflow publishes it at
+`/updates/latest.json`. Builds from before the key keep offering the download once; from the first
+signed build on, updates install in place. Keep `highland.key` backed up: a lost key means players
+must reinstall by hand once.
 
 An App Store or TestFlight build also needs an Apple Developer account and signing set up. Until then the iOS artifact is an unsigned .ipa.
 
