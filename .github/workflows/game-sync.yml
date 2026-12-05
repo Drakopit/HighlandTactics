@@ -58,7 +58,7 @@ jobs:
           changed=false
           if [ "$game" != "$locked_game" ] || [ "$engine" != "$locked_engine" ] || [ "$FORCE" = true ]; then changed=true; fi
           echo "game $locked_game -> $game, engine $locked_engine -> $engine, release: $changed"
-          { echo "game=$game"; echo "engine=$engine"; echo "changed=$changed"; } >> "$GITHUB_OUTPUT"
+          { echo "game=$game"; echo "engine=$engine"; echo "changed=$changed"; echo "locked_game=$locked_game"; echo "locked_engine=$locked_engine"; } >> "$GITHUB_OUTPUT"
       - name: Bump the version, record the commits, tag
         id: bump
         if: steps.heads.outputs.changed == 'true'
@@ -85,6 +85,7 @@ jobs:
           echo "tag=v$next" >> "$GITHUB_OUTPUT"
       # Pushes made with this workflow's token start no workflows, so both are started here.
       - name: Build and publish the release, and redeploy /play
+        id: dispatch
         if: steps.heads.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -94,3 +95,50 @@ jobs:
           gh workflow run release.yml --ref main -f tag="$TAG"
           gh workflow run pages.yml --ref main -f game_ref="$GAME"
           echo "::notice::Releasing $TAG (game ${GAME:0:7}); /play is being rebuilt from the same commit."
+      # Always: locked vs newest commits, whether it released, and what it started.
+      - name: Summary
+        if: always()
+        env:
+          GAME: ${{ steps.heads.outputs.game }}
+          ENGINE: ${{ steps.heads.outputs.engine }}
+          LOCKED_GAME: ${{ steps.heads.outputs.locked_game }}
+          LOCKED_ENGINE: ${{ steps.heads.outputs.locked_engine }}
+          CHANGED: ${{ steps.heads.outputs.changed }}
+          FORCE: ${{ github.event.inputs.force }}
+          TAG: ${{ steps.bump.outputs.tag }}
+          HEADS: ${{ steps.heads.outcome }}
+          BUMP: ${{ steps.bump.outcome }}
+          DISPATCH: ${{ steps.dispatch.outcome }}
+        run: |
+          icon() { case "$1" in success) echo "✅ success" ;; failure) echo "❌ failure" ;; skipped) echo "⏭️ skipped" ;; cancelled) echo "🚫 cancelled" ;; *) echo "${1:-—}" ;; esac; }
+          row() { if [ -z "$3" ]; then echo "| $1 | \`${2:0:7}\` | — | — |"; elif [ "$2" = "$3" ]; then echo "| $1 | \`${2:0:7}\` | \`${3:0:7}\` | no |"; else echo "| $1 | \`${2:0:7}\` | \`${3:0:7}\` | **yes** |"; fi; }
+          if [ "$HEADS" = failure ] || [ "$BUMP" = failure ] || [ "$DISPATCH" = failure ]; then heading="❌ failed"
+          elif [ "$DISPATCH" = success ]; then heading="✅ released ${TAG}"
+          elif [ "$CHANGED" = true ]; then heading="⚠️ change found but not released (${BUMP:-—} / ${DISPATCH:-—})"
+          else heading="✅ up to date: nothing to release"; fi
+          {
+            echo "### Game sync: ${heading}"
+            echo
+            echo "- **Trigger:** ${GITHUB_EVENT_NAME}$([ "$FORCE" = true ] && echo ' (force)')"
+            echo
+            if [ -n "$GAME" ]; then
+              echo "| | Locked | Newest on master | Changed |"
+              echo "|---|---|---|---|"
+              row "Game (HighlandTactics3D)" "$LOCKED_GAME" "$GAME"
+              row "Engine (GameForgeJS src)" "$LOCKED_ENGINE" "$ENGINE"
+              echo
+            else
+              echo "Could not read the newest game or engine commit (check the \`TOOLS_TOKEN\` secret)."
+              echo
+            fi
+            if [ "$DISPATCH" = success ]; then
+              echo "- **Tag:** \`${TAG}\` pushed to main"
+              echo "- **Started:** [Release](https://github.com/${GITHUB_REPOSITORY}/actions/workflows/release.yml) for \`${TAG}\`, [Site](https://github.com/${GITHUB_REPOSITORY}/actions/workflows/pages.yml) with game \`${GAME:0:7}\`"
+              echo
+            fi
+            echo "| Step | Result |"
+            echo "|---|---|"
+            echo "| Compare with game.lock.json | $(icon "$HEADS") |"
+            echo "| Bump, record, tag | $(icon "$BUMP") |"
+            echo "| Start Release and Site | $(icon "$DISPATCH") |"
+          } >> "$GITHUB_STEP_SUMMARY"

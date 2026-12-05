@@ -315,3 +315,58 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GAME: ${{ needs.version.outputs.game }}
         run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f game_ref="${GAME:-master}"
+
+  # One summary on the run's page, also when a build failed: what was built from which commits,
+  # every job's result (each desktop platform on its own row), and the release with its files.
+  summary:
+    name: Summary
+    needs: [version, web, desktop, android, ios, release]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Write the run summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+          VERSION: ${{ needs.version.outputs.version }}
+          REF: ${{ needs.version.outputs.ref }}
+          GAME: ${{ needs.version.outputs.game }}
+          ENGINE: ${{ needs.version.outputs.engine }}
+          PUBLISH: ${{ needs.version.outputs.publish }}
+          BUILD: ${{ needs.version.outputs.build }}
+          RELEASE: ${{ needs.release.result }}
+        run: |
+          icon() { case "$1" in success) echo "✅ success" ;; failure) echo "❌ failure" ;; skipped) echo "⏭️ skipped" ;; cancelled) echo "🚫 cancelled" ;; *) echo "${1:-—}" ;; esac; }
+          short() { if [ ${#1} = 40 ]; then echo "\`${1:0:7}\`"; elif [ -n "$1" ]; then echo "\`$1\`"; else echo "—"; fi; }
+          jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=50" \
+            --jq '.jobs[] | select(.name != "Summary") | "\(.name)\t\(.conclusion // .status)"' 2>/dev/null)"
+          failed="$(printf '%s\n' "$jobs" | awk -F'\t' '$2 == "failure" { print $1 }' | paste -sd ',' - | sed 's/,/, /g')"
+          if [ "$BUILD" = false ]; then heading="⏭️ nothing to release (${TAG} exists)"
+          elif [ -n "$failed" ]; then heading="❌ failed: ${failed}"
+          elif [ "$PUBLISH" = true ] && [ "$RELEASE" = success ]; then heading="✅ ${TAG} published"
+          elif [ "$PUBLISH" = true ]; then heading="❌ ${TAG} not published"
+          else heading="✅ built (no tag: nothing published)"; fi
+          {
+            echo "### Release: ${heading}"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Tag / version | ${TAG:-—} · ${VERSION:-—} |"
+            echo "| Built from | HighlandTactics $(short "$REF") · game HighlandTactics3D $(short "$GAME") · engine GameForgeJS $(short "$ENGINE") |"
+            echo "| Trigger | ${GITHUB_EVENT_NAME} on \`${GITHUB_REF_NAME}\` · by ${GITHUB_ACTOR} |"
+            echo
+            if [ -n "$jobs" ]; then
+              echo "| Job | Result |"
+              echo "|---|---|"
+              printf '%s\n' "$jobs" | while IFS=$'\t' read -r name result; do echo "| ${name} | $(icon "$result") |"; done
+              echo
+            fi
+            if [ "$PUBLISH" = true ] && [ -n "$TAG" ]; then
+              assets="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,isDraft,isPrerelease,assets \
+                --jq '"**Release:** \(.url)\(if .isPrerelease then " (prerelease)" else "" end)\(if .isDraft then " (draft)" else "" end)\n\n| File | Size |\n|---|---|\n" + ([.assets[] | "| `\(.name)` | \((.size / 1048576 * 10 | floor) / 10) MB |"] | join("\n"))' 2>/dev/null)"
+              if [ -n "$assets" ]; then echo "$assets"; else echo "**Release:** ${TAG} not found on GitHub."; fi
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
