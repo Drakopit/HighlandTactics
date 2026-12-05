@@ -67,3 +67,34 @@ jobs:
             exit 1
           fi
           echo "Version $before -> $after: merging releases it."
+
+  # One table on the run's page: commit, and each job's result.
+  summary:
+    name: Summary
+    needs: [site, desktop, release-rule]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write the run summary
+        env:
+          SITE: ${{ needs.site.result }}
+          DESKTOP: ${{ needs.desktop.result }}
+          RULE: ${{ needs.release-rule.result }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          icon() { case "$1" in success) echo "✅ success" ;; failure) echo "❌ failure" ;; skipped) echo "⏭️ skipped" ;; cancelled) echo "🚫 cancelled" ;; *) echo "${1:-—}" ;; esac; }
+          overall="✅ passed"
+          for result in "$SITE" "$DESKTOP" "$RULE"; do
+            case "$result" in failure|cancelled) overall="❌ failed" ;; esac
+          done
+          {
+            echo "### CI ${overall}"
+            echo
+            echo "- **Commit:** \`${GITHUB_SHA::7}\` on \`${HEAD_REF:-$GITHUB_REF_NAME}\` (${GITHUB_EVENT_NAME}, by ${GITHUB_ACTOR})"
+            echo
+            echo "| Job | Result |"
+            echo "|---|---|"
+            echo "| Site and configs | $(icon "$SITE") |"
+            echo "| Desktop app compiles | $(icon "$DESKTOP") |"
+            echo "| App changes bump the version (pull requests only) | $(icon "$RULE") |"
+          } >> "$GITHUB_STEP_SUMMARY"

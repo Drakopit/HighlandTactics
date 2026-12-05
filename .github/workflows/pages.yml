@@ -31,29 +31,36 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # Sibling layout, as on a developer machine (the same as the release's web build).
-      - uses: actions/checkout@v4
+      - id: checkout
+        uses: actions/checkout@v4
         with: { path: HighlandTactics }
-      - uses: actions/checkout@v4
+      - id: engine
+        uses: actions/checkout@v4
         with: { repository: Drakopit/GameForgeJS, path: GameForgeJS }
-      - uses: actions/checkout@v4
+      - id: game
+        uses: actions/checkout@v4
         with: { repository: Drakopit/HighlandTactics3D, path: HighlandTactics3D, ref: '${{ inputs.game_ref || ''master'' }}', token: '${{ secrets.TOOLS_TOKEN }}' }
-      - uses: actions/checkout@v4
+      - id: tools
+        uses: actions/checkout@v4
         with: { repository: Drakopit/GameForgeJS.Tools, path: GameForgeJS.Tools, token: '${{ secrets.TOOLS_TOKEN }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Check the site
+      - id: check
+        name: Check the site
         working-directory: HighlandTactics
         run: node scripts/check-site.mjs
       - name: Install the tools' dependencies
         working-directory: GameForgeJS.Tools
         run: npm ci --omit=dev
-      - name: Build the game into site/play
+      - id: build
+        name: Build the game into site/play
         working-directory: HighlandTactics
         run: node scripts/build-web.mjs --out site/play
       # The Downloads buttons link straight to the newest release's files (prereleases included),
       # read from site/release.json; the browser asks GitHub's API only if that file is missing.
       # release.yml runs this workflow again once a release's binaries are uploaded.
-      - name: Record the newest release for the Downloads buttons
+      - id: release
+        name: Record the newest release for the Downloads buttons
         working-directory: HighlandTactics
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +72,8 @@ jobs:
       # The launcher's update manifest (tauri.conf.json plugins.updater): the newest release's
       # latest.json, published at /updates/latest.json. A release without one (no signing key yet)
       # leaves it out, and the launcher falls back to the installer download.
-      - name: Publish the updater manifest
+      - id: updater
+        name: Publish the updater manifest
         working-directory: HighlandTactics
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,7 +86,50 @@ jobs:
             echo "No latest.json in ${tag:-the newest release}: none published"
           fi
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with: { path: HighlandTactics/site }
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Always: which game and engine commits /play was built from, the version, the page and each step.
+      - name: Summary
+        if: always()
+        env:
+          GAME_REF: ${{ inputs.game_ref || 'master' }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          STEPS: >-
+            Checkout=${{ steps.checkout.outcome }};GameForgeJS checkout=${{ steps.engine.outcome }};HighlandTactics3D checkout=${{ steps.game.outcome }};GameForgeJS.Tools checkout=${{ steps.tools.outcome }};Check the site=${{ steps.check.outcome }};Build the game into site/play=${{ steps.build.outcome }};Newest release for Downloads=${{ steps.release.outcome }};Updater manifest=${{ steps.updater.outcome }};Upload=${{ steps.upload.outcome }};Deploy to Pages=${{ steps.deployment.outcome }}
+          DEPLOY: ${{ steps.deployment.outcome }}
+        run: |
+          icon() { case "$1" in success) echo "✅ success" ;; failure) echo "❌ failure" ;; skipped) echo "⏭️ skipped" ;; cancelled) echo "🚫 cancelled" ;; *) echo "${1:-—}" ;; esac; }
+          sha() { git -C "$1" rev-parse --short=7 HEAD 2>/dev/null || echo "—"; }
+          version="$(node -p "require('./HighlandTactics/package.json').version" 2>/dev/null || echo "—")"
+          downloads="$(node -p "(require('./HighlandTactics/site/release.json') || {}).tag_name || '—'" 2>/dev/null || echo "—")"
+          if [ -f HighlandTactics/site/updates/latest.json ]; then updater="published at /updates/latest.json"; else updater="none (no signed latest.json in the newest release)"; fi
+          failed=""
+          IFS=';' read -ra entries <<< "$STEPS"
+          for entry in "${entries[@]}"; do
+            [ "${entry#*=}" = failure ] && [ -z "$failed" ] && failed="${entry%%=*}"
+          done
+          if [ "$DEPLOY" = success ]; then heading="✅ deployed"; else heading="❌ failed at: ${failed:-cancelled}"; fi
+          {
+            echo "### Site: ${heading}"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            if [ -n "$PAGE_URL" ]; then echo "| Page | ${PAGE_URL} (game at ${PAGE_URL%/}/play/) |"; else echo "| Page | not deployed |"; fi
+            echo "| Site commit | \`${GITHUB_SHA::7}\` on \`${GITHUB_REF_NAME}\` · ${GITHUB_EVENT_NAME} by ${GITHUB_ACTOR} |"
+            echo "| Game | HighlandTactics3D \`$(sha HighlandTactics3D)\` (from \`${GAME_REF}\`) |"
+            echo "| Engine | GameForgeJS \`$(sha GameForgeJS)\` |"
+            echo "| Version | ${version} |"
+            echo "| Downloads point at | ${downloads} |"
+            echo "| Updater manifest | ${updater} |"
+            echo
+            echo "<details><summary>Steps</summary>"
+            echo
+            echo "| Step | Result |"
+            echo "|---|---|"
+            for entry in "${entries[@]}"; do echo "| ${entry%%=*} | $(icon "${entry#*=}") |"; done
+            echo
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
