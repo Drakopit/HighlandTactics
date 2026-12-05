@@ -1,6 +1,6 @@
 /**
  * The world's public lore for the Lore page (lore/), in the game's words: the same canon as the
- * in-game Codex (GameForgeJS.Demos highland-tactics-3d, codex.* dictionary entries). A `pt`
+ * in-game Codex (HighlandTactics3D, codex.* dictionary entries). A `pt`
  * object holds the Brazilian Portuguese copy. "Highlands" is a name: it is never translated.
  *
  * Public knowledge and hints only. This repository and the site are public; the world's hidden

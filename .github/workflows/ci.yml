@@ -52,7 +52,7 @@ jobs:
         with: { fetch-depth: 0 }
       # Changes that alter what the apps ship must release: bump the version in the same pull
       # request (`node scripts/version.mjs set X.Y.Z`); merging it publishes the binaries. Game
-      # changes in GameForgeJS.Demos release on their own (game-sync.yml).
+      # changes in HighlandTactics3D release on their own (game-sync.yml).
       - name: Check the version moved when the apps changed
         env:
           BASE: ${{ github.event.pull_request.base.sha }}

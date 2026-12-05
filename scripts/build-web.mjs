@@ -2,12 +2,11 @@
 // player build: `network.dev: false` (Online only, even on the apps' tauri.localhost /
 // https://localhost origins) and `release.version` from package.json (the in-game footer shows it).
 //
-//   node scripts/build-web.mjs [--game <highland-tactics-3d folder>] [--tools <GameForgeJS.Tools>] [--out <folder>]
+//   node scripts/build-web.mjs [--game <HighlandTactics3D checkout>] [--tools <GameForgeJS.Tools>] [--out <folder>]
 //
 // The Site workflow builds into site/play (--out site/play): www.highlandtactics.com/play.
 //
-// Defaults are sibling checkouts (../GameForgeJS.Demos/examples/highland-tactics-3d and
-// ../GameForgeJS.Tools); CI checks them out next to this repository.
+// Defaults are sibling checkouts (../HighlandTactics3D and ../GameForgeJS.Tools); CI checks them out next to this repository.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -18,7 +17,7 @@ const option = (name, fallback) => {
     const index = process.argv.indexOf(`--${name}`);
     return index > 0 ? path.resolve(process.argv[index + 1]) : fallback;
 };
-const game = option('game', path.resolve(root, '..', 'GameForgeJS.Demos', 'examples', 'highland-tactics-3d'));
+const game = option('game', path.resolve(root, '..', 'HighlandTactics3D'));
 const tools = option('tools', path.resolve(root, '..', 'GameForgeJS.Tools'));
 const out = option('out', path.join(root, 'app'));
 
