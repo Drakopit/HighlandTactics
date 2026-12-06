@@ -65,8 +65,9 @@ else {
 // the Worlds page lists exactly the world map's zones, each with its patrols' level band.
 const gameRoot = process.env.HIGHLAND_GAME ?? path.resolve(site, '..', '..', 'HighlandTactics3D');
 if (config && existsSync(path.join(gameRoot, 'src', 'data', 'WorldMaps.js'))) {
-    const { Zones, Interiors } = await import(pathToFileURL(path.join(gameRoot, 'src', 'data', 'WorldMaps.js')).href);
-    const zones = Object.values(Zones).filter(zone => !Interiors[zone.id]);
+    const { Zones, Interiors, RoomOfZone } = await import(pathToFileURL(path.join(gameRoot, 'src', 'data', 'WorldMaps.js')).href);
+    // Interiors and dungeon halls (a dungeon's rooms, behind its Keeper) are not regions of their own.
+    const zones = Object.values(Zones).filter(zone => !Interiors[zone.id] && !RoomOfZone?.(zone.id));
     const regions = new Map((config.regions ?? []).map(region => [region.id, region]));
     for (const zone of zones) {
         const region = regions.get(zone.id);
