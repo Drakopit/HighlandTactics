@@ -1,6 +1,6 @@
 [package]
 name = "highland-tactics"
-version = "0.7.10"
+version = "0.7.11"
 description = "Highland Tactics desktop app"
 edition = "2021"
 
