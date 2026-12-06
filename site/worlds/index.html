@@ -1,66 +1,261 @@
 <!doctype html>
-<html lang="en" data-title="worldspage.meta.title" data-root="../">
+<html lang="en" data-title="worldspage.meta.title" data-root="../" data-page="worlds">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Worlds · Highland Tactics</title>
-  <meta name="description" data-i18n-attr="content:worldspage.lead" content="Ten zones, from the last market town past the Citadel walls to the Shattered Causeway, and the drowned Duskmire Reach at level 100. The roads open in order as you break the patrols that hold them.">
-  <meta property="og:title" content="Highland Tactics · Worlds">
-  <meta property="og:image" content="../assets/screenshot-battle.jpg">
-  <link rel="icon" href="../assets/icon.png">
+  <meta name="description" data-i18n-attr="content:worldspage.lead" content="Every region of the world map, in the order the roads open: who lives there, what hunts there and what lies below.">
+  <link rel="canonical" href="https://highlandtactics.com/worlds/">
+  <link rel="alternate" hreflang="en" href="https://highlandtactics.com/worlds/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://highlandtactics.com/worlds/?lang=pt-BR">
+  <link rel="alternate" hreflang="x-default" href="https://highlandtactics.com/worlds/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highland Tactics">
+  <meta property="og:title" content="Worlds · Highland Tactics">
+  <meta property="og:description" content="Every region of the world map, in the order the roads open: who lives there, what hunts there and what lies below.">
+  <meta property="og:url" content="https://highlandtactics.com/worlds/">
+  <meta property="og:image" content="https://highlandtactics.com/assets/screenshot-battle.jpg">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Heroes deployed on a terraced battle grid in the Mistfell arena, facing an Ash Legion patrol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1720">
+  <link rel="icon" href="../assets/icon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../config.js" defer></script>
+  <script src="../game-data.js" defer></script>
   <script src="../i18n.js" defer></script>
+  <script src="../render.js" defer></script>
   <script src="../site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
-      <img src="../assets/icon.png" alt="" width="32" height="32">
-      <span>HIGHLAND <small>TACTICS</small></span>
+      <img src="../assets/icon-64.png" alt="" width="32" height="32">
+      <span>Highland <small>Tactics</small></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
-      <span></span><span></span><span></span>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-label" data-i18n="nav.menu">Menu</span>
     </button>
-    <nav id="site-nav" aria-label="Sections">
-      <a href="../" data-i18n="nav.overview">Game</a>
-      <a href="../guide/" data-i18n="nav.guide">Guide</a>
-      <a href="../classes/" data-i18n="nav.classes">Classes</a>
-      <a href="../worlds/" aria-current="page" data-i18n="nav.world">Worlds</a>
-      <a href="../lore/" data-i18n="nav.lore">Lore</a>
-      <a href="../updates/" data-i18n="nav.updates">Updates</a>
-      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    <nav id="site-nav" class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+        <a href="../worlds/" aria-current="page" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
     </nav>
     <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
       <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
       <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
     </div>
-    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+    <a class="button primary small" href="https://www.highlandtactics.com/play/" aria-label="Play Highland Tactics in your browser" data-i18n-attr="aria-label:nav.play.label" data-i18n="nav.play">Play</a>
   </header>
 
-  <main id="top">
-    <section class="band page-head">
+  <main id="main" tabindex="-1">
+    <section class="page-head mist">
       <div class="wrap">
         <h1 data-i18n="worldspage.title">The worlds of the Highlands</h1>
-        <p class="lead" data-i18n="worldspage.lead">Ten zones, from the last market town past the Citadel walls to the Shattered Causeway, and the drowned Duskmire Reach at level 100. The roads open in order as you break the patrols that hold them.</p>
-        <nav class="zone-jump" aria-label="Zones" data-i18n-attr="aria-label:worlds.jump" data-zone-jump></nav>
+        <p data-i18n="worldspage.lead" class="lead">Every region of the world map, in the order the roads open: who lives there, what hunts there and what lies below.</p>
       </div>
     </section>
 
-    <section class="band dark">
-      <div class="wrap zones" data-zones></div>
+    <section class="band" aria-labelledby="route-title">
+      <div class="wrap">
+        <h2 data-i18n="route.title" id="route-title">Where every hero starts</h2>
+        <p data-i18n="route.text" class="lead">You set out from Hearthvale, the last market town before the passes. The first road leads into the fog of Mistfell Pass, where the Ash Legion&#39;s scouts keep watch.</p>
+        <div data-render="route" class="route">
+          <a class="route-stop" href="#hearthvale">
+            <span class="route-step">Start</span>
+            <strong>Hearthvale</strong>
+            <span class="tag">Safe town</span>
+            <span class="route-text">The last market town before the passes</span>
+          </a>
+          <a class="route-stop" href="#mistfell">
+            <span class="route-step">First road</span>
+            <strong>Mistfell Pass</strong>
+            <span class="tag">Lv 1–3</span>
+            <span class="route-text">A fogbound pass where Ash Legion scouts keep watch</span>
+          </a></div>
+      </div>
+    </section>
+
+    <section class="band alt" aria-labelledby="index-title">
+      <div class="wrap with-index">
+        <nav class="index" aria-labelledby="index-title">
+          <h2 data-i18n="worlds.index" id="index-title" class="h4">All regions</h2>
+          <ol data-render="zone-index"><li><a href="#hearthvale"><span>Hearthvale</span> <span class="tag">Safe town</span></a></li><li><a href="#mistfell"><span>Mistfell Pass</span> <span class="tag">Lv 1–3</span></a></li><li><a href="#sunlit-meadow"><span>Sunlit Meadow</span> <span class="tag">Lv 3–4</span></a></li><li><a href="#ashen-ridge"><span>Ashen Ridge</span> <span class="tag">Lv 4–5</span></a></li><li><a href="#whispering-woods"><span>Whispering Woods</span> <span class="tag">Lv 5–6</span></a></li><li><a href="#sunken-ruins"><span>Sunken Ruins</span> <span class="tag">Lv 7–8</span></a></li><li><a href="#highland-citadel"><span>Highland Citadel</span> <span class="tag">Lv 9–10</span></a></li><li><a href="#frostfang-pass"><span>Frostfang Pass</span> <span class="tag">Lv 18–24</span></a></li><li><a href="#shattered-causeway"><span>The Shattered Causeway</span> <span class="tag">Lv 24–30</span></a></li><li><a href="#duskmire-reach"><span>Duskmire Reach</span> <span class="tag">Lv 100</span></a></li></ol>
+        </nav>
+        <div data-render="zones" class="zones"><article class="zone" id="hearthvale">
+            <header>
+              <p class="eyebrow">Where the journey begins</p>
+              <h2>Hearthvale</h2>
+              <p class="tag-row"><span class="tag">Safe town</span></p>
+              <p class="summary">The last market town before the passes</p>
+            </header>
+            <p class="story">Mara Hearthwell&#39;s forge, Bran&#39;s armoury and Edda&#39;s training yard line the square, and the bank keeps what you cannot carry. The town is older than it looks: its cellars go deeper than any cellar needs to, and nobody remembers who dug them.</p>
+            <div class="facets">
+              <details class="facet"><summary>People <span class="count">4</span></summary><ul><li>Mara Hearthwell</li><li>Bran the Armorer</li><li>Edda the Trainer</li><li>Professor Brindle</li></ul></details>
+              
+              
+            </div>
+          </article><article class="zone" id="mistfell">
+            <header>
+              <p class="eyebrow">Stop 1 of 9 · reached from Hearthvale</p>
+              <h2>Mistfell Pass</h2>
+              <p class="tag-row"><span class="tag">Lv 1–3</span></p>
+              <p class="summary">A fogbound pass where Ash Legion scouts keep watch</p>
+            </header>
+            <p class="story">The first road out of Hearthvale. The fog is so thick with the Echo that travellers swear the road is different at dusk than at dawn, and some say it shows them things: a banner that is not there, a column of soldiers marching without a sound.</p>
+            <div class="facets">
+              
+              <details class="facet"><summary>Dangers <span class="count">3</span></summary><ul><li>Fog Strays</li><li>Shadow Hounds</li><li>Mossback Patrol</li></ul></details>
+              
+            </div>
+          </article><article class="zone" id="sunlit-meadow">
+            <header>
+              <p class="eyebrow">Stop 2 of 9 · reached from Hearthvale</p>
+              <h2>Sunlit Meadow</h2>
+              <p class="tag-row"><span class="tag">Lv 3–4</span></p>
+              <p class="summary">Golden outskirts where raiders prowl the fields</p>
+            </header>
+            <p class="story">Farms and orchards on the edge of the safe lands. The farmers say some beasts here move in strange, repeated patterns, as if acting out an old battle no one else can see.</p>
+            <div class="facets">
+              
+              <details class="facet"><summary>Dangers <span class="count">2</span></summary><ul><li>Wild Hounds</li><li>Field Raiders</li></ul></details>
+              
+            </div>
+          </article><article class="zone" id="ashen-ridge">
+            <header>
+              <p class="eyebrow">Stop 3 of 9 · reached from Mistfell Pass</p>
+              <h2>Ashen Ridge</h2>
+              <p class="tag-row"><span class="tag">Lv 4–5</span></p>
+              <p class="summary">Where the returning patrols pour out — break their hold</p>
+            </header>
+            <p class="story">The Legion&#39;s camps here are not ruins: fires are banked, watches change on time, and sentries salute when no one is there. The Ashbound keep their own camps below, and rumour speaks of a man who calls himself Captain Vael.</p>
+            <div class="facets">
+              <details class="facet"><summary>People <span class="count">2</span></summary><ul><li>The Ashbound</li><li>Captain Vael (rumour)</li></ul></details>
+              <details class="facet"><summary>Dangers <span class="count">2</span></summary><ul><li>Ember Circle</li><li>Ashen Vanguard</li></ul></details>
+              <details class="facet" id="hollow-barracks"><summary>Dungeons <span class="count">1</span></summary><div class="dungeon"><h3 class="h4">Hollow Barracks</h3>
+          <p>4 halls, from level 4.</p>
+          <ol class="halls"><li>Barracks Yard <span class="tag">Lv 4</span></li><li>Mess Hall <span class="tag">Lv 5</span></li><li>The Armory <span class="tag">Lv 6</span></li></ol>
+          <details class="spoiler"><summary>Reveal the boss and its reward</summary><p>The last hall, Quartermaster&#39;s Office, holds the boss (level 7). Its first defeat pays: Muster Locket, Worn Muster Roll.</p></details>
+        </div></details>
+            </div>
+          </article><article class="zone" id="whispering-woods">
+            <header>
+              <p class="eyebrow">Stop 4 of 9 · reached from Sunlit Meadow</p>
+              <h2>Whispering Woods</h2>
+              <p class="tag-row"><span class="tag">Lv 5–6</span></p>
+              <p class="summary">An old forest of drifting lights, now haunted by Ash patrols</p>
+            </header>
+            <p class="story">The trees are older than the kingdoms. The Verdant Circle reads the drifting lights like stars, and the scholar Elowen fills notebook after notebook here. Put your hand on the bark at night and, some say, you hear marching.</p>
+            <div class="facets">
+              <details class="facet"><summary>People <span class="count">2</span></summary><ul><li>Elowen</li><li>The Verdant Circle</li></ul></details>
+              <details class="facet"><summary>Dangers <span class="count">2</span></summary><ul><li>Will-o&#39;-Wisps</li><li>Thornwood Stalkers</li></ul></details>
+              
+            </div>
+          </article><article class="zone" id="sunken-ruins">
+            <header>
+              <p class="eyebrow">Stop 5 of 9 · reached from Whispering Woods</p>
+              <h2>Sunken Ruins</h2>
+              <p class="tag-row"><span class="tag">Lv 7–8</span></p>
+              <p class="summary">Flooded catacombs where old things wake</p>
+            </header>
+            <p class="story">The water did not rise by accident, scholars think: whole streets were sunk at once, as if someone wanted them out of sight. Ysolde, the Crypt Keeper, guards the stair to the Sunken Crypt, where the Drowned Warden waits. The Hollow Choir comes here on purpose.</p>
+            <div class="facets">
+              <details class="facet"><summary>People <span class="count">3</span></summary><ul><li>Ysolde, the Crypt Keeper</li><li>The Hollow Choir</li><li>The Pale Witness</li></ul></details>
+              <details class="facet"><summary>Dangers <span class="count">3</span></summary><ul><li>Crypt Stalkers</li><li>Catacomb Warden</li><li>The Drowned Warden (Sunken Crypt)</li></ul></details>
+              <details class="facet" id="sunken-crypt"><summary>Dungeons <span class="count">1</span></summary><div class="dungeon"><h3 class="h4">Sunken Crypt</h3>
+          <p>4 halls, from level 5. 4 Echo depths replay them stronger, up to level 28.</p>
+          <ol class="halls"><li>Crypt Hall <span class="tag">Lv 6</span></li><li>The Ossuary <span class="tag">Lv 7</span></li><li>The Sanctum <span class="tag">Lv 8</span></li></ol>
+          <details class="spoiler"><summary>Reveal the boss and its reward</summary><p>The last hall, Warden&#39;s Vault, holds the boss (level 10). Its first defeat pays: Tempest Mantle.</p></details>
+        </div></details>
+            </div>
+          </article><article class="zone" id="highland-citadel">
+            <header>
+              <p class="eyebrow">Stop 6 of 9 · reached from Ashen Ridge</p>
+              <h2>Highland Citadel</h2>
+              <p class="tag-row"><span class="tag">Lv 9–10</span></p>
+              <p class="summary">The walls where the Ash Legion was broken long ago</p>
+            </header>
+            <p class="story">The fortress is far larger than any garrison needed, and its foundations run down into the rock further than anyone has followed them. On the inner wall, below the soot, an old oath is cut into the stone. Most of it is gone.</p>
+            <div class="facets">
+              
+              <details class="facet"><summary>Dangers <span class="count">3</span></summary><ul><li>Citadel Wardens</li><li>Pyre Conclave</li><li>Arena Champion</li></ul></details>
+              
+            </div>
+          </article><article class="zone" id="frostfang-pass">
+            <header>
+              <p class="eyebrow">Stop 7 of 9 · reached from Ashen Ridge</p>
+              <h2>Frostfang Pass</h2>
+              <p class="tag-row"><span class="tag">Lv 18–24</span></p>
+              <p class="summary">An icebound pass above the Ashen Ridge, where the packs grow fierce</p>
+            </header>
+            <p class="story">Where the Ashen Ridge climbs north, the road turns to ice. The Ash Outriders keep a camp under the north wall and change sentries at dawn and at dusk, though no one has ever seen who relieves them.</p>
+            <div class="facets">
+              
+              <details class="facet"><summary>Dangers <span class="count">5</span></summary><ul><li>Frost Hounds</li><li>Rime Adepts</li><li>Ash Outriders</li><li>Glacier Brutes</li><li>The Frostfang Matriarch</li></ul></details>
+              
+            </div>
+          </article><article class="zone" id="shattered-causeway">
+            <header>
+              <p class="eyebrow">Stop 8 of 9 · reached from Highland Citadel</p>
+              <h2>The Shattered Causeway</h2>
+              <p class="tag-row"><span class="tag">Lv 24–30</span></p>
+              <p class="summary">A broken stone road across the lake beyond the Citadel</p>
+            </header>
+            <p class="story">A stone road that once crossed the lake beyond the Citadel, broken now in a dozen places. Old ferrymen swear the road was whole in their grandparents&#39; day; the chronicles say it fell long before. Both cannot be right.</p>
+            <div class="facets">
+              
+              <details class="facet"><summary>Dangers <span class="count">5</span></summary><ul><li>Causeway Stalkers</li><li>Echo Shades</li><li>Ash Arbalests</li><li>Stone Colossi</li><li>The Causeway Titan</li></ul></details>
+              
+            </div>
+          </article><article class="zone" id="duskmire-reach">
+            <header>
+              <p class="eyebrow">Stop 9 of 9 · reached from Hearthvale</p>
+              <h2>Duskmire Reach</h2>
+              <p class="tag-row"><span class="tag">Lv 100</span></p>
+              <p class="summary">A drowned battlefield where the old war never ended</p>
+            </header>
+            <p class="story">West of Hearthvale, reeds grow through rusted shields. Its hosts hunt anyone far below them who strays close. Hearthvale&#39;s elders tell their grandchildren the war here ended long ago; the dead in the mire never heard.</p>
+            <div class="facets">
+              
+              <details class="facet"><summary>Dangers <span class="count">3</span></summary><ul><li>The Drowned Warhost</li><li>Mire Colossi</li><li>Duskmire Wraiths</li></ul></details>
+              
+            </div>
+          </article></div>
+      </div>
       <div class="wrap">
         <div class="actions">
-          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
-          <a class="button" href="../lore/" data-i18n="more.lore">Read the full lore →</a>
+          <a class="button primary" href="https://www.highlandtactics.com/play/" data-i18n="hero.play">Play in the browser</a>
+          <a class="button" href="../guide/" data-i18n="more.guide">Learn the basics in the guide</a>
+          <a class="button" href="../lore/" data-i18n="more.lore">Read the lore</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
-    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+    <div class="wrap footer-grid">
+      <p class="footer-brand"><strong>Highland Tactics</strong> <span data-i18n="footer.made">A free turn-based tactics MMO in the shared Highlands.</span></p>
+      <nav class="footer-links" aria-label="All pages" data-i18n-attr="aria-label:nav.footer">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
+        <a href="https://github.com/Drakopit/HighlandTactics" data-i18n="footer.source">Site repository</a>
+        <a href="https://github.com/Drakopit/HighlandTactics/issues" data-i18n="footer.issues">Report a problem</a>
+      </nav>
+      <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+      <p class="fine">© 2026 Highland Tactics · <span data-game-ref title="HighlandTactics3D c090f0297055b5ee2690666ae254b8cd169c355e">game c090f02</span></p>
+    </div>
   </footer>
 </body>
 </html>

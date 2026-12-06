@@ -1,74 +1,171 @@
 <!doctype html>
-<html lang="en" data-title="updatespage.meta.title" data-root="../">
+<html lang="en" data-title="updatespage.meta.title" data-root="../" data-page="updates">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Updates · Highland Tactics</title>
-  <meta name="description" data-i18n-attr="content:updatespage.lead" content="Everything that changed in the Highlands, newest first. Every game update ships to the browser and to all the apps at once.">
+  <meta name="description" data-i18n-attr="content:updatespage.lead" content="What changed in the Highlands, newest first. Every game update ships to the browser and to all the apps at once.">
+  <link rel="canonical" href="https://highlandtactics.com/updates/">
+  <link rel="alternate" hreflang="en" href="https://highlandtactics.com/updates/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://highlandtactics.com/updates/?lang=pt-BR">
+  <link rel="alternate" hreflang="x-default" href="https://highlandtactics.com/updates/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highland Tactics">
   <meta property="og:title" content="Updates · Highland Tactics">
-  <meta property="og:image" content="../assets/screenshot-battle.jpg">
-  <link rel="icon" href="../assets/icon.png">
+  <meta property="og:description" content="What changed in the Highlands, newest first. Every game update ships to the browser and to all the apps at once.">
+  <meta property="og:url" content="https://highlandtactics.com/updates/">
+  <meta property="og:image" content="https://highlandtactics.com/assets/screenshot-battle.jpg">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Heroes deployed on a terraced battle grid in the Mistfell arena, facing an Ash Legion patrol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1720">
+  <link rel="icon" href="../assets/icon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../config.js" defer></script>
   <script src="../i18n.js" defer></script>
+  <script src="../render.js" defer></script>
   <script src="../site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
-      <img src="../assets/icon.png" alt="" width="32" height="32">
-      <span>HIGHLAND <small>TACTICS</small></span>
+      <img src="../assets/icon-64.png" alt="" width="32" height="32">
+      <span>Highland <small>Tactics</small></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
-      <span></span><span></span><span></span>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-label" data-i18n="nav.menu">Menu</span>
     </button>
-    <nav id="site-nav" aria-label="Sections">
-      <a href="../" data-i18n="nav.overview">Game</a>
-      <a href="../guide/" data-i18n="nav.guide">Guide</a>
-      <a href="../classes/" data-i18n="nav.classes">Classes</a>
-      <a href="../worlds/" data-i18n="nav.world">Worlds</a>
-      <a href="../lore/" data-i18n="nav.lore">Lore</a>
-      <a href="../updates/" aria-current="page" data-i18n="nav.updates">Updates</a>
-      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    <nav id="site-nav" class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" aria-current="page" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
     </nav>
     <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
       <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
       <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
     </div>
-    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+    <a class="button primary small" href="https://www.highlandtactics.com/play/" aria-label="Play Highland Tactics in your browser" data-i18n-attr="aria-label:nav.play.label" data-i18n="nav.play">Play</a>
   </header>
 
-  <main id="top">
-    <section class="band page-head">
-      <div class="wrap">
+  <main id="main" tabindex="-1">
+    <section class="page-head">
+      <div class="wrap narrow">
         <h1 data-i18n="updatespage.title">News and patch notes</h1>
-        <p class="lead" data-i18n="updatespage.lead">Everything that changed in the Highlands, newest first. Every game update ships to the browser and to all the apps at once.</p>
+        <p data-i18n="updatespage.lead" class="lead">What changed in the Highlands, newest first. Every game update ships to the browser and to all the apps at once.</p>
+        <article data-render="latest-patch" class="latest"><p class="eyebrow"><time datetime="2026-12-06">December 6, 2026</time></p>
+          <h2>Latest: alpha 0.7.12</h2>
+          <ul class="highlights"><li>Crafting: Alchemy at the alchemist&#39;s shop, Smithing with Mara and Leatherwork with Bran turn materials and gold into items. Each craft gives profession XP; the Craft sheet shows recipes by tier and what you carry against what you need.</li><li>Gathering: herb patches, ash veins, rime crystals and causeway rubble stand in six field zones. Stand beside one to gather its material and earn Gathering XP; it regrows for you after a while.</li><li>Market Board: in the Strongroom, Wren the Broker takes listings from online heroes. Browse by category and price, buy, cancel, collect sales from the mailbox, and type the exact asking price.</li></ul>
+          <p><a class="more" href="#v0.7.12">Read every note of this version</a></p></article>
       </div>
     </section>
 
-    <section class="band dark">
-      <div class="wrap two">
-        <div>
-          <h2 data-i18n="news.title">News</h2>
-          <div data-news></div>
+    <section class="band alt" aria-label="News or patch notes" data-i18n-attr="aria-label:updates.tabs">
+      <div class="wrap narrow">
+        <div class="tablist" role="tablist" aria-label="News or patch notes" data-i18n-attr="aria-label:updates.tabs" hidden data-tabs>
+          <button type="button" role="tab" id="tab-news" aria-controls="news" aria-selected="true" data-i18n="tab.news">News</button>
+          <button type="button" role="tab" id="tab-patches" aria-controls="patches" aria-selected="false" tabindex="-1" data-i18n="tab.patches">Patch notes</button>
         </div>
-        <div>
-          <h2 data-i18n="patches.title">Patch notes</h2>
-          <div data-patches></div>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="actions">
-          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
-          <a class="button" href="../#downloads" data-i18n="hero.download">Download</a>
-        </div>
+        <section id="news" class="tabpanel" aria-labelledby="news-heading">
+          <h2 data-i18n="tab.news" id="news-heading">News</h2>
+          <div data-render="news-list" class="stack"><details class="entry" id="news-2026-12-06-0" open>
+          <summary><time datetime="2026-12-06">December 6, 2026</time> <span class="entry-title">Crafting, gathering and the Market Board</span></summary>
+          <p>The Highlands get a working economy. Gather herbs, ash and crystals in the field, craft potions, weapons and armour at the Hearthvale shops, and trade with other heroes on Wren&#39;s Market Board in the Strongroom. Your battle bar is now yours to arrange.</p></details><details class="entry" id="news-2026-12-06-1">
+          <summary><time datetime="2026-12-06">December 6, 2026</time> <span class="entry-title">Attributes, Lock and Dodge</span></summary>
+          <p>Heroes now grow through five attributes, Vitality, Strength, Intelligence, Dexterity and Luck, and a new character sheet shows exactly what each point does. Lock and Dodge make positioning matter: slipping away from an adjacent enemy can cost movement or pin you in place. Existing heroes get all their points back to spend again, and the fields past level 30 now hold far tougher foes with bigger rewards.</p></details><details class="entry" id="news-2026-12-04-2">
+          <summary><time datetime="2026-12-04">December 4, 2026</time> <span class="entry-title">Frostfang Pass and the Shattered Causeway</span></summary>
+          <p>Two new zones open past the Citadel: Frostfang Pass for levels 18 to 24 and the Shattered Causeway for levels 24 to 30, each with new foes, a boss and loot. Elite foes now plan their turns. Skills climb to rank 5, every calling learns two new skills, and your party can call you into its battles from anywhere in the Highlands.</p></details><details class="entry" id="news-2026-12-03-3">
+          <summary><time datetime="2026-12-03">December 3, 2026</time> <span class="entry-title">Hearthvale opens its doors</span></summary>
+          <p>Hearthvale has its first interiors. Step through the forge door into Hearthwell House, where Mara and Bran now trade, or through the vault door into the Strongroom to visit Orrin the Banker.</p></details><details class="entry" id="news-2026-12-03-4">
+          <summary><time datetime="2026-12-03">December 3, 2026</time> <span class="entry-title">The Hollow Barracks and hero colours</span></summary>
+          <p>Wren the Borderwarden opens the Hollow Barracks on the Ashen Ridge: four rooms for levels 4 to 7, a quartermaster at the end and two new quests. New heroes choose their skin, hair, armour and accent colours, and the desktop app opens with a launcher.</p></details><details class="entry" id="news-2026-12-03-5">
+          <summary><time datetime="2026-12-03">December 3, 2026</time> <span class="entry-title">The Drowned Archive and the Mistfell ore</span></summary>
+          <p>The second depth of the Sunken Crypt now floods: read three lecterns before the water covers them. In Mistfell, a patrol carries echo-touched ore, and Mara can forge it into the Mistfell Edge or buy it from you. A quest tracker and markers over quest givers show where to go next.</p></details><details class="entry" id="news-2026-12-02-6">
+          <summary><time datetime="2026-12-02">December 2, 2026</time> <span class="entry-title">Quests, levels to 30 and the Echo depths</span></summary>
+          <p>Hearthvale&#39;s people now ask for help: thirteen quests across five chapters, tracked in the Codex journal. Heroes climb to level 30, raise their skills to rank 3, and Ysolde opens three deeper Echo depths in the Sunken Crypt, each with its own boss and reward.</p></details><details class="entry" id="news-2026-12-02-7">
+          <summary><time datetime="2026-12-02">December 2, 2026</time> <span class="entry-title">Every update ships the apps</span></summary>
+          <p>Each game update now publishes a release with the Windows, Linux, macOS, Android and iOS builds, so the apps never lag behind the browser.</p></details><details class="entry" id="news-2026-12-02-8">
+          <summary><time datetime="2026-12-02">December 2, 2026</time> <span class="entry-title">Three heroes per account</span></summary>
+          <p>Character select is here: keep up to three heroes and switch between them from the game menu.</p></details><details class="entry" id="news-2026-11-30-9">
+          <summary><time datetime="2026-11-30">November 30, 2026</time> <span class="entry-title">The Highland alpha is open</span></summary>
+          <p>Highland Tactics is playable in the browser on a shared world. Register, choose a calling and meet other heroes in Hearthvale.</p></details></div>
+        </section>
+        <section id="patches" class="tabpanel" aria-labelledby="patches-heading">
+          <h2 data-i18n="tab.patches" id="patches-heading">Patch notes</h2>
+          <div data-render="patch-list" class="stack"><details class="entry" id="v0.7.12" open>
+          <summary><span class="entry-title">alpha 0.7.12</span> <time datetime="2026-12-06">December 6, 2026</time></summary>
+          <ul><li>Crafting: Alchemy at the alchemist&#39;s shop, Smithing with Mara and Leatherwork with Bran turn materials and gold into items. Each craft gives profession XP; the Craft sheet shows recipes by tier and what you carry against what you need.</li><li>Gathering: herb patches, ash veins, rime crystals and causeway rubble stand in six field zones. Stand beside one to gather its material and earn Gathering XP; it regrows for you after a while.</li><li>Market Board: in the Strongroom, Wren the Broker takes listings from online heroes. Browse by category and price, buy, cancel, collect sales from the mailbox, and type the exact asking price.</li><li>Battle bar: arrange your skills and battle consumables in the Grimoire (slots 2 to 0). The layout is saved with the hero.</li><li>Fixes: maps added with the editor load correctly, and portals into them no longer stop the game.</li></ul></details><details class="entry" id="v0.7.11">
+          <summary><span class="entry-title">alpha 0.7.11</span> <time datetime="2026-12-06">December 6, 2026</time></summary>
+          <ul><li>Dungeon halls: past the Keeper&#39;s gate, every room of a dungeon is its own hall. Defeat a hall&#39;s guardians to open its warp to the next one; a win brings you back to the hall instead of straight into the next fight.</li><li>Parties go in together: a party member who enters joins the party&#39;s run where it stands, everyone in a hall sees each other, and they can join its battles.</li><li>The world map zooms (mouse wheel, + and −), pans by dragging and opens fullscreen.</li><li>Smoother on modest devices: weaker machines start on low or medium graphics, music takes far less memory, and the servers can use more CPU when busy.</li></ul></details><details class="entry" id="v0.7.10">
+          <summary><span class="entry-title">alpha 0.7.10</span> <time datetime="2026-12-06">December 6, 2026</time></summary>
+          <ul><li>Five attributes shape every hero: Vitality, Strength, Intelligence, Dexterity and Luck, each feeding clear derived stats grouped as Combat, Movement and Loot.</li><li>Lock and Dodge: leaving an adjacent enemy can cost movement points or hold you in place, and the board shows the cost of every step before you move.</li><li>Existing heroes keep their level, get every attribute and skill point back to spend again, and find their worn gear in the inventory.</li><li>Foes past level 30 grow much tougher by role (a level 100 field mob has about 2,000 HP, bosses far more), and their experience, gold and loot stacks grow with them.</li></ul></details><details class="entry" id="v0.7.9">
+          <summary><span class="entry-title">alpha 0.7.9</span> <time datetime="2026-12-06">December 6, 2026</time></summary>
+          <ul><li>Battles never soft-lock: if the server loses or never starts a battle, you can leave it and keep playing.</li><li>Heroes now climb to level 200 (was 30).</li><li>The battle camera frames the whole arena, including the 17 x 17 field of Duskmire Reach.</li></ul></details><details class="entry" id="v0.7.8">
+          <summary><span class="entry-title">alpha 0.7.8</span> <time datetime="2026-12-06">December 6, 2026</time></summary>
+          <ul><li>Weak patrols let strong heroes pass, and high-level foes act first in battle.</li><li>Every zone name shows its area levels.</li><li>The buildings of Hearthvale are at hero scale, with doors a hero fits through.</li><li>The intro reads slower and larger, and the HUD is sharp on high-resolution screens.</li></ul></details><details class="entry" id="v0.7.7">
+          <summary><span class="entry-title">alpha 0.7.7</span> <time datetime="2026-12-06">December 6, 2026</time></summary>
+          <ul><li>Duskmire Reach opens west of Hearthvale: a level 100 field with a 17 x 17 arena.</li><li>Hearthvale is a tidier town, and patrol camps fly a banner.</li><li>Weather forecasts, level-based aggro, click a patrol to engage it, and coloured chat channels.</li></ul></details><details class="entry" id="v0.7.6">
+          <summary><span class="entry-title">alpha 0.7.6</span> <time datetime="2026-12-06">December 6, 2026</time></summary>
+          <ul><li>Field exits are glowing ground warps; doors stay stone gates.</li><li>Each merchant has their own stock, and some items need a minimum hero level.</li></ul></details><details class="entry" id="v0.7.5">
+          <summary><span class="entry-title">alpha 0.7.5</span> <time datetime="2026-12-05">December 5, 2026</time></summary>
+          <ul><li>The game now builds from its own home, so updates reach the apps and the browser together as before.</li></ul></details><details class="entry" id="v0.7.4">
+          <summary><span class="entry-title">alpha 0.7.4</span> <time datetime="2026-12-05">December 5, 2026</time></summary>
+          <ul><li>Maps can now block the tiles around a building or prop, not just the one it stands on, ready for the larger structures in upcoming maps.</li><li>A new ground warp, a glowing circle of rings and rising motes, is ready for upcoming routes between maps.</li></ul></details><details class="entry" id="v0.7.2">
+          <summary><span class="entry-title">alpha 0.7.2</span> <time datetime="2026-12-05">December 5, 2026</time></summary>
+          <ul><li>The desktop launcher updates itself: click Update and watch the progress bar (percentage, size and speed) while it downloads, installs and restarts. Offline or if an update fails, you can still play or download the installer.</li></ul></details><details class="entry" id="v0.7.1">
+          <summary><span class="entry-title">alpha 0.7.1</span> <time datetime="2026-12-04">December 4, 2026</time></summary>
+          <ul><li>Doors and roads now land you on a clean tile right beside the way back, facing into the map; no more arriving on an odd spot (Hearthvale, Ashen Ridge and Mistfell roads fixed).</li><li>Answering a party battle call or being moved by staff lands you on the nearest free tile, never inside a building or on a door.</li><li>Party, guild and trade messages now read in Portuguese too.</li><li>The merchant’s item card compares the item with what you wear instead of calling it equipped.</li></ul></details><details class="entry" id="v0.7.0">
+          <summary><span class="entry-title">alpha 0.7.0</span> <time datetime="2026-12-04">December 4, 2026</time></summary>
+          <ul><li>Party battle call: when a party member starts a fight, you see ⚔ by their name and a chat line wherever you are; click ⚔ to travel there and join, even after the battle has begun.</li><li>Turns last 30 seconds. Haste now gives +2 AP on each hasted turn instead of changing the turn order.</li><li>Skills rise to rank 5, and each calling learns two new skills: Shield Wall, Shield Throw, Point Blank, Barbed Arrow, Arcane Rift, Frost Nova, Renewal and Judgment.</li><li>Levelling is slower and smoother past the early levels.</li><li>Item cards, the bag and the merchant show stat gains in green and losses in red against what you wear, and equipped items can no longer be sold.</li><li>Q and E rotate the camera again; equipment moves to U. Long lists have scrollbars, and an arrow at your feet points to your quest.</li><li>Two new zones: Frostfang Pass (levels 18–24) and the Shattered Causeway (levels 24–30), with new foes and bosses. Elites and bosses now plan their turns.</li><li>Hearthvale’s buildings have one door each, and hero creation has a new look.</li><li>Accounts can link an email for password recovery.</li></ul></details><details class="entry" id="v0.6.1">
+          <summary><span class="entry-title">alpha 0.6.1</span> <time datetime="2026-12-03">December 3, 2026</time></summary>
+          <ul><li>Heroes and monsters no longer vanish while they walk, in the world or in battle.</li><li>Your hero no longer attacks on its own when its turn comes after a foe’s.</li><li>Hero creation: your hero stands centred in the preview at every screen size, and the turn hint is easy to read.</li></ul></details><details class="entry" id="v0.6.0">
+          <summary><span class="entry-title">alpha 0.6.0</span> <time datetime="2026-12-03">December 3, 2026</time></summary>
+          <ul><li>Party battles in sync: every player sees the same turn, with the same moves, spells, hits and numbers.</li><li>Ready check: Ready / Not Ready and a countdown where Pass Turn sits; the battle starts when everyone is ready or the time runs out.</li><li>Placement cells by role, height and cover, and swap places with a party member before you are ready.</li><li>Your action bar shows only your hero; a teammate’s turn shows a banner and a read-only bar.</li><li>Each hero earns their own XP and rolls their own loot, and only shared quests count in a battle you joined.</li><li>Patrols scale with your party’s size and level, and other heroes walk the world step by step.</li><li>Hero creation shows your hero live as you choose calling and colours, plus a new upbringing choice and an opening cutscene.</li><li>Vault, trade and server messages now read in Portuguese too.</li></ul></details><details class="entry" id="v0.5.10">
+          <summary><span class="entry-title">alpha 0.5.10</span> <time datetime="2026-12-03">December 3, 2026</time></summary>
+          <ul><li>Hearthwell House: Mara the weaponsmith and Bran the armourer now trade inside, through the forge and armoury doors.</li><li>The Strongroom: Orrin the Banker keeps your vault behind the strongroom door.</li><li>The chat bar shows the hero you are playing, not the account name.</li><li>New stock: the Sentry Sabre and the Mustering Coat.</li></ul></details><details class="entry" id="v0.5.9">
+          <summary><span class="entry-title">alpha 0.5.9</span> <time datetime="2026-12-03">December 3, 2026</time></summary>
+          <ul><li>The Hollow Barracks: a level 4–7 dungeon on the Ashen Ridge with three new foes, a boss, five items and two quests.</li><li>Hero colours: pick skin, hair, armour and accent at creation; other players see them too.</li><li>Battle effects: status icons under health bars, a ground marker for area spells, hit flashes, shield and haste glows. Effects can be set to Off.</li><li>Never stuck in fullscreen: an exit bar, Esc or F11, and a menu entry.</li><li>Desktop: a launcher with Play, update check, patch notes and Exit, plus Quit Game in the menu.</li></ul></details><details class="entry" id="v0.5.8">
+          <summary><span class="entry-title">alpha 0.5.8</span> <time datetime="2026-12-03">December 3, 2026</time></summary>
+          <ul><li>Quest tracker, &quot;!&quot; and &quot;?&quot; over quest givers, and the next objective pinned on the world map.</li><li>Attack previews show flank, back and high ground; on uneven ground (and on touch) the first confirm previews and the second attacks.</li><li>Patrols show their risk (low to deadly) from their numbers and roles, not just their level.</li><li>Edda’s training teaches flanking and high ground.</li><li>Sunlit Meadow is a hound pack now: no longer the opening’s wall.</li><li>The Drowned Archive: Sunken Crypt depth 2 floods every 2 rounds; read 3 lecterns to win.</li><li>Echo-touched ore in Mistfell: forge the Mistfell Edge with Mara, or sell it.</li><li>Phones, tablets and gamepads: the right mode on first launch, touch and pad hints, Cancel while aiming, and the bottom bar on the View button.</li><li>The game shows the same version as the site and the apps.</li></ul></details><details class="entry" id="v0.5.4">
+          <summary><span class="entry-title">alpha 0.5.4</span> <time datetime="2026-12-02">December 2, 2026</time></summary>
+          <ul><li>Quests: 13 quests in five chapters from the people of Hearthvale and the Crypt Keeper, with a journal in the Codex [J].</li><li>Levels to 30 on a steeper curve, with milestone rewards at 10, 15, 20, 25 and 30.</li><li>Skill mastery: spend points on learned skills to reach rank 2 (level 12) and rank 3 (level 20).</li><li>The Sunken Crypt gains Echo depths 2–4 (levels 11, 17 and 23) with new epic gear.</li><li>Enemies past level 10 hit harder and wear more armour.</li></ul></details><details class="entry" id="v0.5.3">
+          <summary><span class="entry-title">alpha 0.5.3</span> <time datetime="2026-12-02">December 2, 2026</time></summary>
+          <ul><li>The in-game Codex: lore, worlds, bestiary and the people you meet.</li><li>Saves with cleared Crypt rooms load again.</li><li>Play in Portuguese or English, with a character sheet of attributes, derived stats and resistances.</li><li>Every game update now publishes the apps automatically.</li></ul></details><details class="entry" id="v0.5.2">
+          <summary><span class="entry-title">alpha 0.5.2</span> <time datetime="2026-12-02">December 2, 2026</time></summary>
+          <ul><li>World text follows the Highland canon: the Ash Legion, its returning patrols and the seven zones.</li><li>Zone names, road locks and portals in Portuguese too; each calling shows its role.</li><li>The inventory opens again on phones.</li><li>Every release ships Windows, Linux, macOS, Android and iOS builds.</li></ul></details><details class="entry" id="v0.5">
+          <summary><span class="entry-title">alpha 0.5</span> <time datetime="2026-12-02">December 2, 2026</time></summary>
+          <ul><li>Spell effects for every calling: projectiles, slash arcs, healing pillars, auras and area rings.</li><li>Heavy blows shake the battlefield; combat numbers pop and stack.</li></ul></details><details class="entry" id="v0.4">
+          <summary><span class="entry-title">alpha 0.4</span> <time datetime="2026-12-02">December 2, 2026</time></summary>
+          <ul><li>Title screen with news, character select (3 heroes per account), and a game menu with log out and change server.</li><li>Spent skill and attribute points are kept online.</li><li>Closing the game signs the hero out and leaves the party.</li></ul></details></div>
+        </section>
+        <p data-i18n="updates.archive" class="fine">Older entries stay closed: open any of them, or link straight to a version (for example updates/#v0.7.10).</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
-    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+    <div class="wrap footer-grid">
+      <p class="footer-brand"><strong>Highland Tactics</strong> <span data-i18n="footer.made">A free turn-based tactics MMO in the shared Highlands.</span></p>
+      <nav class="footer-links" aria-label="All pages" data-i18n-attr="aria-label:nav.footer">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
+        <a href="https://github.com/Drakopit/HighlandTactics" data-i18n="footer.source">Site repository</a>
+        <a href="https://github.com/Drakopit/HighlandTactics/issues" data-i18n="footer.issues">Report a problem</a>
+      </nav>
+      <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+      <p class="fine">© 2026 Highland Tactics · <span data-game-ref title="HighlandTactics3D c090f0297055b5ee2690666ae254b8cd169c355e">game c090f02</span></p>
+    </div>
   </footer>
 </body>
 </html>

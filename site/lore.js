@@ -49,18 +49,20 @@ window.HighlandLore = {
     { id: 'choir', name: 'The Hollow Choir', goal: 'Understand the mind', text: 'A society of scholars and seekers who study memory, the mind and what is left of a person after death. They go down into the Sunken Ruins on purpose, and not all of them come back the same.',
       pt: { name: 'O Coro Oco', goal: 'Compreender a mente', text: 'Uma sociedade de estudiosos e buscadores que estuda a memória, a mente e o que resta de uma pessoa depois da morte. Descem de propósito às Ruínas Submersas, e nem todos voltam iguais.' } },
   ],
+  // `source`: how a hero knows them: `met` (you speak to them in the game), `codex` (the in-game
+  // Codex and letters tell of them) or `rumour` (only hearsay so far).
   characters: [
-    { name: 'Mara Hearthwell', place: 'Hearthvale', text: 'Head of Hearthwell House, the town\'s oldest trading house, and its weaponsmith. Charming, practical and very hard to fool. Lately she asks heroes what they saw on the roads.',
+    { name: 'Mara Hearthwell', source: 'met', place: 'Hearthvale', text: 'Head of Hearthwell House, the town\'s oldest trading house, and its weaponsmith. Charming, practical and very hard to fool. Lately she asks heroes what they saw on the roads.',
       pt: { text: 'Chefe da Casa Hearthwell, a casa mercante mais antiga da vila, e sua armeira. Encantadora, prática e muito difícil de enganar. Ultimamente pergunta aos heróis o que viram nas estradas.' } },
-    { name: 'Professor Brindle', place: 'Hearthvale', text: 'A researcher of the Gilded Consortium: eccentric, clumsy and brilliant. He pays well for relics and talks about them for an hour.',
+    { name: 'Professor Brindle', source: 'codex', place: 'Hearthvale', text: 'A researcher of the Gilded Consortium: eccentric, clumsy and brilliant. He pays well for relics and talks about them for an hour.',
       pt: { text: 'Um pesquisador do Consórcio Dourado: excêntrico, desastrado e brilhante. Paga bem por relíquias e fala sobre elas por uma hora.' } },
-    { name: 'Elowen', place: 'Whispering Woods', text: 'A scholar who lives among the drifting lights. Curious and good-humoured, she believes the forest is trying to tell us something.',
+    { name: 'Elowen', source: 'codex', place: 'Whispering Woods', text: 'A scholar who lives among the drifting lights. Curious and good-humoured, she believes the forest is trying to tell us something.',
       pt: { place: 'Bosque Sussurrante', text: 'Uma estudiosa que vive entre as luzes errantes. Curiosa e bem-humorada, acredita que a floresta está tentando nos dizer algo.' } },
-    { name: 'Captain Vael', place: 'Ashen Ridge (rumour)', text: 'The camps talk of a man who calls himself Captain Vael. He claims he once marched with the Ash Legion, and that he does not remember losing any war.',
+    { name: 'Captain Vael', source: 'rumour', place: 'Ashen Ridge (rumour)', text: 'The camps talk of a man who calls himself Captain Vael. He claims he once marched with the Ash Legion, and that he does not remember losing any war.',
       pt: { name: 'Capitão Vael', place: 'Cordilheira Cinzenta (boato)', text: 'Os acampamentos falam de um homem que se diz Capitão Vael. Ele afirma que já marchou com a Legião de Cinzas, e que não se lembra de ter perdido guerra nenhuma.' } },
-    { name: 'Ysolde, the Crypt Keeper', place: 'Sunken Ruins', text: 'She keeps the stair to the Sunken Crypt and the names of those who go down, and warns every party about the Drowned Warden.',
+    { name: 'Ysolde, the Crypt Keeper', source: 'met', place: 'Sunken Ruins', text: 'She keeps the stair to the Sunken Crypt and the names of those who go down, and warns every party about the Drowned Warden.',
       pt: { name: 'Ysolde, a Guardiã da Cripta', place: 'Ruínas Submersas', text: 'Guarda a escada da Cripta Submersa e os nomes de quem desce, e avisa todo grupo sobre o Guardião Afogado.' } },
-    { name: 'The Pale Witness', place: 'Where the Echo breaks', text: 'A figure in grey seen with the Hollow Choir. Those who have spoken to the Witness say it seemed to know what would happen before it did.',
+    { name: 'The Pale Witness', source: 'codex', place: 'Where the Echo breaks', text: 'A figure in grey seen with the Hollow Choir. Those who have spoken to the Witness say it seemed to know what would happen before it did.',
       pt: { name: 'A Testemunha Pálida', place: 'Onde o Eco se rompe', text: 'Uma figura de cinza vista com o Coro Oco. Quem falou com a Testemunha diz que ela parecia saber o que ia acontecer antes de acontecer.' } },
   ],
   questions: [
