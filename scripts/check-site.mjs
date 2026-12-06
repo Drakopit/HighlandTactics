@@ -3,7 +3,7 @@
 // placeholder.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'site');
@@ -50,7 +50,7 @@ else {
     for (const calling of config.classes ?? [])
         if (!calling.name || !calling.text || !/^#[0-9a-f]{6}$/i.test(calling.color)) problems.push(`class ${calling.id}: name, text and a #rrggbb colour`);
     if (!config.downloads?.length) problems.push('downloads: none listed');
-    if (config.regions?.length !== 7) problems.push('regions: expected the seven zones');
+    if ((config.regions?.length ?? 0) < 7) problems.push('regions: expected every zone on the world map');
     for (const region of config.regions ?? []) {
         if (!region.name || !region.text || !region.pt?.text || !region.pt?.level) problems.push(`region ${region.id}: name, text and Portuguese level and text`);
         if (!region.story || !region.pt?.story) problems.push(`region ${region.id}: story in English and Portuguese (Worlds page)`);
@@ -59,6 +59,25 @@ else {
     }
     for (const kind of ['exe', 'AppImage', 'dmg', 'apk', 'ipa'])
         if (!config.downloads?.some(build => build.file.endsWith(`.${kind}`))) problems.push(`downloads: no .${kind} listed`);
+}
+
+// Zones: with the game checked out next to this repository (CI's Pages job) or at HIGHLAND_GAME,
+// the Worlds page lists exactly the world map's zones, each with its patrols' level band.
+const gameRoot = process.env.HIGHLAND_GAME ?? path.resolve(site, '..', '..', 'HighlandTactics3D');
+if (config && existsSync(path.join(gameRoot, 'src', 'data', 'WorldMaps.js'))) {
+    const { Zones, Interiors } = await import(pathToFileURL(path.join(gameRoot, 'src', 'data', 'WorldMaps.js')).href);
+    const zones = Object.values(Zones).filter(zone => !Interiors[zone.id]);
+    const regions = new Map((config.regions ?? []).map(region => [region.id, region]));
+    for (const zone of zones) {
+        const region = regions.get(zone.id);
+        if (!region) { problems.push(`regions: the game's zone ${zone.id} is missing from the Worlds page`); continue; }
+        const levels = (zone.encounters ?? []).map(entry => Number(entry.level)).filter(Number.isFinite);
+        if (!levels.length) continue;
+        const min = Math.min(...levels), max = Math.max(...levels), band = min === max ? `${min}` : `${min}–${max}`;
+        if (!region.level.startsWith(`Lv ${band}`)) problems.push(`region ${zone.id}: level "${region.level}", but its patrols are Lv ${band}`);
+        if (!region.pt.level.startsWith(`Nv ${band}`)) problems.push(`region ${zone.id}: Portuguese level "${region.pt.level}", but its patrols are Nv ${band}`);
+    }
+    for (const id of regions.keys()) if (!Zones[id]) problems.push(`region ${id}: no such zone in the game`);
 }
 
 // Lore page data: every entry in both languages.

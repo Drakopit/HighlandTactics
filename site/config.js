@@ -69,8 +69,9 @@ window.HighlandSite = {
         { name: "Sanctuary", kind: 'active', text: "Shield an ally from 10 damage.", pt: { name: "Santuário", text: "Protege um aliado de 10 de dano." } },
       ] },
   ],
-  // The seven zones, in the game's words (HighlandTactics3D: WorldMaps.js and
-  // the zone.<id>.subtitle dictionary entries). Keep both in step with the Game Bible canon.
+  // Every zone on the world map, in the game's words (HighlandTactics3D: ZoneCatalog.js and the
+  // zone.<id>.subtitle dictionary entries). `level` is the band of the zone's patrols; check-site
+  // compares ids and bands with the game's catalog when the game is checked out next to the site.
   // `story`, `dangers` and `people` fill the Worlds page (worlds/), as the in-game Codex tells them.
   regions: [
     { id: 'hearthvale', name: 'Hearthvale', level: 'Town', text: 'The last market town before the passes, where every hero sets out.',
@@ -115,6 +116,24 @@ window.HighlandSite = {
       pt: { name: 'Cidadela das Highlands', level: 'Nv 9–10', text: 'As muralhas onde a Legião de Cinzas foi derrotada há muito tempo.',
         story: 'A fortaleza é muito maior do que qualquer guarnição precisaria, e suas fundações descem pela rocha mais longe do que alguém já as seguiu. Na muralha interna, sob a fuligem, há um antigo juramento talhado na pedra. Quase tudo se perdeu.',
         dangers: ['Guardiões da Cidadela', 'Conclave da Pira', 'Campeão da Arena'] } },
+    { id: 'frostfang-pass', name: 'Frostfang Pass', level: 'Lv 18–24', text: 'An icebound pass above the Ashen Ridge, where the packs grow fierce.',
+      story: 'Where the Ashen Ridge climbs north, the road turns to ice. The Ash Outriders keep a camp under the north wall and change sentries at dawn and at dusk, though no one has ever seen who relieves them.',
+      dangers: ['Frost Hounds', 'Rime Adepts', 'Ash Outriders', 'Glacier Brutes', 'The Frostfang Matriarch'], people: [],
+      pt: { name: 'Passo Presa-de-Gelo', level: 'Nv 18–24', text: 'Um passo congelado acima da Cordilheira Cinzenta, onde as matilhas ficam ferozes.',
+        story: 'Onde a Cordilheira Cinzenta sobe para o norte, a estrada vira gelo. Os Batedores de Cinzas mantêm um acampamento sob a muralha norte e trocam as sentinelas ao amanhecer e ao anoitecer, mas ninguém nunca viu quem as rende.',
+        dangers: ['Cães Gélidos', 'Adeptos da Geada', 'Batedores de Cinzas', 'Brutos Glaciais', 'A Matriarca Presa-de-Gelo'] } },
+    { id: 'shattered-causeway', name: 'The Shattered Causeway', level: 'Lv 24–30', text: 'A broken stone road across the lake beyond the Citadel.',
+      story: 'A stone road that once crossed the lake beyond the Citadel, broken now in a dozen places. Old ferrymen swear the road was whole in their grandparents\' day; the chronicles say it fell long before. Both cannot be right.',
+      dangers: ['Causeway Stalkers', 'Echo Shades', 'Ash Arbalests', 'Stone Colossi', 'The Causeway Titan'], people: [],
+      pt: { name: 'A Calçada Partida', level: 'Nv 24–30', text: 'Uma estrada de pedra partida que atravessa o lago além da Cidadela.',
+        story: 'Uma estrada de pedra que atravessava o lago além da Cidadela, hoje partida em uma dúzia de lugares. Barqueiros velhos juram que a estrada estava inteira no tempo dos avós; as crônicas dizem que ela caiu muito antes. As duas coisas não podem ser verdade.',
+        dangers: ['Espreitadores da Calçada', 'Sombras do Eco', 'Balestreiros de Cinzas', 'Colossos de Pedra', 'O Titã da Calçada'] } },
+    { id: 'duskmire-reach', name: 'Duskmire Reach', level: 'Lv 100', text: 'A drowned battlefield where the old war never ended.',
+      story: 'West of Hearthvale, reeds grow through rusted shields. Its hosts hunt anyone far below them who strays close. Hearthvale\'s elders tell their grandchildren the war here ended long ago; the dead in the mire never heard.',
+      dangers: ['The Drowned Warhost', 'Mire Colossi', 'Duskmire Wraiths'], people: [],
+      pt: { name: 'Charco do Crepúsculo', level: 'Nv 100', text: 'Um campo de batalha afogado onde a velha guerra nunca terminou.',
+        story: 'A oeste de Hearthvale, juncos crescem entre escudos enferrujados. Suas hostes caçam quem, muito abaixo delas, chegar perto. Os anciãos de Hearthvale contam aos netos que a guerra aqui acabou há muito tempo; os mortos do charco nunca souberam.',
+        dangers: ['A Hoste Afogada', 'Colossos do Charco', 'Espectros do Crepúsculo'] } },
   ],
   // Newest first. The home page shows the first two; the Updates page (updates/) shows them all.
   news: [
