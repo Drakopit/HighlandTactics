@@ -5,18 +5,32 @@
  * A `pt` object on an entry holds its Brazilian Portuguese copy. "Highlands" stays untranslated.
  */
 window.HighlandGuide = {
-  // First steps, in order.
-  start: [
-    { name: 'Make a hero', text: 'Register, then choose one of the four callings and a name. An account keeps up to three heroes.',
-      pt: { name: 'Crie um herói', text: 'Crie uma conta e escolha uma das quatro vocações e um nome. Cada conta guarda até três heróis.' } },
-    { name: 'Look around Hearthvale', text: 'Mara, Bran, Edda and Sella keep shop on the square. Speak to them (F): those with work for you talk first, and the rest of the time they trade.',
-      pt: { name: 'Conheça Hearthvale', text: 'Mara, Bran, Edda e Sella têm suas lojas na praça. Fale com eles (F): quem tiver trabalho para você fala primeiro; no resto do tempo, eles negociam.' } },
-    { name: 'Take the road to Mistfell', text: 'Walk through the gate to the Mistfell Pass. Packs roam the map: touch one to fight it on the spot.',
-      pt: { name: 'Pegue a estrada para Mistfell', text: 'Atravesse o portão até o Passo de Mistfell. Bandos vagam pelo mapa: encoste num deles para lutar ali mesmo.' } },
-    { name: 'Grow', text: 'Each level gives a skill point (K) and attribute points (C). Break a zone\'s patrols to open the road to the next one.',
-      pt: { name: 'Cresça', text: 'Cada nível dá um ponto de habilidade (K) e pontos de atributo (C). Quebre as patrulhas de uma zona para abrir a estrada para a próxima.' } },
-    { name: 'Travel together', text: 'Click another hero to invite them to your party. Party members can join each other\'s battles.',
-      pt: { name: 'Viaje em grupo', text: 'Clique em outro herói para convidá-lo ao grupo. Membros do grupo podem entrar nas batalhas uns dos outros.' } },
+  // "Your first expedition": the game's first quest, Word from the Road (Quests.js roads-report:
+  // given by Mara at level 1, win 2 battles in Mistfell, turn in to her). check-site confirms the
+  // quest, its giver and its zone in game-data.js.
+  expedition: {
+    quest: 'roads-report', giver: 'weaponsmith', zone: 'mistfell', battles: 2,
+    steps: [
+      { name: 'Create a hero', text: 'Make an account (an optional email lets you recover it), choose one of the four callings and a name. An account keeps up to three heroes.',
+        pt: { name: 'Crie um herói', text: 'Crie uma conta (um e-mail opcional permite recuperá-la), escolha uma das quatro vocações e um nome. Cada conta guarda até três heróis.' } },
+      { name: 'Find Mara', text: 'Mara Hearthwell runs the forge in Hearthwell House, on the Hearthvale square. Walk in and talk to her (F): she asks you to find out what is wrong on the Mistfell road.',
+        pt: { name: 'Encontre Mara', text: 'Mara Hearthwell cuida da forja na Casa Hearthwell, na praça de Hearthvale. Entre e fale com ela (F): ela pede que você descubra o que há de errado na estrada de Mistfell.' } },
+      { name: 'Go to Mistfell', text: 'Leave town through the gate to the Mistfell Pass. Packs roam the map: walk into one to fight it on the spot.',
+        pt: { name: 'Vá a Mistfell', text: 'Saia da vila pelo portão até o Passo de Mistfell. Bandos vagam pelo mapa: encoste num deles para lutar ali mesmo.' } },
+      { name: 'Win your first fights', text: 'Deploy on a blue tile and start the battle. Win two battles in Mistfell; the quest journal (J) counts them.',
+        pt: { name: 'Vença suas primeiras lutas', text: 'Posicione-se numa casa azul e comece a batalha. Vença duas batalhas em Mistfell; o diário de missões (J) as conta.' } },
+      { name: 'Return to Hearthvale', text: 'Go back to Mara and tell her what you found. She pays the reward, and the next quests open: Edda in the training yard has a lesson for you.',
+        pt: { name: 'Volte a Hearthvale', text: 'Volte até Mara e conte o que encontrou. Ela paga a recompensa, e as próximas missões se abrem: Edda, no pátio de treino, tem uma lição para você.' } },
+    ],
+  },
+  // One turn, step by step (the Guide's "a turn" section).
+  turn: [
+    { name: 'Move', text: 'Movement points (MP) pay for each tile. Walk around the foe instead of straight at it.',
+      pt: { name: 'Mova-se', text: 'Pontos de movimento (PM) pagam cada casa. Contorne o inimigo em vez de ir direto até ele.' } },
+    { name: 'Strike from the flank', text: 'Hits from the side land more often and deal 15% more; from behind, 35% more. Each step of higher ground adds hit chance and damage. Spend action points (AP) on an attack or a skill.',
+      pt: { name: 'Ataque pelo flanco', text: 'Golpes pela lateral acertam mais e causam 15% a mais; pelas costas, 35% a mais. Cada degrau de terreno mais alto soma chance de acerto e dano. Gaste pontos de ação (PA) num ataque ou numa habilidade.' } },
+    { name: 'End the turn', text: 'Pass with Space (or Wait on the ring). Leave yourself facing the threat: a foe behind you hits harder.',
+      pt: { name: 'Encerre o turno', text: 'Passe com Espaço (ou Esperar no anel). Termine virado para a ameaça: um inimigo às suas costas acerta mais forte.' } },
   ],
   // Controls, from the in-game guide (H).
   controls: [
@@ -45,33 +59,7 @@ window.HighlandGuide = {
     { name: 'Guard', text: 'Halves the damage taken until the unit\'s next turn.', pt: { name: 'Guarda', text: 'Reduz pela metade o dano recebido até o próximo turno da unidade.' } },
   ],
   // Level milestones (HighlandCampaign.LevelMilestones): paid once, on reaching the level.
-  milestones: [
-    { level: 10, text: '150 gold, 3 Ether', pt: { text: '150 de ouro, 3 Éter' } },
-    { level: 15, text: '300 gold, Wayfarer Charm', pt: { text: '300 de ouro, Amuleto do Andarilho' } },
-    { level: 20, text: '500 gold, Tactician Signet', pt: { text: '500 de ouro, Sinete do Estrategista' } },
-    { level: 25, text: '800 gold, 5 Potions, 5 Ether', pt: { text: '800 de ouro, 5 Poções, 5 Éter' } },
-    { level: 30, text: '1,500 gold, Echo Diadem', pt: { text: '1.500 de ouro, Diadema do Eco' } },
-  ],
-  // Quests (Quests.js): chapter titles and quest names, in the order they open.
-  chapters: [
-    { name: 'Chapter 1 · A Stranger in Hearthvale', quests: ['Word from the Road', 'A Lesson from the Yard', 'The Mistfell Patrol'],
-      pt: { name: 'Capítulo 1 · Um Estranho em Hearthvale', quests: ['Notícias da Estrada', 'Uma Lição do Pátio', 'A Patrulha de Mistfell'] } },
-    { name: 'Chapter 2 · Whispers in the Woods', quests: ['Hounds in the Meadow', 'Ash on the Ridge', 'The Drifting Lights'],
-      pt: { name: 'Capítulo 2 · Sussurros no Bosque', quests: ['Cães no Prado', 'Cinzas na Cordilheira', 'As Luzes Errantes'] } },
-    { name: 'Chapter 3 · The Buried Kingdom', quests: ['The Ruins Stair', 'The Drowned Warden'],
-      pt: { name: 'Capítulo 3 · O Reino Soterrado', quests: ['A Escada das Ruínas', 'O Guardião Afogado'] } },
-    { name: 'Chapter 4 · The Mist Remembers', quests: ['A Veteran of the Roads', 'The Echo Depths', 'Deeper Still', 'The River Floor'],
-      pt: { name: 'Capítulo 4 · A Névoa se Lembra', quests: ['Veterana das Estradas', 'As Profundezas do Eco', 'Ainda Mais Fundo', 'O Leito do Rio'] } },
-    { name: 'Chapter 5 · The Broken Citadel', quests: ['At the Citadel Gate'],
-      pt: { name: 'Capítulo 5 · A Cidadela Partida', quests: ['No Portão da Cidadela'] } },
-  ],
-  // The Sunken Crypt's depths (Dungeons.js).
-  depths: [
-    { depth: 1, opens: 'Level 5', rooms: '6 · 7 · 8 · 10', reward: 'Tempest Mantle', pt: { opens: 'Nível 5', reward: 'Manto da Tempestade' } },
-    { depth: 2, opens: 'Level 11, depth 1 cleared', rooms: '12 · 13 · 14 · 16', reward: 'Echo Blade', pt: { opens: 'Nível 11, profundeza 1 concluída', reward: 'Lâmina do Eco' } },
-    { depth: 3, opens: 'Level 17, depth 2 cleared', rooms: '18 · 19 · 20 · 22', reward: 'Warden Plate', pt: { opens: 'Nível 17, profundeza 2 concluída', reward: 'Couraça do Guardião' } },
-    { depth: 4, opens: 'Level 23, depth 3 cleared', rooms: '24 · 25 · 26 · 28', reward: 'Drowned Seal', pt: { opens: 'Nível 23, profundeza 3 concluída', reward: 'Selo Afogado' } },
-  ],
+  // Levels, milestones, quests and the Echo depths come from game-data.js (the game's own numbers).
   faq: [
     { name: 'Is it really free?', text: 'Yes. Nothing in the game is for sale: no shop, no boosts, no ads.',
       pt: { name: 'É gratuito mesmo?', text: 'Sim. Nada no jogo está à venda: sem loja, sem vantagens pagas, sem anúncios.' } },
@@ -85,7 +73,7 @@ window.HighlandGuide = {
       pt: { name: 'Quais idiomas?', text: 'Português (Brasil) e inglês, no jogo e neste site. Troque quando quiser: Esc → Idioma no jogo, PT / EN aqui em cima.' } },
     { name: 'Windows or macOS warns about the app', text: 'The alpha builds are not signed yet. On Windows choose More info → Run anyway; on macOS right-click the app and choose Open.',
       pt: { name: 'O Windows ou o macOS avisa sobre o aplicativo', text: 'As versões alfa ainda não são assinadas. No Windows, escolha Mais informações → Executar assim mesmo; no macOS, clique com o botão direito no aplicativo e escolha Abrir.' } },
-    { name: 'I found a bug', text: 'Report it on the game\'s source page (Source, at the bottom of every page), with your device and what you did.',
-      pt: { name: 'Encontrei um bug', text: 'Relate na página do código-fonte do jogo (Código-fonte, no rodapé de cada página), com seu aparelho e o que você fez.' } },
+    { name: 'I found a bug', text: 'Report it on the issues page (Report a problem, at the bottom of every page), with your device, the version and what you did.',
+      pt: { name: 'Encontrei um bug', text: 'Relate na página de problemas (Relatar um problema, no rodapé de cada página), com seu aparelho, a versão e o que você fez.' } },
   ],
 };

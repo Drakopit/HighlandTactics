@@ -3,16 +3,19 @@ name: Site
 # Publishes site/ to GitHub Pages on every push to main, with the player build of the game in
 # site/play (www.highlandtactics.com/play, the main way in). Needs Pages enabled with "GitHub
 # Actions" as the source, and the domain's DNS pointing at Pages. The game comes from
-# HighlandTactics3D (`game_ref`, master by default): run the workflow by hand after a game change.
+# HighlandTactics3D at `game_ref`, by default the released commit in game.lock.json (game-sync and
+# release.yml pass it explicitly). The pages' game facts (site/game-data.js) are regenerated from
+# that same checkout and the pages rebuilt with the newest release, so /play, the binaries and the
+# text all describe one game.
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/build-web.mjs', 'scripts/check-site.mjs', '.github/workflows/pages.yml']
+    paths: ['site/**', 'scripts/build-web.mjs', 'scripts/check-site.mjs', 'scripts/build-site.mjs', 'scripts/game-data.mjs', 'scripts/site.test.mjs', 'game.lock.json', '.github/workflows/pages.yml']
   workflow_dispatch:
     inputs:
       game_ref:
-        description: HighlandTactics3D branch, tag or commit to build the game from
-        default: master
+        description: HighlandTactics3D branch, tag or commit to build the game from (empty = game.lock.json)
+        default: ''
 
 permissions:
   contents: read
@@ -34,21 +37,29 @@ jobs:
       - id: checkout
         uses: actions/checkout@v4
         with: { path: HighlandTactics }
+      # The released game commit, unless the run names another ref.
+      - id: lock
+        name: Game commit to build
+        working-directory: HighlandTactics
+        env:
+          ASKED: ${{ inputs.game_ref }}
+        run: echo "game=${ASKED:-$(node -p "require('./game.lock.json').game")}" >> "$GITHUB_OUTPUT"
       - id: engine
         uses: actions/checkout@v4
         with: { repository: Drakopit/GameForgeJS, path: GameForgeJS }
       - id: game
         uses: actions/checkout@v4
-        with: { repository: Drakopit/HighlandTactics3D, path: HighlandTactics3D, ref: '${{ inputs.game_ref || ''master'' }}', token: '${{ secrets.TOOLS_TOKEN }}' }
+        with: { repository: Drakopit/HighlandTactics3D, path: HighlandTactics3D, ref: '${{ steps.lock.outputs.game }}', token: '${{ secrets.TOOLS_TOKEN }}' }
       - id: tools
         uses: actions/checkout@v4
         with: { repository: Drakopit/GameForgeJS.Tools, path: GameForgeJS.Tools, token: '${{ secrets.TOOLS_TOKEN }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - id: check
-        name: Check the site
+      # The pages' game facts from the game this run builds into /play.
+      - id: data
+        name: Project the game's facts for the pages
         working-directory: HighlandTactics
-        run: node scripts/check-site.mjs
+        run: node scripts/game-data.mjs
       - name: Install the tools' dependencies
         working-directory: GameForgeJS.Tools
         run: npm ci --omit=dev
@@ -66,9 +77,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/releases?per_page=5" \
-            --jq '[.[] | select(.draft | not) | select(.assets | length > 0)][0] | if . then {tag_name, assets: [.assets[] | {name, browser_download_url}]} else null end' \
+            --jq '[.[] | select(.draft | not) | select(.assets | length > 0)][0] | if . then {tag_name, prerelease, published_at, html_url, assets: [.assets[] | {name, browser_download_url, size}]} else null end' \
             > site/release.json || echo 'null' > site/release.json
           cat site/release.json
+      # Static pages with the release's download links baked in (they work without JavaScript),
+      # then the checks against exactly what ships.
+      - id: pages
+        name: Build the pages
+        working-directory: HighlandTactics
+        run: node scripts/build-site.mjs
+      - id: check
+        name: Check the site
+        working-directory: HighlandTactics
+        run: |
+          node scripts/check-site.mjs --with-release
+          node --test scripts/site.test.mjs
       # The launcher's update manifest (tauri.conf.json plugins.updater): the newest release's
       # latest.json, published at /updates/latest.json. A release without one (no signing key yet)
       # leaves it out, and the launcher falls back to the installer download.
@@ -95,10 +118,10 @@ jobs:
       - name: Summary
         if: always()
         env:
-          GAME_REF: ${{ inputs.game_ref || 'master' }}
+          GAME_REF: ${{ steps.lock.outputs.game }}
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
           STEPS: >-
-            Checkout=${{ steps.checkout.outcome }};GameForgeJS checkout=${{ steps.engine.outcome }};HighlandTactics3D checkout=${{ steps.game.outcome }};GameForgeJS.Tools checkout=${{ steps.tools.outcome }};Check the site=${{ steps.check.outcome }};Build the game into site/play=${{ steps.build.outcome }};Newest release for Downloads=${{ steps.release.outcome }};Updater manifest=${{ steps.updater.outcome }};Upload=${{ steps.upload.outcome }};Deploy to Pages=${{ steps.deployment.outcome }}
+            Checkout=${{ steps.checkout.outcome }};GameForgeJS checkout=${{ steps.engine.outcome }};HighlandTactics3D checkout=${{ steps.game.outcome }};GameForgeJS.Tools checkout=${{ steps.tools.outcome }};Game facts for the pages=${{ steps.data.outcome }};Build the game into site/play=${{ steps.build.outcome }};Newest release for Downloads=${{ steps.release.outcome }};Build the pages=${{ steps.pages.outcome }};Check the site=${{ steps.check.outcome }};Updater manifest=${{ steps.updater.outcome }};Upload=${{ steps.upload.outcome }};Deploy to Pages=${{ steps.deployment.outcome }}
           DEPLOY: ${{ steps.deployment.outcome }}
         run: |
           icon() { case "$1" in success) echo "✅ success" ;; failure) echo "❌ failure" ;; skipped) echo "⏭️ skipped" ;; cancelled) echo "🚫 cancelled" ;; *) echo "${1:-—}" ;; esac; }

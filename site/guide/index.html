@@ -1,130 +1,156 @@
 <!doctype html>
-<html lang="en" data-title="guidepage.meta.title" data-root="../">
+<html lang="en" data-title="guidepage.meta.title" data-root="../" data-page="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guide · Highland Tactics</title>
-  <meta name="description" data-i18n-attr="content:guidepage.lead" content="Your first steps, the controls, how battles work and how far a hero can grow. The game has the same guide in its menu [H].">
+  <meta name="description" data-i18n-attr="content:guidepage.lead" content="Your first expedition, one turn explained, then everything else for when you need it. The game has the same guide in its menu (H).">
+  <link rel="canonical" href="https://highlandtactics.com/guide/">
+  <link rel="alternate" hreflang="en" href="https://highlandtactics.com/guide/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://highlandtactics.com/guide/?lang=pt-BR">
+  <link rel="alternate" hreflang="x-default" href="https://highlandtactics.com/guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highland Tactics">
   <meta property="og:title" content="Guide · Highland Tactics">
-  <meta property="og:image" content="../assets/screenshot-battle.jpg">
-  <link rel="icon" href="../assets/icon.png">
+  <meta property="og:description" content="Your first expedition, one turn explained, then everything else for when you need it. The game has the same guide in its menu (H).">
+  <meta property="og:url" content="https://highlandtactics.com/guide/">
+  <meta property="og:image" content="https://highlandtactics.com/assets/screenshot-battle.jpg">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Heroes deployed on a terraced battle grid in the Mistfell arena, facing an Ash Legion patrol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1720">
+  <link rel="icon" href="../assets/icon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../config.js" defer></script>
+  <script src="../game-data.js" defer></script>
   <script src="../guide.js" defer></script>
   <script src="../i18n.js" defer></script>
+  <script src="../render.js" defer></script>
   <script src="../site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
-      <img src="../assets/icon.png" alt="" width="32" height="32">
-      <span>HIGHLAND <small>TACTICS</small></span>
+      <img src="../assets/icon-64.png" alt="" width="32" height="32">
+      <span>Highland <small>Tactics</small></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
-      <span></span><span></span><span></span>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-label" data-i18n="nav.menu">Menu</span>
     </button>
-    <nav id="site-nav" aria-label="Sections">
-      <a href="../" data-i18n="nav.overview">Game</a>
-      <a href="../guide/" aria-current="page" data-i18n="nav.guide">Guide</a>
-      <a href="../classes/" data-i18n="nav.classes">Classes</a>
-      <a href="../worlds/" data-i18n="nav.world">Worlds</a>
-      <a href="../lore/" data-i18n="nav.lore">Lore</a>
-      <a href="../updates/" data-i18n="nav.updates">Updates</a>
-      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    <nav id="site-nav" class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" aria-current="page" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
     </nav>
     <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
       <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
       <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
     </div>
-    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+    <a class="button primary small" href="https://www.highlandtactics.com/play/" aria-label="Play Highland Tactics in your browser" data-i18n-attr="aria-label:nav.play.label" data-i18n="nav.play">Play</a>
   </header>
 
-  <main id="top">
-    <section class="band page-head">
+  <main id="main" tabindex="-1">
+    <section class="page-head">
       <div class="wrap">
         <h1 data-i18n="guidepage.title">How to play</h1>
-        <p class="lead" data-i18n="guidepage.lead">Your first steps, the controls, how battles work and how far a hero can grow. The game has the same guide in its menu [H].</p>
-        <nav class="zone-jump" aria-label="Guide">
-          <a href="#start" data-i18n="guide.start.title">First steps</a>
-          <a href="#controls" data-i18n="guide.controls.title">Controls</a>
-          <a href="#conditions" data-i18n="guide.conditions.title">Battle conditions</a>
-          <a href="#progress" data-i18n="guide.progress.title">Levels and milestones</a>
-          <a href="#quests" data-i18n="guide.quests.title">Quests</a>
-          <a href="#crypt" data-i18n="guide.crypt.title">The Sunken Crypt and its Echo depths</a>
-          <a href="#faq" data-i18n="guide.faq.title">Questions</a>
-        </nav>
+        <p data-i18n="guidepage.lead" class="lead">Your first expedition, one turn explained, then everything else for when you need it. The game has the same guide in its menu (H).</p>
       </div>
     </section>
 
-    <section id="start" class="band dark">
-      <div class="wrap">
-        <h2 data-i18n="guide.start.title">First steps</h2>
-        <ol class="eras" data-guide-start></ol>
+    <section class="band" id="start" aria-labelledby="start-title">
+      <div class="wrap narrow">
+        <h2 data-i18n="guide.expedition.title" id="start-title">Your first expedition</h2>
+        <p data-i18n="guide.expedition.text" class="lead">The game&#39;s first quest, Word from the Road, takes you from the town to your first fights and back.</p>
+        <ol data-render="expedition" class="steps"><li><span class="step-number" aria-hidden="true">1</span><div><h3>Create a hero</h3><p>Make an account (an optional email lets you recover it), choose one of the four callings and a name. An account keeps up to three heroes.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><h3>Find Mara</h3><p>Mara Hearthwell runs the forge in Hearthwell House, on the Hearthvale square. Walk in and talk to her (F): she asks you to find out what is wrong on the Mistfell road.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><h3>Go to Mistfell</h3><p>Leave town through the gate to the Mistfell Pass. Packs roam the map: walk into one to fight it on the spot.</p></div></li><li><span class="step-number" aria-hidden="true">4</span><div><h3>Win your first fights</h3><p>Deploy on a blue tile and start the battle. Win two battles in Mistfell; the quest journal (J) counts them.</p></div></li><li><span class="step-number" aria-hidden="true">5</span><div><h3>Return to Hearthvale</h3><p>Go back to Mara and tell her what you found. She pays the reward, and the next quests open: Edda in the training yard has a lesson for you.</p></div></li></ol>
+        <div class="actions"><a class="button primary" href="https://www.highlandtactics.com/play/" data-i18n="hero.play">Play in the browser</a></div>
       </div>
     </section>
 
-    <section id="controls" class="band">
-      <div class="wrap">
-        <h2 data-i18n="guide.controls.title">Controls</h2>
-        <div class="cards" data-guide-controls></div>
-      </div>
-    </section>
-
-    <section id="conditions" class="band dark">
-      <div class="wrap">
-        <h2 data-i18n="guide.conditions.title">Battle conditions</h2>
-        <p class="lead" data-i18n="guide.conditions.text">Skills leave marks on the units they hit. The icons over a unit show which.</p>
-        <dl class="conditions" data-guide-conditions></dl>
-      </div>
-    </section>
-
-    <section id="progress" class="band">
+    <section class="band alt" id="turn" aria-labelledby="turn-title">
       <div class="wrap two">
         <div>
-          <h2 data-i18n="guide.progress.title">Levels and milestones</h2>
-          <p data-i18n="guide.progress.text">Heroes grow to level 30. Every level gives 1 skill point, 5 attribute points and 6 HP; past level 10 each level costs more experience, and enemies grow tougher too. Reaching these levels pays a reward once:</p>
-          <table class="table" data-guide-milestones></table>
+          <h2 data-i18n="guide.turn.title" id="turn-title">One turn, three decisions</h2>
+          <p data-i18n="guide.turn.text" class="lead">Every battle is a row of turns like this one.</p>
+          <ol data-render="turn" class="steps"><li><span class="step-number" aria-hidden="true">1</span><div><h3>Move</h3><p>Movement points (MP) pay for each tile. Walk around the foe instead of straight at it.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><h3>Strike from the flank</h3><p>Hits from the side land more often and deal 15% more; from behind, 35% more. Each step of higher ground adds hit chance and damage. Spend action points (AP) on an attack or a skill.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><h3>End the turn</h3><p>Pass with Space (or Wait on the ring). Leave yourself facing the threat: a foe behind you hits harder.</p></div></li></ol>
         </div>
-        <div>
-          <h2 data-i18n="classes.mastery.title">Skill mastery</h2>
-          <p data-i18n="classes.mastery.text">A calling's seven skills are usually learned by level 8. After that, a skill point spent on a learned skill raises its rank: rank 2 from level 12, rank 3 from level 20. Each rank adds 15% power, 4 healing and 3 shield to an active skill; a passive adds its bonus again.</p>
-          <p><a class="more" href="../classes/" data-i18n="more.classes">Every skill of every calling →</a></p>
-        </div>
+        <figure class="shot">
+        <picture>
+          <source type="image/webp" srcset="../assets/screenshot-battle-640.webp 640w, ../assets/screenshot-battle-1100.webp 1100w" sizes="(min-width: 960px) 50vw, 100vw">
+          <img src="../assets/screenshot-battle-1100.jpg" srcset="../assets/screenshot-battle-640.jpg 640w, ../assets/screenshot-battle-1100.jpg 1100w" sizes="(min-width: 960px) 50vw, 100vw" width="1100" height="800" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:media.alt">
+        </picture>
+          <figcaption data-i18n="media.caption">Deployment in the Mistfell arena: blue tiles are where your heroes may start; the patrol waits across the terraces.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="quests" class="band dark">
-      <div class="wrap">
-        <h2 data-i18n="guide.quests.title">Quests</h2>
-        <p class="lead" data-i18n="guide.quests.text">The people of Hearthvale and the Crypt Keeper ask for help. Speak to them [F]: whoever has work for you talks first. The Codex [J] opens on your quest journal, with each objective's progress and the reward.</p>
-        <div class="cards" data-guide-chapters></div>
+    <section class="band" id="reference" aria-labelledby="reference-title">
+      <div class="wrap narrow">
+        <h2 data-i18n="guide.reference.title" id="reference-title">Reference</h2>
+        <p data-i18n="guide.reference.text" class="lead">Open what you need; several can stay open side by side.</p>
+        <details class="section" id="controls"><summary><span data-i18n="guide.controls.title">Controls and shortcuts</span></summary><p data-i18n="guide.controls.text">Keyboard and mouse on a computer; touch, pinch and the action ring on phones and tablets.</p><dl data-render="controls" class="defs"><div><dt>Explore</dt><dd>Click or tap a tile to walk there (arrows / WASD also move). Q and O rotate the camera; the mouse wheel or a two-finger pinch zooms.</dd></div><div><dt>Panels</dt><dd>C character · K grimoire · I inventory · E equipment · M map · J codex and quest journal · G social · F talk to a vendor · B settings · H guide · Esc game menu.</dd></div><div><dt>Battle</dt><dd>Deploy on a blue tile, then START BATTLE. Each turn, AP pays for attacks and skills and MP for movement. Basic abilities can be used as often as your AP allows; strong skills recharge over a few turns.</dd></div><div><dt>Battle keys</dt><dd>1 attack · 2–7 skills · 8–0 items · Space pass turn · V action ring · click tiles to move or aim. On phones, tap the ring: Move, Attack, Skill, Item, Wait.</dd></div><div><dt>Tactics</dt><dd>Higher ground, facing and flanks matter. Hits from the side or back land more often; guard when you cannot act.</dd></div><div><dt>Chat and friends</dt><dd>Enter (or tap the bar) to type · Tab changes channel · /help lists the commands · /w name message whispers. Social (G) lists your party, guild and friends.</dd></div></dl></details>
+        <details class="section" id="conditions"><summary><span data-i18n="guide.conditions.title">Battle conditions</span></summary><p data-i18n="guide.conditions.text">Skills leave marks on the units they hit. The icons over a unit show which.</p><dl data-render="conditions" class="defs"><div><dt>Stun</dt><dd>The unit loses its next turn.</dd></div><div><dt>Burn</dt><dd>Fire damage at the start of each turn for a few turns.</dd></div><div><dt>Poison</dt><dd>Damage at the start of each turn; Purify cures it.</dd></div><div><dt>Slow</dt><dd>Fewer movement points.</dd></div><div><dt>Exposed</dt><dd>Armour does not count for two turns.</dd></div><div><dt>Shield</dt><dd>Absorbs damage before HP.</dd></div><div><dt>Haste</dt><dd>Acts sooner: half again as much initiative for two turns.</dd></div><div><dt>Guard</dt><dd>Halves the damage taken until the unit&#39;s next turn.</dd></div></dl></details>
+        <details class="section" id="progress"><summary><span data-i18n="guide.progress.title">Levels and milestones</span></summary><div data-render="progress"><p>Heroes grow to level 200. Every level gives a skill point and 5 attribute points. Reaching these levels pays a reward once:</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Milestone rewards"><table class="table"><caption>Milestone rewards</caption>
+          <thead><tr><th scope="col">Level</th><th scope="col">Reward</th></tr></thead>
+          <tbody><tr><th scope="row">10</th><td>150 gold, 3 × Ether</td></tr><tr><th scope="row">15</th><td>300 gold, Wayfarer Charm</td></tr><tr><th scope="row">20</th><td>500 gold, Tactician Signet</td></tr><tr><th scope="row">25</th><td>800 gold, 5 × Potion, 5 × Ether</td></tr><tr><th scope="row">30</th><td>1,500 gold, Echo Diadem</td></tr></tbody></table></div></div><p><a class="more" href="../classes/#mastery" data-i18n="mastery.title">Skill mastery (every calling)</a></p></details>
+        <details class="section" id="quests"><summary><span data-i18n="guide.quests.title">Quests by chapter</span></summary><p data-i18n="guide.quests.text">The people of Hearthvale and the dungeon keepers ask for help. Speak to them (F): whoever has work for you talks first. The Codex (J) opens on your quest journal.</p><div data-render="chapters" class="chapters"><div class="chapter"><h3 class="h4">Chapter 1 · A Stranger in Hearthvale</h3><ul><li><strong>Word from the Road</strong> <span class="fine">· Mara Hearthwell · from level 1</span></li><li><strong>A Lesson from the Yard</strong> <span class="fine">· Edda the Trainer · from level 1</span></li><li><strong>The Mistfell Patrol</strong> <span class="fine">· Edda the Trainer · from level 2</span></li><li><strong>Ore that Remembers</strong> <span class="fine">· Mara Hearthwell · from level 2</span></li></ul></div><div class="chapter"><h3 class="h4">Chapter 2 · Whispers in the Woods</h3><ul><li><strong>Hounds in the Meadow</strong> <span class="fine">· Bran the Armorer · from level 3</span></li><li><strong>Ash on the Ridge</strong> <span class="fine">· Mara Hearthwell · from level 4</span></li><li><strong>The Drifting Lights</strong> <span class="fine">· Sella · from level 5</span></li><li><strong>Roll Call</strong> <span class="fine">· Wren · from level 4</span></li><li><strong>Names on the Wall</strong> <span class="fine">· Wren · from level 5</span></li></ul></div><div class="chapter"><h3 class="h4">Chapter 3 · The Buried Kingdom</h3><ul><li><strong>The Ruins Stair</strong> <span class="fine">· Edda the Trainer · from level 6</span></li><li><strong>The Drowned Warden</strong> <span class="fine">· Ysolde, the Crypt Keeper · from level 5</span></li></ul></div><div class="chapter"><h3 class="h4">Chapter 4 · The Mist Remembers</h3><ul><li><strong>The Echo Depths</strong> <span class="fine">· Ysolde, the Crypt Keeper · from level 11</span></li><li><strong>A Veteran of the Roads</strong> <span class="fine">· Edda the Trainer · from level 10</span></li><li><strong>Deeper Still</strong> <span class="fine">· Ysolde, the Crypt Keeper · from level 17</span></li><li><strong>The River Floor</strong> <span class="fine">· Ysolde, the Crypt Keeper · from level 23</span></li></ul></div><div class="chapter"><h3 class="h4">Chapter 5 · The Broken Citadel</h3><ul><li><strong>At the Citadel Gate</strong> <span class="fine">· Mara Hearthwell · from level 8</span></li><li><strong>Tracks in the Snow</strong> <span class="fine">· Wren · from level 18</span></li><li><strong>The Matriarch</strong> <span class="fine">· Wren · from level 22</span></li><li><strong>The Broken Road</strong> <span class="fine">· Mara Hearthwell · from level 24</span></li><li><strong>Where the Road Ends</strong> <span class="fine">· Mara Hearthwell · from level 28</span></li></ul></div></div></details>
+        <details class="section" id="crypt"><summary><span data-i18n="guide.crypt.title">Dungeons and Echo depths</span></summary><p data-i18n="guide.crypt.text">A dungeon is a row of halls behind its keeper&#39;s gate, ending with a boss whose first defeat pays its own item. Deeper depths replay the halls stronger, as the Echo remembers them.</p><div data-render="depths"><div class="dungeon">
+          <h3 class="h4">Sunken Crypt <span class="tag">Sunken Ruins</span></h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Sunken Crypt: when each depth opens and the level of its halls"><table class="table">
+            <caption>Sunken Crypt: when each depth opens and the level of its halls</caption>
+            <thead><tr><th scope="col">Depth</th><th scope="col">Opens</th><th scope="col">Hall levels</th></tr></thead>
+            <tbody><tr><th scope="row">1</th><td>Lv 5</td><td>6 · 7 · 8 · 10</td></tr><tr><th scope="row">2 · The Drowned Archive</th><td>Level 11, depth 1 cleared</td><td>12 · 13 · 14 · 16</td></tr><tr><th scope="row">3</th><td>Level 17, depth 2 cleared</td><td>18 · 19 · 20 · 22</td></tr><tr><th scope="row">4</th><td>Level 23, depth 3 cleared</td><td>24 · 25 · 26 · 28</td></tr></tbody>
+          </table></div>
+          <details class="spoiler"><summary>Reveal the first-clear rewards</summary><ul><li>Depth 1: Tempest Mantle</li><li>Depth 2: Echo Blade</li><li>Depth 3: Warden Plate</li><li>Depth 4: Drowned Seal</li></ul></details>
+        </div><div class="dungeon">
+          <h3 class="h4">Hollow Barracks <span class="tag">Ashen Ridge</span></h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Hollow Barracks: when each depth opens and the level of its halls"><table class="table">
+            <caption>Hollow Barracks: when each depth opens and the level of its halls</caption>
+            <thead><tr><th scope="col">Depth</th><th scope="col">Opens</th><th scope="col">Hall levels</th></tr></thead>
+            <tbody><tr><th scope="row">1</th><td>Lv 4</td><td>4 · 5 · 6 · 7</td></tr></tbody>
+          </table></div>
+          <details class="spoiler"><summary>Reveal the first-clear rewards</summary><ul><li>Depth 1: Muster Locket, Worn Muster Roll</li></ul></details>
+        </div></div><p><a class="more" href="../worlds/#sunken-crypt" data-i18n="explore.worlds.link">See the worlds</a></p></details>
       </div>
     </section>
 
-    <section id="crypt" class="band">
-      <div class="wrap">
-        <h2 data-i18n="guide.crypt.title">The Sunken Crypt and its Echo depths</h2>
-        <p class="lead" data-i18n="guide.crypt.text">Below the Sunken Ruins, Ysolde the Crypt Keeper guards a stair. Each depth is four halls fought in a row, ending with a boss whose first defeat pays its own item. Deeper depths replay the halls stronger, as the Echo remembers them.</p>
-        <div class="table-scroll"><table class="table" data-guide-depths></table></div>
-        <p><a class="more" href="../worlds/#sunken-ruins" data-i18n="more.worlds">Explore every zone →</a></p>
-      </div>
-    </section>
-
-    <section id="faq" class="band dark">
-      <div class="wrap">
-        <h2 data-i18n="guide.faq.title">Questions</h2>
-        <div class="faq" data-guide-faq></div>
+    <section class="band alt" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <h2 data-i18n="guide.faq.title" id="faq-title">Questions</h2>
+        <div data-render="faq" class="stack"><details class="facet"><summary>Is it really free?</summary><p>Yes. Nothing in the game is for sale: no shop, no boosts, no ads.</p></details><details class="facet"><summary>Do I need to download anything?</summary><p>No. The browser version is always the newest and runs on desktop and phones. The apps run the same game in their own window and join the same world.</p></details><details class="facet"><summary>Can I play alone?</summary><p>Yes. Every zone, quest and Crypt depth can be cleared solo, with your companion at your side. Parties make the deeper fights easier.</p></details><details class="facet"><summary>Where is my progress saved?</summary><p>Online, on the server, for every hero of your account. Offline play in the browser saves on that device.</p></details><details class="facet"><summary>Which languages?</summary><p>Portuguese (Brazil) and English, for the game and this site. Switch any time: Esc → Language in the game, PT / EN up here.</p></details><details class="facet"><summary>Windows or macOS warns about the app</summary><p>The alpha builds are not signed yet. On Windows choose More info → Run anyway; on macOS right-click the app and choose Open.</p></details><details class="facet"><summary>I found a bug</summary><p>Report it on the issues page (Report a problem, at the bottom of every page), with your device, the version and what you did.</p></details></div>
         <div class="actions">
-          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
-          <a class="button" href="../#downloads" data-i18n="hero.download">Download</a>
+          <a class="button primary" href="https://www.highlandtactics.com/play/" data-i18n="hero.play">Play in the browser</a>
+          <a class="button" href="../classes/" data-i18n="explore.classes.link">Compare the callings</a>
+          <a class="button" href="../downloads/" data-i18n="hero.download">Download the app</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
-    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+    <div class="wrap footer-grid">
+      <p class="footer-brand"><strong>Highland Tactics</strong> <span data-i18n="footer.made">A free turn-based tactics MMO in the shared Highlands.</span></p>
+      <nav class="footer-links" aria-label="All pages" data-i18n-attr="aria-label:nav.footer">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
+        <a href="https://github.com/Drakopit/HighlandTactics" data-i18n="footer.source">Site repository</a>
+        <a href="https://github.com/Drakopit/HighlandTactics/issues" data-i18n="footer.issues">Report a problem</a>
+      </nav>
+      <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+      <p class="fine">© 2026 Highland Tactics · <span data-game-ref title="HighlandTactics3D c090f0297055b5ee2690666ae254b8cd169c355e">game c090f02</span></p>
+    </div>
   </footer>
 </body>
 </html>

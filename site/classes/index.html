@@ -1,70 +1,303 @@
 <!doctype html>
-<html lang="en" data-title="classespage.meta.title" data-root="../">
+<html lang="en" data-title="classespage.meta.title" data-root="../" data-page="classes">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Classes · Highland Tactics</title>
-  <meta name="description" data-i18n-attr="content:classespage.lead" content="Every hero follows one calling. Each has seven skills: six active and one passive, learned in order with skill points [K]. There is no wrong choice; a party is strongest when it mixes them.">
-  <meta property="og:title" content="Classes · Highland Tactics">
-  <meta property="og:image" content="../assets/screenshot-battle.jpg">
-  <link rel="icon" href="../assets/icon.png">
+  <title>Callings · Highland Tactics</title>
+  <meta name="description" data-i18n-attr="content:classespage.lead" content="Every hero follows one calling. There is no wrong choice: a party is strongest when it mixes them, and any calling can clear the Highlands alone.">
+  <link rel="canonical" href="https://highlandtactics.com/classes/">
+  <link rel="alternate" hreflang="en" href="https://highlandtactics.com/classes/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://highlandtactics.com/classes/?lang=pt-BR">
+  <link rel="alternate" hreflang="x-default" href="https://highlandtactics.com/classes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highland Tactics">
+  <meta property="og:title" content="Callings · Highland Tactics">
+  <meta property="og:description" content="Every hero follows one calling. There is no wrong choice: a party is strongest when it mixes them, and any calling can clear the Highlands alone.">
+  <meta property="og:url" content="https://highlandtactics.com/classes/">
+  <meta property="og:image" content="https://highlandtactics.com/assets/screenshot-battle.jpg">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Heroes deployed on a terraced battle grid in the Mistfell arena, facing an Ash Legion patrol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1720">
+  <link rel="icon" href="../assets/icon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../config.js" defer></script>
+  <script src="../game-data.js" defer></script>
   <script src="../i18n.js" defer></script>
+  <script src="../render.js" defer></script>
   <script src="../site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
-      <img src="../assets/icon.png" alt="" width="32" height="32">
-      <span>HIGHLAND <small>TACTICS</small></span>
+      <img src="../assets/icon-64.png" alt="" width="32" height="32">
+      <span>Highland <small>Tactics</small></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
-      <span></span><span></span><span></span>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-label" data-i18n="nav.menu">Menu</span>
     </button>
-    <nav id="site-nav" aria-label="Sections">
-      <a href="../" data-i18n="nav.overview">Game</a>
-      <a href="../guide/" data-i18n="nav.guide">Guide</a>
-      <a href="../classes/" aria-current="page" data-i18n="nav.classes">Classes</a>
-      <a href="../worlds/" data-i18n="nav.world">Worlds</a>
-      <a href="../lore/" data-i18n="nav.lore">Lore</a>
-      <a href="../updates/" data-i18n="nav.updates">Updates</a>
-      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    <nav id="site-nav" class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" aria-current="page" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
     </nav>
     <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
       <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
       <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
     </div>
-    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+    <a class="button primary small" href="https://www.highlandtactics.com/play/" aria-label="Play Highland Tactics in your browser" data-i18n-attr="aria-label:nav.play.label" data-i18n="nav.play">Play</a>
   </header>
 
-  <main id="top">
-    <section class="band page-head">
+  <main id="main" tabindex="-1">
+    <section class="page-head">
       <div class="wrap">
         <h1 data-i18n="classespage.title">The four callings</h1>
-        <p class="lead" data-i18n="classespage.lead">Every hero follows one calling. Each has seven skills: six active and one passive, learned in order with skill points [K]. There is no wrong choice; a party is strongest when it mixes them.</p>
+        <p data-i18n="classespage.lead" class="lead">Every hero follows one calling. There is no wrong choice: a party is strongest when it mixes them, and any calling can clear the Highlands alone.</p>
+        <div data-render="callings" class="callings"><article class="calling-card" style="--accent:#77c9cf">
+            <span class="emblem vanguard" aria-hidden="true"></span>
+            <h2 class="h3">Vanguard</h2>
+            <p class="role">Defends and opens space</p>
+            <p>Holds the line with shield and steel. Shield Bash stuns, Ground Slam shakes the whole tile ring and Bulwark keeps allies standing.</p>
+            <p class="signature"><span class="label">Signature skill:</span> <strong>Ground Slam</strong>: Shake the ground: hits all 8 tiles around the foe and slows.</p>
+            <a class="more" href="#vanguard">See the Vanguard skills</a>
+          </article><article class="calling-card" style="--accent:#82b77c">
+            <span class="emblem ranger" aria-hidden="true"></span>
+            <h2 class="h3">Ranger</h2>
+            <p class="role">Fights from range and repositions</p>
+            <p>Fights from the high ground. Piercing arrows cut through a line, Venom Shot poisons and Volley rains on a whole pack.</p>
+            <p class="signature"><span class="label">Signature skill:</span> <strong>Volley</strong>: Arrows arc over cover onto the target and all 8 tiles around it (2–4 tiles away).</p>
+            <a class="more" href="#ranger">See the Ranger skills</a>
+          </article><article class="calling-card" style="--accent:#a993d4">
+            <span class="emblem arcanist" aria-hidden="true"></span>
+            <h2 class="h3">Arcanist</h2>
+            <p class="role">Controls the ground and groups</p>
+            <p>Fragile and devastating. Fireball burns, Frost Lance slows and Meteor ends battles that last too long.</p>
+            <p class="signature"><span class="label">Signature skill:</span> <strong>Frost Nova</strong>: Ice bursts on the target and all 8 tiles around it, slowing every foe.</p>
+            <a class="more" href="#arcanist">See the Arcanist skills</a>
+          </article><article class="calling-card" style="--accent:#e5c987">
+            <span class="emblem cleric" aria-hidden="true"></span>
+            <h2 class="h3">Cleric</h2>
+            <p class="role">Keeps the party standing</p>
+            <p>Keeps the party alive: Healing Light restores everyone nearby, Purify cleanses, Haste wins the race for the next turn.</p>
+            <p class="signature"><span class="label">Signature skill:</span> <strong>Healing Light</strong>: Heals allies in a cross.</p>
+            <a class="more" href="#cleric">See the Cleric skills</a>
+          </article></div>
       </div>
     </section>
 
-    <section class="band dark">
-      <div class="wrap callings-full" data-classes="full"></div>
+    <section class="band alt" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 data-i18n="classes.details.title" id="skills-title">Skills by calling</h2>
+        <p data-i18n="classes.details.text" class="lead">Open a calling to see every skill: what it does, what it costs, its range and what you must learn first.</p>
+        <div data-render="calling-details" class="sheets"><details class="calling-sheet" id="vanguard" style="--accent:#77c9cf">
+            <summary><span class="emblem small vanguard" aria-hidden="true"></span> <span class="sheet-title">Vanguard skills</span> <span class="count">9</span></summary>
+            <dl class="stats"><div><dt>HP</dt><dd>48</dd></div><div><dt>Attack</dt><dd>14</dd></div><div><dt>Magic</dt><dd>6</dd></div><div><dt>Defense</dt><dd>5</dd></div></dl>
+            <p class="fine">Basic attack: Cleave, range 1, 3 AP, as often as your AP allows.</p>
+            <ol class="skills"><li class="active">
+              <p class="skill-head"><strong>Shield Bash</strong> <span class="tag active">Active</span></p>
+              <p>Strike a nearby foe and stun them.</p>
+              <p class="skill-facts">3 AP · range 1 · recharges in 2 turns · first skill</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Iron Vow</strong> <span class="tag passive">Passive</span></p>
+              <p>+2 defense.</p>
+              <p class="skill-facts">after Shield Bash</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Sweeping Strike</strong> <span class="tag active">Active</span></p>
+              <p>A close cone strike.</p>
+              <p class="skill-facts">4 AP · range 1 · recharges in 2 turns · after Iron Vow</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Bulwark</strong> <span class="tag active">Active</span></p>
+              <p>Shield an ally from 12 damage.</p>
+              <p class="skill-facts">4 AP · range 1 · recharges in 2 turns · after Sweeping Strike</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Lunge</strong> <span class="tag active">Active</span></p>
+              <p>Thrust two tiles in a line and expose the foe.</p>
+              <p class="skill-facts">3 AP · range 2 · recharges in 1 turns · after Shield Bash</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Rallying Guard</strong> <span class="tag active">Active</span></p>
+              <p>Shield an ally up to two tiles away.</p>
+              <p class="skill-facts">3 AP · range 2 · recharges in 3 turns · after Bulwark</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Ground Slam</strong> <span class="tag active">Active</span></p>
+              <p>Shake the ground: hits all 8 tiles around the foe and slows.</p>
+              <p class="skill-facts">5 AP · range 1 · recharges in 3 turns · after Sweeping Strike</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Shield Wall</strong> <span class="tag active">Active</span></p>
+              <p>Brace behind your shield: a 14-point shield on yourself.</p>
+              <p class="skill-facts">3 AP · on yourself · recharges in 3 turns · after Bulwark</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Shield Throw</strong> <span class="tag active">Active</span></p>
+              <p>Hurl your shield up to three tiles: knocks the foe back and slows.</p>
+              <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · after Lunge</p>
+            </li></ol>
+          </details><details class="calling-sheet" id="ranger" style="--accent:#82b77c">
+            <summary><span class="emblem small ranger" aria-hidden="true"></span> <span class="sheet-title">Ranger skills</span> <span class="count">9</span></summary>
+            <dl class="stats"><div><dt>HP</dt><dd>40</dd></div><div><dt>Attack</dt><dd>13</dd></div><div><dt>Magic</dt><dd>8</dd></div><div><dt>Defense</dt><dd>3</dd></div></dl>
+            <p class="fine">Basic attack: Quick Shot, range 3, 3 AP, as often as your AP allows.</p>
+            <ol class="skills"><li class="active">
+              <p class="skill-head"><strong>Piercing Arrow</strong> <span class="tag active">Active</span></p>
+              <p>A straight line that pierces armor.</p>
+              <p class="skill-facts">3 AP · range 4 · recharges in 1 turns · first skill</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Keen Eye</strong> <span class="tag passive">Passive</span></p>
+              <p>+2 attack.</p>
+              <p class="skill-facts">after Piercing Arrow</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Pinning Shot</strong> <span class="tag active">Active</span></p>
+              <p>A shot that slows movement.</p>
+              <p class="skill-facts">3 AP · range 3 · recharges in 2 turns · after Keen Eye</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Venom Shot</strong> <span class="tag active">Active</span></p>
+              <p>Poison a foe for two turns.</p>
+              <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · after Pinning Shot</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Hunter&#39;s Mark</strong> <span class="tag active">Active</span></p>
+              <p>A long, cheap shot that exposes the foe.</p>
+              <p class="skill-facts">2 AP · range 5 · recharges in 2 turns · after Piercing Arrow</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Crippling Arrow</strong> <span class="tag active">Active</span></p>
+              <p>Slow and expose a distant foe.</p>
+              <p class="skill-facts">4 AP · range 4 · recharges in 2 turns · after Pinning Shot</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Volley</strong> <span class="tag active">Active</span></p>
+              <p>Arrows arc over cover onto the target and all 8 tiles around it (2–4 tiles away).</p>
+              <p class="skill-facts">5 AP · range 2–4 · recharges in 3 turns · arcs over cover · after Venom Shot</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Point Blank</strong> <span class="tag active">Active</span></p>
+              <p>A close shot that knocks the foe back a tile.</p>
+              <p class="skill-facts">3 AP · range 1 · recharges in 1 turns · after Hunter&#39;s Mark</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Barbed Arrow</strong> <span class="tag active">Active</span></p>
+              <p>Poison and expose a foe up to four tiles away.</p>
+              <p class="skill-facts">3 AP · range 4 · recharges in 2 turns · after Venom Shot</p>
+            </li></ol>
+          </details><details class="calling-sheet" id="arcanist" style="--accent:#a993d4">
+            <summary><span class="emblem small arcanist" aria-hidden="true"></span> <span class="sheet-title">Arcanist skills</span> <span class="count">9</span></summary>
+            <dl class="stats"><div><dt>HP</dt><dd>36</dd></div><div><dt>Attack</dt><dd>9</dd></div><div><dt>Magic</dt><dd>16</dd></div><div><dt>Defense</dt><dd>2</dd></div></dl>
+            <p class="fine">Basic attack: Spark, range 3, 3 AP, as often as your AP allows.</p>
+            <ol class="skills"><li class="active">
+              <p class="skill-head"><strong>Fireball</strong> <span class="tag active">Active</span></p>
+              <p>A fiery cross that burns nearby foes.</p>
+              <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · first skill</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Deep Focus</strong> <span class="tag passive">Passive</span></p>
+              <p>+2 magic.</p>
+              <p class="skill-facts">after Fireball</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Arcane Burst</strong> <span class="tag active">Active</span></p>
+              <p>A cross blast that exposes foes.</p>
+              <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · after Deep Focus</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Chain Lightning</strong> <span class="tag active">Active</span></p>
+              <p>A stunning cross blast.</p>
+              <p class="skill-facts">5 AP · range 3 · recharges in 3 turns · after Arcane Burst</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Frost Lance</strong> <span class="tag active">Active</span></p>
+              <p>A piercing line of ice that slows.</p>
+              <p class="skill-facts">3 AP · range 4 · recharges in 1 turns · after Fireball</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Mana Shield</strong> <span class="tag active">Active</span></p>
+              <p>Wrap yourself in a 10-point shield.</p>
+              <p class="skill-facts">2 AP · on yourself · recharges in 3 turns · after Deep Focus</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Meteor</strong> <span class="tag active">Active</span></p>
+              <p>A burning crater over cover, 2–4 tiles away, hitting all 8 tiles around it. Costs every AP.</p>
+              <p class="skill-facts">6 AP · range 2–4 · recharges in 4 turns · arcs over cover · after Chain Lightning</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Arcane Rift</strong> <span class="tag active">Active</span></p>
+              <p>Tear a rift under a far foe: knocks them back and exposes them.</p>
+              <p class="skill-facts">4 AP · range 4 · recharges in 2 turns · after Frost Lance</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Frost Nova</strong> <span class="tag active">Active</span></p>
+              <p>Ice bursts on the target and all 8 tiles around it, slowing every foe.</p>
+              <p class="skill-facts">5 AP · range 3 · recharges in 3 turns · after Frost Lance</p>
+            </li></ol>
+          </details><details class="calling-sheet" id="cleric" style="--accent:#e5c987">
+            <summary><span class="emblem small cleric" aria-hidden="true"></span> <span class="sheet-title">Cleric skills</span> <span class="count">9</span></summary>
+            <dl class="stats"><div><dt>HP</dt><dd>42</dd></div><div><dt>Attack</dt><dd>9</dd></div><div><dt>Magic</dt><dd>13</dd></div><div><dt>Defense</dt><dd>4</dd></div></dl>
+            <p class="fine">Basic attack: Radiant Bolt, range 2, 3 AP, as often as your AP allows.</p>
+            <ol class="skills"><li class="active">
+              <p class="skill-head"><strong>Heal</strong> <span class="tag active">Active</span></p>
+              <p>Heal yourself or an ally; scales with MAG.</p>
+              <p class="skill-facts">3 AP · range 3 · recharges in 1 turns · first skill</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Devotion</strong> <span class="tag passive">Passive</span></p>
+              <p>+2 magic.</p>
+              <p class="skill-facts">after Heal</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Healing Light</strong> <span class="tag active">Active</span></p>
+              <p>Heals allies in a cross.</p>
+              <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · after Devotion</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Haste</strong> <span class="tag active">Active</span></p>
+              <p>Grant an ally +2 AP on each of their next two turns.</p>
+              <p class="skill-facts">4 AP · range 2 · recharges in 3 turns · after Healing Light</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Smite</strong> <span class="tag active">Active</span></p>
+              <p>Holy light that stuns a foe.</p>
+              <p class="skill-facts">3 AP · range 3 · recharges in 2 turns · after Heal</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Purify</strong> <span class="tag active">Active</span></p>
+              <p>Cure poison, burn and slow, and heal a little.</p>
+              <p class="skill-facts">2 AP · range 3 · recharges in 2 turns · after Devotion</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Sanctuary</strong> <span class="tag active">Active</span></p>
+              <p>Shield an ally from 10 damage.</p>
+              <p class="skill-facts">4 AP · range 2 · recharges in 3 turns · after Haste</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Renewal</strong> <span class="tag active">Active</span></p>
+              <p>Heal and cure allies in a cross.</p>
+              <p class="skill-facts">4 AP · range 3 · recharges in 3 turns · after Purify</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Judgment</strong> <span class="tag active">Active</span></p>
+              <p>Holy light that exposes a foe and scorches those beside them.</p>
+              <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · after Smite</p>
+            </li></ol>
+          </details></div>
+      </div>
     </section>
 
-    <section class="band">
-      <div class="wrap">
-        <h2 data-i18n="classes.mastery.title">Skill mastery</h2>
-        <p class="lead" data-i18n="classes.mastery.text">A calling's seven skills are usually learned by level 8. After that, a skill point spent on a learned skill raises its rank: rank 2 from level 12, rank 3 from level 20. Each rank adds 15% power, 4 healing and 3 shield to an active skill; a passive adds its bonus again.</p>
+    <section class="band" id="mastery" aria-labelledby="mastery-title">
+      <div class="wrap narrow">
+        <h2 data-i18n="mastery.title" id="mastery-title">Skill mastery (every calling)</h2>
+        <div data-render="mastery"><p>Once a skill is learned, skill points raise its rank, up to rank 5. Rank 2 opens at level 12. Each rank adds 15% power to an active skill (more healing and shielding too) and adds a passive&#39;s bonus again. Heroes grow to level 200.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="What each rank asks"><table class="table"><caption>What each rank asks</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">From level</th><th scope="col">Skill points</th></tr></thead>
+          <tbody><tr><th scope="row">Rank 2</th><td>Lv 12</td><td>1</td></tr><tr><th scope="row">Rank 3</th><td>Lv 20</td><td>1</td></tr><tr><th scope="row">Rank 4</th><td>Lv 24</td><td>2</td></tr><tr><th scope="row">Rank 5</th><td>Lv 28</td><td>3</td></tr></tbody></table></div></div>
+        <h3 data-i18n="classes.next.title">Ready to choose?</h3>
+        <p data-i18n="classes.next.text">You pick your calling when you create a hero. An account keeps up to three, so you can try more than one.</p>
         <div class="actions">
-          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
-          <a class="button" href="../guide/" data-i18n="more.guide">New here? Read the guide →</a>
+          <a class="button primary" href="https://www.highlandtactics.com/play/" data-i18n="hero.play">Play in the browser</a>
+          <a class="button" href="../guide/" data-i18n="more.guide">Learn the basics in the guide</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
-    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+    <div class="wrap footer-grid">
+      <p class="footer-brand"><strong>Highland Tactics</strong> <span data-i18n="footer.made">A free turn-based tactics MMO in the shared Highlands.</span></p>
+      <nav class="footer-links" aria-label="All pages" data-i18n-attr="aria-label:nav.footer">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
+        <a href="https://github.com/Drakopit/HighlandTactics" data-i18n="footer.source">Site repository</a>
+        <a href="https://github.com/Drakopit/HighlandTactics/issues" data-i18n="footer.issues">Report a problem</a>
+      </nav>
+      <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+      <p class="fine">© 2026 Highland Tactics · <span data-game-ref title="HighlandTactics3D c090f0297055b5ee2690666ae254b8cd169c355e">game c090f02</span></p>
+    </div>
   </footer>
 </body>
 </html>

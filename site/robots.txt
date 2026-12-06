@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /play/
+Disallow: /updates/latest.json
+Disallow: /release.json
+Sitemap: https://highlandtactics.com/sitemap.xml

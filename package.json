@@ -15,10 +15,14 @@
     "ios:add": "cap add ios",
     "ios:sync": "cap sync ios",
     "site:check": "node scripts/check-site.mjs",
+    "site:build": "node scripts/build-site.mjs",
+    "site:data": "node scripts/game-data.mjs",
+    "site:test": "node --test scripts/site.test.mjs",
+    "site:preview": "node scripts/build-site.mjs && python3 -m http.server 8080 --directory site",
     "release:version": "node scripts/version.mjs set",
     "release:check": "node scripts/version.mjs check",
     "release": "node scripts/version.mjs release",
-    "test": "node scripts/check-site.mjs && node scripts/version.mjs check && node --test launcher/launcher.test.mjs"
+    "test": "node scripts/check-site.mjs && node --test scripts/site.test.mjs && node scripts/version.mjs check && node --test launcher/launcher.test.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "^7.0.0",

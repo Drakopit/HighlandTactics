@@ -1,126 +1,184 @@
 <!doctype html>
-<html lang="en" data-title="lorepage.meta.title" data-root="../">
+<html lang="en" data-title="lorepage.meta.title" data-root="../" data-page="lore">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lore · Highland Tactics</title>
-  <meta name="description" data-i18n-attr="content:lorepage.tagline" content="The Highlands remember. What will you leave behind?">
-  <meta property="og:title" content="Highland Tactics · Lore">
-  <meta property="og:image" content="../assets/screenshot-battle.jpg">
-  <link rel="icon" href="../assets/icon.png">
+  <meta name="description" data-i18n-attr="content:lorepage.intro" content="Stones, trees and still water here keep what happened in them. Scholars call it the Echo: a road that feels walked before, a song in an empty hall, a field that smells of smoke a hundred years after the fire.">
+  <link rel="canonical" href="https://highlandtactics.com/lore/">
+  <link rel="alternate" hreflang="en" href="https://highlandtactics.com/lore/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://highlandtactics.com/lore/?lang=pt-BR">
+  <link rel="alternate" hreflang="x-default" href="https://highlandtactics.com/lore/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highland Tactics">
+  <meta property="og:title" content="Lore · Highland Tactics">
+  <meta property="og:description" content="Stones, trees and still water here keep what happened in them. Scholars call it the Echo: a road that feels walked before, a song in an empty hall, a field that smells of smoke a hundred years after the fire.">
+  <meta property="og:url" content="https://highlandtactics.com/lore/">
+  <meta property="og:image" content="https://highlandtactics.com/assets/screenshot-battle.jpg">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Heroes deployed on a terraced battle grid in the Mistfell arena, facing an Ash Legion patrol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1720">
+  <link rel="icon" href="../assets/icon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../config.js" defer></script>
   <script src="../lore.js" defer></script>
   <script src="../i18n.js" defer></script>
+  <script src="../render.js" defer></script>
   <script src="../site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="../" aria-label="Highland Tactics home" data-i18n-attr="aria-label:nav.home">
-      <img src="../assets/icon.png" alt="" width="32" height="32">
-      <span>HIGHLAND <small>TACTICS</small></span>
+      <img src="../assets/icon-64.png" alt="" width="32" height="32">
+      <span>Highland <small>Tactics</small></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" data-menu>
-      <span></span><span></span><span></span>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-label" data-i18n="nav.menu">Menu</span>
     </button>
-    <nav id="site-nav" aria-label="Sections">
-      <a href="../" data-i18n="nav.overview">Game</a>
-      <a href="../guide/" data-i18n="nav.guide">Guide</a>
-      <a href="../classes/" data-i18n="nav.classes">Classes</a>
-      <a href="../worlds/" data-i18n="nav.world">Worlds</a>
-      <a href="../lore/" aria-current="page" data-i18n="nav.lore">Lore</a>
-      <a href="../updates/" data-i18n="nav.updates">Updates</a>
-      <a href="../#downloads" data-i18n="nav.downloads">Downloads</a>
+    <nav id="site-nav" class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" aria-current="page" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
     </nav>
     <div class="locales" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
       <button type="button" data-locale="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
       <button type="button" data-locale="en" lang="en" aria-pressed="true">EN</button>
     </div>
-    <a class="button small" data-link="play" href="#" data-i18n="nav.play">Play free</a>
+    <a class="button primary small" href="https://www.highlandtactics.com/play/" aria-label="Play Highland Tactics in your browser" data-i18n-attr="aria-label:nav.play.label" data-i18n="nav.play">Play</a>
   </header>
 
-  <main id="top">
-    <section class="band page-head">
-      <div class="wrap">
+  <main id="main" tabindex="-1">
+    <section class="page-head mist">
+      <div class="wrap narrow">
         <h1 data-i18n="lore.title">The Highlands remember</h1>
-        <p class="tagline" data-i18n="lorepage.tagline">The Highlands remember. What will you leave behind?</p>
-        <p class="lead" data-i18n="lorepage.intro">Stones, trees and still water here keep what happened in them. Scholars call it the Echo. You are not a chosen hero. You are one of many who set out from Hearthvale, and the Highlands will remember what you all leave behind.</p>
+        <p data-i18n="lorepage.intro" class="lead">Stones, trees and still water here keep what happened in them. Scholars call it the Echo: a road that feels walked before, a song in an empty hall, a field that smells of smoke a hundred years after the fire.</p>
+        <p data-i18n="lore.legion">Long ago the Ash Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return from the Ashen Ridge, and no one in Hearthvale can say for certain who leads them, or why.</p>
+        <p data-i18n="lore.village">You are not a chosen hero. You are one of many who set out from Hearthvale, and the Highlands will remember what you all leave behind.</p>
+        <nav class="chips" aria-labelledby="lore-index">
+          <h2 data-i18n="lore.index" id="lore-index" class="h4">On this page</h2>
+          <a href="#eras" data-i18n="eras.title">The five eras</a>
+          <a href="#legion" data-i18n="legion.title">The Ash Legion</a>
+          <a href="#principles" data-i18n="principles.title">Root, Echo and Ash</a>
+          <a href="#covenant" data-i18n="covenant.title">The Covenant of Three</a>
+          <a href="#peoples" data-i18n="peoples.title">Peoples and factions</a>
+          <a href="#characters" data-i18n="characters.title">Characters</a>
+          <a href="#questions" data-i18n="questions.title">Open questions</a>
+        </nav>
       </div>
     </section>
 
-    <section id="eras" class="band dark">
+    <section class="band" aria-labelledby="note-title">
+      <div class="wrap narrow">
+        <aside class="note"><h2 data-i18n="lore.note.title" id="note-title" class="h4">Chronicle, testimony and rumour</h2><p data-i18n="lore.note">This page tells the Highlands as their people do. The chronicles of Hearthvale are the official story; travellers&#39; testimony often disagrees; rumours are marked as such. None of them is the whole truth.</p></aside>
+      </div>
+    </section>
+
+    <section class="band" id="eras" aria-labelledby="eras-title">
+      <div class="wrap narrow">
+        <h2 data-i18n="eras.title" id="eras-title">The five eras</h2>
+        <p data-i18n="eras.text" class="lead">As the chronicles of Hearthvale tell it.</p>
+        <ol data-render="eras" class="steps"><li><span class="step-number" aria-hidden="true">1</span><div><h3>Age of First Growth</h3><p>The land wakes, and the first peoples settle in the valleys.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><h3>Age of Wandering</h3><p>The great migrations: the peoples cross the passes and meet.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><h3>Age of Crowns</h3><p>Kingdoms rise and learn to work the Echo, the memory the land keeps.</p></div></li><li><span class="step-number" aria-hidden="true">4</span><div><h3>Age of Ash</h3><p>A kingdom whose name the chronicles do not keep reaches too far, and something breaks. The Ash Legion breaks against the walls of the Highland Citadel and scatters into the mist.</p></div></li><li><span class="step-number" aria-hidden="true">5</span><div><h3>Age of Returning</h3><p>Our own time. The old seals weaken, beasts change, packs grow stronger the longer they live, and the Legion&#39;s patrols come back.</p></div></li></ol>
+      </div>
+    </section>
+
+    <section class="band alt" id="legion" aria-labelledby="legion-title">
+      <div class="wrap narrow">
+        <h2 data-i18n="legion.title" id="legion-title">The Ash Legion</h2>
+        <p data-i18n="legion.p1">Long ago the Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return from the Ashen Ridge.</p>
+        <p data-i18n="legion.p2">Who leads them, and why they came back, no one in Hearthvale can say for certain. Travellers&#39; tales disagree, and the old accounts of the defeat are incomplete.</p>
+        <p data-i18n="legion.p3">What accounts survive are short and oddly alike, as if copied from one another. The chronicles, the old soldiers say, were written by the side that survived.</p>
+      </div>
+    </section>
+
+    <section class="band" id="principles" aria-labelledby="principles-title">
       <div class="wrap">
-        <h2 data-i18n="eras.title">The Five Eras</h2>
-        <p class="lead" data-i18n="eras.text">As the chronicles of Hearthvale tell it.</p>
-        <ol class="eras" data-eras></ol>
+        <h2 data-i18n="principles.title" id="principles-title">Root, Echo and Ash</h2>
+        <p data-i18n="principles.text" class="lead">Scholars name three forces in the Highlands. None of them is good or evil.</p>
+        <div data-render="principles" class="cards"><article class="card principle root"><h3>Root</h3><p>Life and origin: what grows and begins.</p></article><article class="card principle echo"><h3>Echo</h3><p>Memory: what remains. Stones, trees and still water keep what happened in them.</p></article><article class="card principle ash"><h3>Ash</h3><p>Rupture: what breaks and transforms. A forest fire is Ash, and so is the clearing where new trees grow.</p></article></div>
       </div>
     </section>
 
-    <section id="legion" class="band">
+    <section class="band alt" id="covenant" aria-labelledby="covenant-title">
       <div class="wrap">
-        <article class="faction">
-          <h2 data-i18n="legion.title">The Ash Legion</h2>
-          <p data-i18n="legion.p1">Long ago the Legion broke against the walls of the Highland Citadel and scattered into the mist. Now its patrols return from the Ashen Ridge.</p>
-          <p data-i18n="legion.p2">Who leads them, and why they came back, no one in Hearthvale can say for certain.</p>
-          <p data-i18n="legion.p3">What accounts survive are short and oddly alike, as if copied from one another. The chronicles, the old soldiers say, were written by the side that survived.</p>
-        </article>
+        <h2 data-i18n="covenant.title" id="covenant-title">The Covenant of Three</h2>
+        <p data-i18n="covenant.text" class="lead">The faith of most of the Highlands honours three aspects, and clerics heal in its name. Everyone reads it their own way: the Crown says it blesses rightful rule, the Verdant Circle sees the cycles of nature in it, and some scholars claim its true meaning was forgotten long ago.</p>
+        <div data-render="covenant" class="cards"><article class="card"><h3>Birth</h3><p>What begins.</p></article><article class="card"><h3>Memory</h3><p>What remains.</p></article><article class="card"><h3>Return</h3><p>What transforms.</p></article></div>
       </div>
     </section>
 
-    <section id="principles" class="band dark">
-      <div class="wrap two">
-        <div>
-          <h2 data-i18n="principles.title">Root, Echo and Ash</h2>
-          <p class="lead" data-i18n="principles.text">Scholars name three forces in the Highlands. None of them is good or evil.</p>
-          <div class="cards" data-principles></div>
-        </div>
-        <div>
-          <h2 data-i18n="covenant.title">The Covenant of Three</h2>
-          <p class="lead" data-i18n="covenant.text">The faith of most of the Highlands honours three aspects, and clerics heal in its name.</p>
-          <div class="cards" data-covenant></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="peoples" class="band">
+    <section class="band" id="peoples" aria-labelledby="peoples-title">
       <div class="wrap">
-        <h2 data-i18n="peoples.title">The peoples</h2>
-        <p class="lead" data-i18n="peoples.text">Six peoples share the Highlands. None of them is evil by birth.</p>
-        <div class="cards" data-peoples></div>
+        <h2 data-i18n="peoples.title" id="peoples-title">Peoples and factions</h2>
+        <p data-i18n="peoples.text" class="lead">Six peoples share the Highlands. None of them is evil by birth.</p>
+        <div data-render="peoples" class="cards"><article class="card"><h3>Hearthfolk</h3><p>Farmers, merchants and artisans who hold to community and tradition.</p></article><article class="card"><h3>Verdants</h3><p>Close to the forests and the Echo; keepers of balance.</p></article><article class="card"><h3>Stonekin</h3><p>Miners and builders of the mountains, proud of their honour and their craft.</p></article><article class="card"><h3>Wildborn</h3><p>Part beast; they prize freedom and instinct.</p></article><article class="card"><h3>The Remembered</h3><p>Changed by the Echo, they carry memories that are not their own.</p></article><article class="card"><h3>The Ashmarked</h3><p>Touched by the Ash, they survive where others turn them away.</p></article></div>
+        <p data-i18n="factions.text" class="lead">No faction rules a whole region, and none is simply right.</p>
+        <div data-render="factions" class="stack"><details class="facet faction"><summary>The Highland Crown <span class="fine">· Wants to: Restore order</span></summary><p>Keeps the roads, the garrisons and the official chronicles, and pays heroes well to drive the patrols back. Its archives about the Age of Ash are sealed, for the good of the realm.</p></details><details class="facet faction"><summary>The Ashbound <span class="fine">· Wants to: Keep the old seals</span></summary><p>Grim watchers in the camps below the Ashen Ridge, who say the seals must hold at any cost. They know the Ridge better than the Crown&#39;s scouts, and they do not say how.</p></details><details class="facet faction"><summary>The Verdant Circle <span class="fine">· Wants to: Restore balance</span></summary><p>Druids and wardens of the old forests, who read the drifting lights of the Whispering Woods the way sailors read the stars. They distrust mills, mines and Echo-craft alike.</p></details><details class="facet faction"><summary>The Gilded Consortium <span class="fine">· Wants to: Put the Echo to use</span></summary><p>Merchants and researchers who buy, study and sell Echo relics. They ask a great deal about what a relic can do, and very little about what it might wake.</p></details><details class="facet faction"><summary>The Hollow Choir <span class="fine">· Wants to: Understand the mind</span></summary><p>A society of scholars and seekers who study memory, the mind and what is left of a person after death. They go down into the Sunken Ruins on purpose, and not all of them come back the same.</p></details></div>
       </div>
     </section>
 
-    <section id="factions" class="band dark">
+    <section class="band alt" id="characters" aria-labelledby="characters-title">
       <div class="wrap">
-        <h2 data-i18n="factions.title">Factions</h2>
-        <p class="lead" data-i18n="factions.text">No faction rules a whole region, and none is simply right.</p>
-        <div class="cards" data-factions></div>
+        <h2 data-i18n="characters.title" id="characters-title">Characters</h2>
+        <p data-i18n="characters.text" class="lead">Some you meet in the game; others you only know from the Codex, or from rumour.</p>
+        <div data-render="characters" class="cards"><article class="card character">
+          <h3>Mara Hearthwell</h3>
+          <p class="tag-row"><span class="tag">Hearthvale</span> <span class="tag source-met">Met in the game</span></p>
+          <p>Head of Hearthwell House, the town&#39;s oldest trading house, and its weaponsmith. Charming, practical and very hard to fool. Lately she asks heroes what they saw on the roads.</p></article><article class="card character">
+          <h3>Professor Brindle</h3>
+          <p class="tag-row"><span class="tag">Hearthvale</span> <span class="tag source-codex">Known from the Codex</span></p>
+          <p>A researcher of the Gilded Consortium: eccentric, clumsy and brilliant. He pays well for relics and talks about them for an hour.</p></article><article class="card character">
+          <h3>Elowen</h3>
+          <p class="tag-row"><span class="tag">Whispering Woods</span> <span class="tag source-codex">Known from the Codex</span></p>
+          <p>A scholar who lives among the drifting lights. Curious and good-humoured, she believes the forest is trying to tell us something.</p></article><article class="card character">
+          <h3>Captain Vael</h3>
+          <p class="tag-row"><span class="tag">Ashen Ridge (rumour)</span> <span class="tag source-rumour">Rumour</span></p>
+          <p>The camps talk of a man who calls himself Captain Vael. He claims he once marched with the Ash Legion, and that he does not remember losing any war.</p></article><article class="card character">
+          <h3>Ysolde, the Crypt Keeper</h3>
+          <p class="tag-row"><span class="tag">Sunken Ruins</span> <span class="tag source-met">Met in the game</span></p>
+          <p>She keeps the stair to the Sunken Crypt and the names of those who go down, and warns every party about the Drowned Warden.</p></article><article class="card character">
+          <h3>The Pale Witness</h3>
+          <p class="tag-row"><span class="tag">Where the Echo breaks</span> <span class="tag source-codex">Known from the Codex</span></p>
+          <p>A figure in grey seen with the Hollow Choir. Those who have spoken to the Witness say it seemed to know what would happen before it did.</p></article></div>
       </div>
     </section>
 
-    <section id="characters" class="band">
-      <div class="wrap">
-        <h2 data-i18n="characters.title">People you will meet</h2>
-        <div class="cards" data-characters></div>
-      </div>
-    </section>
-
-    <section id="questions" class="band dark">
-      <div class="wrap">
-        <h2 data-i18n="questions.title">Open questions</h2>
-        <p class="lead" data-i18n="questions.text">What no one in Hearthvale can answer yet.</p>
-        <ul class="questions" data-questions></ul>
+    <section class="band" id="questions" aria-labelledby="questions-title">
+      <div class="wrap narrow">
+        <h2 data-i18n="questions.title" id="questions-title">Open questions</h2>
+        <p data-i18n="questions.text" class="lead">What no one in Hearthvale can answer yet.</p>
+        <ul data-render="questions" class="questions"><li>What really happened at the Highland Citadel?</li><li>Why are the Legion&#39;s patrols coming back now?</li><li>What lies beneath the Highlands?</li><li>Who gained from the way the chronicles were written?</li><li>What happens if the old seals break?</li></ul>
         <div class="actions">
-          <a class="button primary" data-link="play" href="#" data-i18n="hero.play">Play Free Now</a>
-          <a class="button" href="../worlds/" data-i18n="more.worlds">Explore every zone →</a>
+          <a class="button" href="../worlds/" data-i18n="explore.worlds.link">See the worlds</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
-    <p class="fine">© <span data-year></span> Highland Tactics · <a data-link="source" href="#" data-i18n="footer.source">Source</a></p>
+    <div class="wrap footer-grid">
+      <p class="footer-brand"><strong>Highland Tactics</strong> <span data-i18n="footer.made">A free turn-based tactics MMO in the shared Highlands.</span></p>
+      <nav class="footer-links" aria-label="All pages" data-i18n-attr="aria-label:nav.footer">
+        <a href="../worlds/" data-i18n="nav.world">Worlds</a>
+        <a href="../classes/" data-i18n="nav.classes">Callings</a>
+        <a href="../lore/" data-i18n="nav.lore">Lore</a>
+        <a href="../guide/" data-i18n="nav.guide">Guide</a>
+        <a href="../updates/" data-i18n="nav.updates">Updates</a>
+        <a href="../downloads/" data-i18n="nav.downloads">Downloads</a>
+        <a href="https://github.com/Drakopit/HighlandTactics" data-i18n="footer.source">Site repository</a>
+        <a href="https://github.com/Drakopit/HighlandTactics/issues" data-i18n="footer.issues">Report a problem</a>
+      </nav>
+      <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
+      <p class="fine">© 2026 Highland Tactics · <span data-game-ref title="HighlandTactics3D c090f0297055b5ee2690666ae254b8cd169c355e">game c090f02</span></p>
+    </div>
   </footer>
 </body>
 </html>
