@@ -292,6 +292,15 @@ window.HighlandSite = {
   news: [
     {
       "date": "2026-12-07",
+      "title": "A clearer way in",
+      "body": "The sign-in screen now has separate Sign in and Create account tabs, tells you what it is doing while it connects, and explains in your language why a sign-in failed. It works better with password managers and screen readers, keeps the field you are typing in above a phone's keyboard, and has its own language button.",
+      "pt": {
+        "title": "Uma entrada mais clara",
+        "body": "A tela de entrada agora tem abas separadas Entrar e Criar conta, mostra o que está fazendo enquanto conecta e explica no seu idioma por que a entrada falhou. Ela funciona melhor com gerenciadores de senha e leitores de tela, mantém o campo em que você digita acima do teclado do celular e tem seu próprio botão de idioma."
+      }
+    },
+    {
+      "date": "2026-12-07",
       "title": "Smoother on any device, and a bank you can type into",
       "body": "Settings → Graphics now has presets from Very low to High and a Test performance button that picks the best one for your device; if the first minutes run badly, the game lowers the graphics once by itself. At Orrin's vault you can now type exactly how much gold to move, and take part of a stack instead of all of it.",
       "pt": {
@@ -392,6 +401,26 @@ window.HighlandSite = {
   ],
   // Newest first; each version gets its own anchor on the Updates page (updates/#v0.7.11).
   patches: [
+    {
+      "version": "alpha 0.7.14",
+      "date": "2026-12-07",
+      "lines": [
+        "Sign-in screen: separate Sign in and Create account tabs. Create account asks for a new password and an optional email, used only to reset a forgotten password; switching tabs keeps your username.",
+        "Clear progress and errors, in English and Portuguese: connecting, signing in, reconnecting, and why a sign-in failed (server unreachable, no answer, wrong username or password, name taken, too many attempts).",
+        "Better for keyboards, password managers and screen readers: labelled fields with the right autofill, Enter moves to the next field and submits from the last, Tab cycles through the form, and status messages are read aloud.",
+        "Phones: the field you type in stays above the on-screen keyboard, and the panel fits a phone held sideways. A language button is now on the sign-in screen.",
+        "Server: a bank stack can never go past 999, however the slot is chosen."
+      ],
+      "pt": {
+        "lines": [
+          "Tela de entrada: abas separadas Entrar e Criar conta. Criar conta pede uma senha nova e um e-mail opcional, usado só para redefinir uma senha esquecida; trocar de aba mantém seu nome de usuário.",
+          "Progresso e erros claros, em português e inglês: conectando, entrando, reconectando, e por que a entrada falhou (servidor inacessível, sem resposta, usuário ou senha errados, nome em uso, tentativas demais).",
+          "Melhor para teclado, gerenciadores de senha e leitores de tela: campos com rótulo e o preenchimento automático certo, Enter passa para o próximo campo e envia no último, Tab percorre o formulário e as mensagens de estado são lidas em voz alta.",
+          "Celulares: o campo em que você digita fica acima do teclado da tela, e o painel cabe no celular deitado. Agora há um botão de idioma na tela de entrada.",
+          "Servidor: uma pilha do banco nunca passa de 999, seja qual for a casa escolhida."
+        ]
+      }
+    },
     {
       "version": "alpha 0.7.13",
       "date": "2026-12-07",
