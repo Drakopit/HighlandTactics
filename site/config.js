@@ -291,6 +291,15 @@ window.HighlandSite = {
   // Newest first. Dates are ISO (YYYY-MM-DD); the pages format them per language.
   news: [
     {
+      "date": "2026-12-07",
+      "title": "Smoother on any device, and a bank you can type into",
+      "body": "Settings → Graphics now has presets from Very low to High and a Test performance button that picks the best one for your device; if the first minutes run badly, the game lowers the graphics once by itself. At Orrin's vault you can now type exactly how much gold to move, and take part of a stack instead of all of it.",
+      "pt": {
+        "title": "Mais fluido em qualquer aparelho, e um banco em que dá para digitar",
+        "body": "Configurações → Gráficos agora tem predefinições de Muito baixa a Alta e um botão Testar desempenho que escolhe a melhor para o seu aparelho; se os primeiros minutos ficarem pesados, o jogo reduz os gráficos uma vez sozinho. No cofre de Orrin você agora digita exatamente quanto ouro mover, e pode levar parte de uma pilha em vez dela toda."
+      }
+    },
+    {
       "date": "2026-12-06",
       "title": "Crafting, gathering and the Market Board",
       "body": "The Highlands get a working economy. Gather herbs, ash and crystals in the field, craft potions, weapons and armour at the Hearthvale shops, and trade with other heroes on Wren's Market Board in the Strongroom. Your battle bar is now yours to arrange.",
@@ -383,6 +392,26 @@ window.HighlandSite = {
   ],
   // Newest first; each version gets its own anchor on the Updates page (updates/#v0.7.11).
   patches: [
+    {
+      "version": "alpha 0.7.13",
+      "date": "2026-12-07",
+      "lines": [
+        "Graphics presets: Settings → Graphics has a Preset row (Very low, Low, Medium, High) that sets quality, effects and render scale together; changing one of them by hand shows Custom. Very weak devices start on Very low.",
+        "Test performance: in Settings → Graphics, measures how smoothly the game runs for a few seconds and applies the best preset that stays smooth.",
+        "On your first session, if the graphics the game picked for your device run badly, it lowers them once and tells you; you can change them back in Settings.",
+        "Bank: type the exact gold amount to deposit or withdraw, with +10, +100, +1000, all in and all out as shortcuts. Choose an item in your bag or vault to move only part of the stack; tap it again to move it all.",
+        "Fix: a typed box from the Market no longer keeps catching taps after you change zone."
+      ],
+      "pt": {
+        "lines": [
+          "Predefinições gráficas: Configurações → Gráficos tem uma linha de Predefinição (Muito baixa, Baixa, Média, Alta) que ajusta qualidade, efeitos e escala de renderização juntos; mudar um deles à mão mostra Personalizada. Aparelhos muito fracos começam em Muito baixa.",
+          "Testar desempenho: em Configurações → Gráficos, mede por alguns segundos quão fluido o jogo está e aplica a melhor predefinição que continua fluida.",
+          "Na sua primeira sessão, se os gráficos escolhidos para o seu aparelho ficarem pesados, o jogo os reduz uma vez e avisa; você pode voltar atrás em Configurações.",
+          "Banco: digite a quantia exata de ouro para depositar ou sacar, com +10, +100, +1000, tudo para dentro e tudo para fora como atalhos. Escolha um item da mochila ou do cofre para mover só parte da pilha; toque de novo para mover tudo.",
+          "Correção: uma caixa de digitação do Mercado não continua mais captando toques depois de você mudar de zona."
+        ]
+      }
+    },
     {
       "version": "alpha 0.7.12",
       "date": "2026-12-06",

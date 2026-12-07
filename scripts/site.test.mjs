@@ -79,7 +79,11 @@ test('the updater manifest path and old addresses stay as they were', () => {
 test('an old patch note has its own anchor, and old versions start closed', () => {
     const html = Build({ release: null })['updates/index.html'];
     assert.match(html, /<details class="entry" id="v0\.7\.10">/);
-    assert.match(html, /<details class="entry" id="v0\.7\.12" open>/);
+    // The newest version (whatever it is) starts open; the rest stay closed.
+    const { config } = LoadSite({ release: null });
+    const newest = render.VersionId(config.patches[0].version), older = render.VersionId(config.patches[1].version);
+    assert.ok(html.includes(`<details class="entry" id="${newest}" open>`), `${newest} starts open`);
+    assert.ok(html.includes(`<details class="entry" id="${older}">`), `${older} starts closed`);
     assert.equal(render.VersionId('alpha 0.5'), 'v0.5');
 });
 
