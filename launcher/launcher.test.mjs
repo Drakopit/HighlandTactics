@@ -129,4 +129,8 @@ test('latest.json points every desktop at its signed file', () => {
     assert.throws(() => BuildManifest({ version: '0.8.0', repository: 'o/r', tag: 'v0.8.0', files: files.filter(name => !name.includes('AppImage')), signatures }), /linux-x86_64/);
     assert.throws(() => BuildManifest({ version: '0.8.0', repository: 'o/r', tag: 'v0.8.0', files, signatures: { ...signatures, 'Highland Tactics.app.tar.gz': '' } }), /darwin/);
     assert.throws(() => BuildManifest({ version: 'next', repository: 'o/r', tag: 'x', files, signatures }), /Not a version/);
+    // Automatic releases build no macOS: Windows and Linux only, and no darwin entry.
+    const core = BuildManifest({ version: '0.8.0', repository: 'o/r', tag: 'v0.8.0', files: files.filter(name => !name.includes('.app.') && !name.endsWith('.dmg')), signatures });
+    assert.deepEqual(Object.keys(core.platforms).sort(), ['linux-x86_64', 'windows-x86_64']);
+    assert.throws(() => BuildManifest({ version: '0.8.0', repository: 'o/r', tag: 'v0.8.0', files: files.filter(name => !name.includes('x64-setup')), signatures }), /windows-x86_64/);
 });

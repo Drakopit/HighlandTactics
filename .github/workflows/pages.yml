@@ -70,14 +70,23 @@ jobs:
       # The Downloads buttons link straight to the newest release's files (prereleases included),
       # read from site/release.json; the browser asks GitHub's API only if that file is missing.
       # release.yml runs this workflow again once a release's binaries are uploaded.
+      # Automatic releases build only web, Windows and Linux: the macOS, Android and iOS files
+      # (dmg, apk, ipa) the newest release lacks come from the newest older release that has them.
       - id: release
         name: Record the newest release for the Downloads buttons
         working-directory: HighlandTactics
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=5" \
-            --jq '[.[] | select(.draft | not) | select(.assets | length > 0)][0] | if . then {tag_name, prerelease, published_at, html_url, assets: [.assets[] | {name, browser_download_url, size}]} else null end' \
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" \
+            --jq '[.[] | select(.draft | not) | select(.assets | length > 0)] as $all
+              | if ($all | length) == 0 then null else
+                ($all[0] | {tag_name, prerelease, published_at, html_url, assets: [.assets[] | {name, browser_download_url, size}]}) as $newest
+                | $newest + {assets: ($newest.assets + [
+                    ("_universal.dmg", "highland-tactics.apk", "highland-tactics-unsigned.ipa") as $suffix
+                    | select([$newest.assets[].name | endswith($suffix)] | any | not)
+                    | first($all[1:][] | .assets[] | select(.name | endswith($suffix))) | {name, browser_download_url, size}])}
+                end' \
             > site/release.json || echo 'null' > site/release.json
           cat site/release.json
       # Static pages with the release's download links baked in (they work without JavaScript),
