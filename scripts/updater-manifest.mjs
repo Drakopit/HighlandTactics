@@ -5,8 +5,10 @@
 //
 //   node scripts/updater-manifest.mjs <folder with the binaries and .sig files> <owner/repo> <tag> [notes]
 //
-// writes <folder>/latest.json. It fails when a desktop's updater file or signature is missing, so a
-// release never ships a manifest that sends a platform nowhere.
+// writes <folder>/latest.json. It fails when Windows' or Linux's updater file or signature is
+// missing, or when a macOS file is there without its signature, so a release never ships a manifest
+// that sends a platform nowhere. macOS is optional: automatic releases do not build it, and then the
+// manifest has no darwin entry (a Mac launcher falls back to the download).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +23,9 @@ export const UpdaterFiles = Object.freeze({
     'darwin-x86_64': '.app.tar.gz',
     'darwin-aarch64': '.app.tar.gz',
 });
+
+/** Platforms a release may leave out (built only on request): absent file, no entry. */
+export const OptionalPlatforms = Object.freeze(['darwin-x86_64', 'darwin-aarch64']);
 
 /** GitHub stores an uploaded file's spaces as dots ("Highland Tactics_…" → "Highland.Tactics_…"). */
 export const AssetName = name => String(name).replace(/ /g, '.');
@@ -40,6 +45,7 @@ export function BuildManifest({ version, notes = '', pubDate = new Date().toISOS
     const platforms = {}, missing = [];
     for (const [platform, suffix] of Object.entries(UpdaterFiles)) {
         const file = files.find(name => name.endsWith(suffix) && !name.endsWith('.sig'));
+        if (!file && OptionalPlatforms.includes(platform)) continue;
         const signature = file ? String(signatures[file] ?? '').trim() : '';
         if (!file || !signature) {
             missing.push(`${platform} (${file ? `${file}.sig` : `*${suffix}`})`);

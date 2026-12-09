@@ -1,16 +1,20 @@
 name: Release
 
-# Builds every platform (Windows NSIS + MSI, Linux deb + AppImage, macOS dmg, Android APK, iOS
-# unsigned ipa) from the game and engine commits in game.lock.json (HighlandTactics3D and GameForgeJS
-# master when the release's commit has no lock) and attaches them all to a GitHub release.
+# Builds the core platforms (web player, Windows NSIS + MSI, Linux deb + AppImage) from the game and
+# engine commits in game.lock.json (HighlandTactics3D and GameForgeJS master when the release's commit
+# has no lock) and attaches them to a GitHub release. The extra platforms (macOS dmg, Android APK,
+# iOS unsigned ipa) are built only when the workflow is run by hand with "all_platforms": every
+# automatic release (tag push, version bump, game-sync) skips them, and the site's Downloads page
+# keeps linking those buttons to the newest release that has them.
 # Game changes release themselves: game-sync.yml bumps the version and runs this workflow.
 # A release is published by any of:
 #   - pushing a tag vX.Y.Z (`npm run release -- X.Y.Z` bumps every manifest, tags and pushes);
 #   - merging a version bump of package.json into main: the tag vX.Y.Z is created for it;
 #   - running the workflow by hand with a tag: builds that tag and attaches the binaries to its
 #     release, also one created on github.com (which holds only the source archives).
-# Every binary is stamped with the release's version, and publishing fails unless all seven kinds
-# are there. Run by hand without a tag, it only builds (to check before releasing).
+# Every binary is stamped with the release's version, and publishing fails unless every kind built
+# is there (exe, msi, deb, AppImage; plus dmg, apk, ipa with all_platforms). Run by hand without a
+# tag, it only builds (to check before releasing).
 on:
   push:
     tags: ['v*']
@@ -22,6 +26,11 @@ on:
         description: 'Release tag to publish or complete (e.g. v0.5.2). Empty: build only.'
         required: false
         default: ''
+      all_platforms:
+        description: 'Also build macOS (dmg), Android (APK) and iOS (ipa). Automatic releases build only web, Windows and Linux.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -47,6 +56,8 @@ jobs:
       publish: ${{ steps.pick.outputs.publish }}
       game: ${{ steps.pick.outputs.game }}
       engine: ${{ steps.pick.outputs.engine }}
+      extras: ${{ steps.pick.outputs.extras }}
+      desktop: ${{ steps.pick.outputs.desktop }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,6 +65,7 @@ jobs:
       - id: pick
         env:
           INPUT_TAG: ${{ github.event.inputs.tag }}
+          INPUT_ALL: ${{ github.event.inputs.all_platforms }}
         run: |
           tag=''; ref="$GITHUB_SHA"; build=true; publish=false
           if [ "$GITHUB_REF_TYPE" = tag ]; then
@@ -81,8 +93,13 @@ jobs:
           # Locks from before the game had its own repository name a GameForgeJS.Demos commit (`demos`): those build HighlandTactics3D master.
           game=$(printf '%s' "$lock" | node -p "const l = JSON.parse(require('fs').readFileSync(0, 'utf8')); /^[0-9a-f]{40}$/.test(l.game ?? '') ? l.game : 'master'")
           engine=$(printf '%s' "$lock" | node -p "const l = JSON.parse(require('fs').readFileSync(0, 'utf8')); /^[0-9a-f]{40}$/.test(l.engine ?? '') ? l.engine : 'master'")
-          echo "tag=$tag ref=$ref version=$version build=$build publish=$publish game=$game engine=$engine"
-          { echo "tag=$tag"; echo "ref=$ref"; echo "version=$version"; echo "build=$build"; echo "publish=$publish"; echo "game=$game"; echo "engine=$engine"; } >> "$GITHUB_OUTPUT"
+          # Extra platforms (macOS, Android, iOS) only when asked for by hand; automatic runs build the core ones.
+          extras=false; [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$INPUT_ALL" = true ] && extras=true
+          desktop='[{"name":"Windows","os":"windows-latest","bundles":"nsis,msi","args":""},{"name":"Linux","os":"ubuntu-22.04","bundles":"deb,appimage","args":""}'
+          if [ "$extras" = true ]; then desktop="$desktop"',{"name":"macOS","os":"macos-latest","bundles":"dmg","args":"--target universal-apple-darwin"}'; fi
+          desktop="$desktop]"
+          echo "tag=$tag ref=$ref version=$version build=$build publish=$publish game=$game engine=$engine extras=$extras"
+          { echo "tag=$tag"; echo "ref=$ref"; echo "version=$version"; echo "build=$build"; echo "publish=$publish"; echo "game=$game"; echo "engine=$engine"; echo "extras=$extras"; echo "desktop=$desktop"; } >> "$GITHUB_OUTPUT"
 
   web:
     name: Web build (player)
@@ -116,10 +133,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: Windows, os: windows-latest, bundles: 'nsis,msi', args: '' }
-          - { name: Linux, os: ubuntu-22.04, bundles: 'deb,appimage', args: '' }
-          - { name: macOS, os: macos-latest, bundles: 'dmg', args: '--target universal-apple-darwin' }
+        # Windows and Linux always; macOS only with all_platforms (see the version job).
+        include: ${{ fromJSON(needs.version.outputs.desktop) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -180,6 +195,7 @@ jobs:
   android:
     name: Android
     needs: [version, web]
+    if: needs.version.outputs.extras == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -221,6 +237,7 @@ jobs:
   ios:
     name: iOS (unsigned)
     needs: [version, web]
+    if: needs.version.outputs.extras == 'true'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -256,7 +273,11 @@ jobs:
 
   release:
     name: Publish release
-    if: needs.version.outputs.publish == 'true'
+    # Android and iOS are skipped on automatic runs: publish when every job that ran succeeded.
+    if: >-
+      !cancelled() && needs.version.outputs.publish == 'true' && needs.desktop.result == 'success' &&
+      (needs.android.result == 'success' || needs.android.result == 'skipped') &&
+      (needs.ios.result == 'success' || needs.ios.result == 'skipped')
     needs: [version, desktop, android, ios]
     runs-on: ubuntu-latest
     permissions:
@@ -269,13 +290,16 @@ jobs:
         with: { node-version: '${{ env.NODE_VERSION }}' }
       - uses: actions/download-artifact@v4
         with: { path: artifacts }
-      - name: Collect the binaries (all seven kinds, or fail)
+      - name: Collect the binaries (every kind built, or fail)
+        env:
+          EXTRAS: ${{ needs.version.outputs.extras }}
         run: |
           mkdir upload
           find artifacts -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.deb' -o -name '*.AppImage' -o -name '*.dmg' -o -name '*.apk' -o -name '*.ipa' \) -exec cp {} upload/ \;
           ls -la upload
           missing=''
-          for kind in exe msi deb AppImage dmg apk ipa; do ls upload/*."$kind" >/dev/null 2>&1 || missing="$missing $kind"; done
+          kinds='exe msi deb AppImage'; [ "$EXTRAS" = true ] && kinds="$kinds dmg apk ipa"
+          for kind in $kinds; do ls upload/*."$kind" >/dev/null 2>&1 || missing="$missing $kind"; done
           if [ -n "$missing" ]; then echo "::error::Missing binaries:$missing"; exit 1; fi
       # Signed builds: add the updater files and latest.json (what the launcher's Update installs).
       - name: Updater files and latest.json (signed builds only)

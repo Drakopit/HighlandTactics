@@ -27,7 +27,8 @@ npm run android:sync && npm run android:build   # → dist/highland-tactics.apk
 
 - **Desktop** needs Rust, plus the WebKitGTK libraries on Linux.
 - **Android** needs a JDK (21) and the Android SDK (`ANDROID_HOME`).
-- **macOS and iOS** builds need a Mac. The release workflow runs them on `macos-latest`.
+- **macOS and iOS** builds need a Mac. The release workflow runs them on `macos-latest`, only when
+  started by hand with **all_platforms** (see below).
 
 ## Releases
 
@@ -44,17 +45,24 @@ reaches players as source only.
   merging the bump releases it.
 - **Site-only changes** (`site/`) deploy the site and need no release.
 
-Every release carries the binaries of all platforms, built from the game and engine commits in
-`game.lock.json`:
+Every release carries the web player and the core desktop binaries, built from the game and engine
+commits in `game.lock.json`:
 
 - **Windows:** NSIS installer and MSI.
 - **Linux:** .deb and AppImage.
+
+The extra platforms are built only when the Release workflow is run by hand with **all_platforms**
+checked (automatic releases from game-sync, tag pushes and version bumps skip them):
+
 - **macOS:** universal .dmg.
 - **Android:** APK. It is debug-signed until a keystore is configured.
 - **iOS:** unsigned .ipa.
 
+Until a release has them, the site's Downloads page links those buttons to the newest release that
+does, and the launcher's `latest.json` has no macOS entry (a Mac falls back to the download).
+
 The release workflow publishes them as a GitHub prerelease, and fails instead of publishing when
-any of the seven is missing. Each binary is stamped with the release's version (Android
+any kind it built is missing (four kinds, or seven with all_platforms). Each binary is stamped with the release's version (Android
 `versionCode` = major·10000 + minor·100 + patch). There are three ways to start one:
 
 1. **Version bump on main (the usual way).** `npm run release:version -- 0.5.3` writes the version
