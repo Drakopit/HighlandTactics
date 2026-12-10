@@ -438,6 +438,26 @@ window.HighlandSite = {
   // Newest first; each version gets its own anchor on the Updates page (updates/#v0.7.11).
   patches: [
     {
+      "version": "alpha 0.7.20",
+      "date": "2026-12-10",
+      "lines": [
+        "Thirteen high-level side patrols, levels 34 to 200, camp in Frostfang Pass (34 to 58), the Shattered Causeway (66 to 110) and Duskmire Reach (120 to 200). The map labels them DANGEROUS and the threat card shows DEADLY: they hunt heroes far below them, but each keeps to its post. Their boss camps are party fights, and every first clear gives a piece of tier gear or tier potions.",
+        "The Sunken Crypt now goes down to depth 11. Depths 5 to 11 open from level 35 and replay its halls at levels 36 to 200 with that tier's foes, at most three to a hall; the halls drop tier potions and each depth's boss gives tier gear on its first clear.",
+        "Foes by level tier: past level 30, 36 variants of the old foes fill the mid (31 to 80), advanced (81 to 140) and endgame (141 to 200) tiers, told apart by a frost blue, mire green, ember or echo violet tint and often a bigger size. The Codex has a bestiary entry for each tier, and a party's extra foes come from the patrol's tier. Up to level 30 nothing changes.",
+        "Winning alone against a patrol far below your level pays less XP and gold: past a gap of 5 levels (a tenth of the patrol's level for high patrols), each further level takes 6% off, down to 20%, and the battle log says so. Item drops never depend on your level. In Duskmire Reach's arena, the Ash Scouts now fight as flankers with Quick Shot.",
+        "This release ships the browser, Windows and Linux versions; macOS, Android and iOS stay on 0.7.19 for now."
+      ],
+      "pt": {
+        "lines": [
+          "Treze patrulhas secundárias de nível alto, dos níveis 34 a 200, acampam no Passo Presa-de-Gelo (34 a 58), na Calçada Partida (66 a 110) e no Charco do Crepúsculo (120 a 200). O mapa as marca como PERIGOSA e o cartão de ameaça mostra MORTAL: elas caçam heróis muito abaixo delas, mas cada uma fica no seu posto. Os acampamentos de chefe são lutas para grupos, e cada primeira vitória dá uma peça de equipamento da faixa ou poções da faixa.",
+          "A Cripta Submersa agora desce até a profundeza 11. As profundezas 5 a 11 se abrem a partir do nível 35 e repetem os salões nos níveis 36 a 200 com os inimigos daquela faixa, no máximo três por salão; os salões deixam cair poções da faixa e o chefe de cada profundeza dá equipamento da faixa na primeira vitória.",
+          "Inimigos por faixa de nível: acima do nível 30, 36 variantes dos inimigos antigos preenchem as faixas intermediária (31 a 80), avançada (81 a 140) e final (141 a 200), reconhecíveis por um tom azul-gelo, verde do charco, brasa ou violeta do Eco e muitas vezes por um tamanho maior. O Códice tem uma entrada de bestiário para cada faixa, e os inimigos extras de um grupo vêm da faixa da patrulha. Até o nível 30 nada muda.",
+          "Vencer sozinho uma patrulha muito abaixo do seu nível rende menos XP e ouro: passada uma diferença de 5 níveis (um décimo do nível da patrulha nas patrulhas altas), cada nível a mais tira 6%, até o mínimo de 20%, e o registro de batalha avisa. Os itens que caem nunca dependem do seu nível. Na arena do Charco do Crepúsculo, os Batedores de Cinzas agora lutam como flanqueadores com Tiro Rápido.",
+          "Esta atualização traz as versões para navegador, Windows e Linux; macOS, Android e iOS ficam na 0.7.19 por enquanto."
+        ]
+      }
+    },
+    {
       "version": "alpha 0.7.19",
       "date": "2026-12-09",
       "lines": [
