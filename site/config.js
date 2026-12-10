@@ -272,6 +272,28 @@ window.HighlandSite = {
           "Espectros do Crepúsculo"
         ]
       }
+    },
+    {
+      "id": "howling-steppe",
+      "story": "North of Mistfell the wind never drops, and the old barrows stand in rows. The Wildborn hunters who camped on the low ground by the road left their tents when the packs came down from the north; the tents are still there, and so are the packs.",
+      "people": [],
+      "dangers": [
+        "Rimeborn Packs",
+        "Frostbow Outriders",
+        "A Glacier Colossus",
+        "Frostfang Alphas",
+        "The Rime Warden"
+      ],
+      "pt": {
+        "story": "Ao norte de Mistfell o vento nunca para, e os velhos túmulos se erguem em fileiras. Os caçadores Selvagens que acampavam na baixada junto à estrada deixaram as tendas quando as matilhas desceram do norte; as tendas continuam lá, e as matilhas também.",
+        "dangers": [
+          "Matilhas Nascidas da Geada",
+          "Batedores do Arco Gélido",
+          "Um Colosso Glacial",
+          "Alfas Presa-de-Gelo",
+          "O Guardião da Geada"
+        ]
+      }
     }
   ],
   // Who gives quests (the game's vendor ids), for the Guide.
@@ -437,6 +459,24 @@ window.HighlandSite = {
   ],
   // Newest first; each version gets its own anchor on the Updates page (updates/#v0.7.11).
   patches: [
+    {
+      "version": "alpha 0.7.21",
+      "date": "2026-12-10",
+      "lines": [
+        "A new zone, the Howling Steppe (levels 31 to 64), lies north of Mistfell: take the north road out of Mistfell Pass. Six DANGEROUS camps hold its barrows, from Rimeborn strays at level 31 to the Rime Warden at 64. They hunt heroes far below them but keep to their posts, and the low ground by the road stays quiet.",
+        "Online play holds on through short drops: the game keeps the connection alive, retries when the network returns and takes your hero back, mid-battle included, without restarting the fight. Opening the game in another window now ends the older one quietly.",
+        "Patrols no longer start a fight from a tile you have already left, and a refused battle lets you go at once.",
+        "Skills: Haste grows with its rank (up to 4 turns at +4 AP), class wards grow with Strength or Intelligence, and a projectile's damage now lands when it arrives. These apply offline now and online with the next server update."
+      ],
+      "pt": {
+        "lines": [
+          "Uma nova zona, a Estepe Uivante (níveis 31 a 64), fica ao norte de Mistfell: pegue a estrada norte do Passo de Mistfell. Seis acampamentos PERIGOSOS guardam seus túmulos, dos errantes Nascidos da Geada no nível 31 ao Guardião da Geada no 64. Eles caçam heróis muito abaixo deles, mas ficam nos seus postos, e a baixada junto à estrada continua tranquila.",
+          "O jogo online aguenta quedas curtas: mantém a conexão viva, tenta de novo quando a rede volta e devolve seu herói, inclusive no meio da batalha, sem reiniciar a luta. Abrir o jogo em outra janela agora encerra a anterior sem alarde.",
+          "As patrulhas não começam mais uma luta a partir de um tile que você já deixou, e uma batalha recusada libera você na hora.",
+          "Habilidades: Pressa cresce com o grau (até 4 turnos com +4 PA), as barreiras das vocações crescem com Força ou Inteligência, e o dano de um projétil agora acontece quando ele chega. Isso vale offline agora e online na próxima atualização do servidor."
+        ]
+      }
+    },
     {
       "version": "alpha 0.7.20",
       "date": "2026-12-10",
