@@ -103,7 +103,17 @@ else {
         for (const field of ['dangers', 'people'])
             if ((region[field] ?? []).length && !(region.pt?.[field] ?? region[field]).length) problem(`region ${zone.id}: Portuguese ${field}`);
     }
-    for (const id of editorial.keys()) if (!regions.has(id)) problem(`regions: ${id} in config.js is not a region of the game${halls.has(id) ? ' (it is a dungeon hall)' : game.interiors.some(entry => entry.id === id) ? ' (it is an interior)' : ''}`);
+    // A region whose game change has not merged yet names it in `awaits`: its copy may land first. The
+    // Worlds page lists only the game's regions, so it stays hidden until game-data.js has it.
+    for (const [id, region] of editorial) {
+        const kind = halls.has(id) ? ' (it is a dungeon hall)' : game.interiors.some(entry => entry.id === id) ? ' (it is an interior)' : '';
+        if (regions.has(id)) { if (region.awaits) console.warn(`⚠ regions: ${id} is in the game now: drop its "awaits" (${region.awaits}) from config.js`); continue; }
+        if (!region.awaits || kind) { problem(`regions: ${id} in config.js is not a region of the game${kind}`); continue; }
+        console.warn(`⚠ regions: ${id} awaits ${region.awaits}: not on the Worlds page until the game has it`);
+        if (!region.story || !region.pt?.story) problem(`region ${id}: story in English and Portuguese`);
+        for (const field of ['dangers', 'people'])
+            if ((region[field] ?? []).length && !(region.pt?.[field] ?? region[field]).length) problem(`region ${id}: Portuguese ${field}`);
+    }
 
     // Callings and skills.
     const callings = new Map(game.callings.map(calling => [calling.id, calling]));

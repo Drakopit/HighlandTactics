@@ -294,6 +294,81 @@ window.HighlandSite = {
           "O Guardião da Geada"
         ]
       }
+    },
+    {
+      "id": "glassmere",
+      "awaits": "HighlandTactics3D #84",
+      "story": "North of the Whispering Woods the fens lie glass-still, so still that the water mirrors the sky, and the roofs of a drowned town show under it. Nobody in the Woods remembers who lived there before the water rose; the reed flats by the Woods path are quiet, but the old square and the sunken dais are not.",
+      "people": [],
+      "dangers": [
+        "Glacier Stalkers",
+        "Frostbound Brutes",
+        "A Glacier Colossus",
+        "Mirefang Packs",
+        "A Drowned Oracle",
+        "The Abyssal Warden"
+      ],
+      "pt": {
+        "story": "Ao norte do Bosque Sussurrante ficam os pântanos espelhados, tão parados que a água espelha o céu, e os telhados de uma cidade afogada aparecem por baixo dela. Ninguém no Bosque se lembra de quem morava ali antes de a água subir; a várzea de juncos junto à trilha do Bosque é tranquila, mas a velha praça e o estrado submerso não são.",
+        "dangers": [
+          "Espreitadores Glaciais",
+          "Brutos Enregelados",
+          "Um Colosso Glacial",
+          "Matilhas Presa-do-Charco",
+          "Um Oráculo Afogado",
+          "O Guardião Abissal"
+        ]
+      }
+    },
+    {
+      "id": "deep-stair",
+      "awaits": "HighlandTactics3D #85",
+      "story": "East of Duskmire Reach a stair the Stonekin cut into the rock goes down in long flights, past carved pillars and empty galleries. The Stonekin who built it say it was never finished, and none of them will say where it goes; the galleries on either side did not stay empty.",
+      "people": [],
+      "dangers": [
+        "Mirefang Packs",
+        "Mirewall Sentries",
+        "A Duskstone Colossus",
+        "Duskblade Stalkers",
+        "A Mire Alpha",
+        "The Mire Titan"
+      ],
+      "pt": {
+        "story": "A leste do Charco do Crepúsculo, uma escadaria que os Pedrenses abriram na rocha desce em longos lances, por pilares entalhados e galerias vazias. Os Pedrenses que a construíram dizem que ela nunca foi terminada, e nenhum deles diz aonde ela leva; as galerias dos dois lados não ficaram vazias.",
+        "dangers": [
+          "Matilhas Presa-do-Charco",
+          "Sentinelas da Muralha do Charco",
+          "Um Colosso de Pedra-Crepúsculo",
+          "Espreitadores Lâmina-do-Crepúsculo",
+          "Um Alfa do Charco",
+          "O Titã do Charco"
+        ]
+      }
+    },
+    {
+      "id": "ashen-wastes",
+      "awaits": "HighlandTactics3D #86",
+      "story": "At the foot of the Deep Stair a plain of basalt and drifting ash runs out under a low red sky. Old fires still smoulder under the crust and the cinder cones never quite go out; the road from the Stair is the only quiet ground, and the basalt terraces to the north and south belong to what hunts there.",
+      "people": [],
+      "dangers": [
+        "Cinderfang Packs",
+        "Ashen Praetorians",
+        "An Echo Hierophant",
+        "Echo Juggernauts",
+        "An Ashmaw Alpha",
+        "The Ashen Tyrant"
+      ],
+      "pt": {
+        "story": "Ao pé da Escadaria Profunda, uma planície de basalto e cinza à deriva se estende sob um céu baixo e avermelhado. Fogos antigos ainda ardem sob a crosta e os cones de brasa nunca se apagam de todo; a estrada que desce da Escadaria é o único chão tranquilo, e os terraços de basalto ao norte e ao sul pertencem ao que caça ali.",
+        "dangers": [
+          "Matilhas Presa-de-Brasa",
+          "Pretorianos Cinzentos",
+          "Um Hierofante do Eco",
+          "Avassaladores do Eco",
+          "Um Alfa Bocarra-de-Cinza",
+          "O Tirano Cinzento"
+        ]
+      }
     }
   ],
   // Who gives quests (the game's vendor ids), for the Guide.
