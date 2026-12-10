@@ -344,6 +344,31 @@ window.HighlandSite = {
           "O Titã do Charco"
         ]
       }
+    },
+    {
+      "id": "ashen-wastes",
+      "awaits": "HighlandTactics3D #86",
+      "story": "At the foot of the Deep Stair a plain of basalt and drifting ash runs out under a low red sky. Old fires still smoulder under the crust and the cinder cones never quite go out; the road from the Stair is the only quiet ground, and the basalt terraces to the north and south belong to what hunts there.",
+      "people": [],
+      "dangers": [
+        "Cinderfang Packs",
+        "Ashen Praetorians",
+        "An Echo Hierophant",
+        "Echo Juggernauts",
+        "An Ashmaw Alpha",
+        "The Ashen Tyrant"
+      ],
+      "pt": {
+        "story": "Ao pé da Escadaria Profunda, uma planície de basalto e cinza à deriva se estende sob um céu baixo e avermelhado. Fogos antigos ainda ardem sob a crosta e os cones de brasa nunca se apagam de todo; a estrada que desce da Escadaria é o único chão tranquilo, e os terraços de basalto ao norte e ao sul pertencem ao que caça ali.",
+        "dangers": [
+          "Matilhas Presa-de-Brasa",
+          "Pretorianos Cinzentos",
+          "Um Hierofante do Eco",
+          "Avassaladores do Eco",
+          "Um Alfa Bocarra-de-Cinza",
+          "O Tirano Cinzento"
+        ]
+      }
     }
   ],
   // Who gives quests (the game's vendor ids), for the Guide.
