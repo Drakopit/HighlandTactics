@@ -62,7 +62,9 @@ export function Build(options = {}) {
         const body = Bodies[page.id]({ R, t, T, e, config, game, root: rootPath, release });
         outputs[`${page.path}index.html`] = Shell({ page, body, T, e, rootPath, config, game });
     }
-    outputs['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Pages.map(page => `  <url><loc>${Origin}/${page.path}</loc>`
+    // lastmod: the newest news or patch date, so the sitemap only changes when the content does.
+    const lastmod = [...(config.news ?? []), ...(config.patches ?? [])].map(entry => entry.date).filter(Boolean).sort().at(-1);
+    outputs['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Pages.map(page => `  <url><loc>${Origin}/${page.path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}`
         + `<xhtml:link rel="alternate" hreflang="en" href="${Origin}/${page.path}?lang=en"/><xhtml:link rel="alternate" hreflang="pt-BR" href="${Origin}/${page.path}?lang=pt-BR"/></url>`).join('\n')}\n</urlset>\n`;
     outputs['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /play/\nDisallow: /updates/latest.json\nDisallow: /release.json\nSitemap: ${Origin}/sitemap.xml\n`;
     return outputs;
