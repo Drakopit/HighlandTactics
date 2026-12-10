@@ -34,10 +34,10 @@ window.HighlandGuide = {
   ],
   // Controls, from the in-game guide (H).
   controls: [
-    { name: 'Explore', text: 'Click or tap a tile to walk there (arrows / WASD also move). Q and O rotate the camera; the mouse wheel or a two-finger pinch zooms.',
-      pt: { name: 'Explorar', text: 'Clique ou toque numa casa para andar até ela (setas / WASD também movem). Q e O giram a câmera; a roda do mouse ou o gesto de pinça aproxima e afasta.' } },
-    { name: 'Panels', text: 'C character · K grimoire · I inventory · E equipment · M map · J codex and quest journal · G social · F talk to a vendor · B settings · H guide · Esc game menu.',
-      pt: { name: 'Painéis', text: 'C personagem · K grimório · I inventário · E equipamento · M mapa · J códex e diário de missões · G social · F falar com mercador · B configurações · H guia · Esc menu do jogo.' } },
+    { name: 'Explore', text: 'Click or tap a tile to walk there (arrows / WASD also move). Q and E rotate the camera; the mouse wheel or a two-finger pinch zooms. Settings → Controls changes the keys.',
+      pt: { name: 'Explorar', text: 'Clique ou toque numa casa para andar até ela (setas / WASD também movem). Q e E giram a câmera; a roda do mouse ou o gesto de pinça aproxima e afasta. Configurações → Controles troca as teclas.' } },
+    { name: 'Panels', text: 'C character · K grimoire · I inventory · U equipment · M map · J codex and quest journal · G social · F talk to vendors and townsfolk · B settings · H guide · Esc game menu.',
+      pt: { name: 'Painéis', text: 'C personagem · K grimório · I inventário · U equipamento · M mapa · J códex e diário de missões · G social · F falar com mercadores e moradores · B configurações · H guia · Esc menu do jogo.' } },
     { name: 'Battle', text: 'Deploy on a blue tile, then START BATTLE. Each turn, AP pays for attacks and skills and MP for movement. Basic abilities can be used as often as your AP allows; strong skills recharge over a few turns.',
       pt: { name: 'Batalha', text: 'Posicione-se numa casa azul e INICIE A BATALHA. A cada turno, PA pagam ataques e habilidades e PM pagam o movimento. Habilidades básicas podem ser usadas quantas vezes seus PA permitirem; as fortes recarregam em alguns turnos.' } },
     { name: 'Battle keys', text: '1 attack · 2–7 skills · 8–0 items · Space pass turn · V action ring · click tiles to move or aim. On phones, tap the ring: Move, Attack, Skill, Item, Wait.',

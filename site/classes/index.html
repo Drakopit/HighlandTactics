@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://highlandtactics.com/assets/screenshot-battle.jpg">
   <meta property="og:image:width" content="1100">
   <meta property="og:image:height" content="800">
-  <meta property="og:image:alt" content="Heroes deployed on a terraced battle grid in the Mistfell arena, facing an Ash Legion patrol">
+  <meta property="og:image:alt" content="An Arcanist aims Arcane Burst at a Causeway Stalker on the stone terraces of the Shattered Causeway arena, ringed by a lake under a grey sky, with the heart, AP and MP gems and the skill bar along the bottom">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0f1720">
   <link rel="icon" href="../assets/icon-64.png" sizes="64x64" type="image/png">
@@ -98,7 +98,7 @@
         <h2 data-i18n="classes.details.title" id="skills-title">Skills by calling</h2>
         <p data-i18n="classes.details.text" class="lead">Open a calling to see every skill: what it does, what it costs, its range and what you must learn first.</p>
         <div data-render="calling-details" class="sheets"><details class="calling-sheet" id="vanguard" style="--accent:#77c9cf">
-            <summary><span class="emblem small vanguard" aria-hidden="true"></span> <span class="sheet-title">Vanguard skills</span> <span class="count">9</span></summary>
+            <summary><span class="emblem small vanguard" aria-hidden="true"></span> <span class="sheet-title">Vanguard skills</span> <span class="count">16</span></summary>
             <dl class="stats"><div><dt>HP</dt><dd>48</dd></div><div><dt>Attack</dt><dd>14</dd></div><div><dt>Magic</dt><dd>6</dd></div><div><dt>Defense</dt><dd>5</dd></div></dl>
             <p class="fine">Basic attack: Cleave, range 1, 3 AP, as often as your AP allows.</p>
             <ol class="skills"><li class="active">
@@ -137,9 +137,37 @@
               <p class="skill-head"><strong>Shield Throw</strong> <span class="tag active">Active</span></p>
               <p>Hurl your shield up to three tiles: knocks the foe back and slows.</p>
               <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · after Lunge</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Militia Intercept</strong> <span class="tag active">Active</span></p>
+              <p>Drive a foe back with a short shield charge.</p>
+              <p class="skill-facts">3 AP · range 1 · recharges in 2 turns · after Shield Bash</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Unbroken Line</strong> <span class="tag passive">Passive</span></p>
+              <p>Years at the front: +2 defense and +1 attack.</p>
+              <p class="skill-facts">after Iron Vow</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Stonewatch Aegis</strong> <span class="tag active">Active</span></p>
+              <p>Shield a nearby ally before they have to take the front.</p>
+              <p class="skill-facts">3 AP · range 2 · recharges in 3 turns · after Bulwark</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Citadel Breaker</strong> <span class="tag active">Active</span></p>
+              <p>Strike a close cone and expose enemies to the follow-up.</p>
+              <p class="skill-facts">4 AP · range 1 · recharges in 2 turns · after Sweeping Strike</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Citadel Heart</strong> <span class="tag passive">Passive</span></p>
+              <p>Stand like the old walls: +3 defense.</p>
+              <p class="skill-facts">after Stonewatch Aegis</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Rampart Quake</strong> <span class="tag active">Active</span></p>
+              <p>Shake the target&#39;s tile and the surrounding ground, slowing foes.</p>
+              <p class="skill-facts">5 AP · range 1 · recharges in 3 turns · after Ground Slam</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>The Last Shield</strong> <span class="tag active">Active</span></p>
+              <p>Anchor the front with a heavy shield and cleanse your own conditions.</p>
+              <p class="skill-facts">4 AP · on yourself · recharges in 4 turns · after Shield Wall</p>
             </li></ol>
           </details><details class="calling-sheet" id="ranger" style="--accent:#82b77c">
-            <summary><span class="emblem small ranger" aria-hidden="true"></span> <span class="sheet-title">Ranger skills</span> <span class="count">9</span></summary>
+            <summary><span class="emblem small ranger" aria-hidden="true"></span> <span class="sheet-title">Ranger skills</span> <span class="count">16</span></summary>
             <dl class="stats"><div><dt>HP</dt><dd>40</dd></div><div><dt>Attack</dt><dd>13</dd></div><div><dt>Magic</dt><dd>8</dd></div><div><dt>Defense</dt><dd>3</dd></div></dl>
             <p class="fine">Basic attack: Quick Shot, range 3, 3 AP, as often as your AP allows.</p>
             <ol class="skills"><li class="active">
@@ -178,9 +206,37 @@
               <p class="skill-head"><strong>Barbed Arrow</strong> <span class="tag active">Active</span></p>
               <p>Poison and expose a foe up to four tiles away.</p>
               <p class="skill-facts">3 AP · range 4 · recharges in 2 turns · after Venom Shot</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Borderwarden Pin</strong> <span class="tag active">Active</span></p>
+              <p>A long shot that slows a target and exposes an opening.</p>
+              <p class="skill-facts">3 AP · range 2–5 · recharges in 2 turns · after Pinning Shot</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Trail Sense</strong> <span class="tag passive">Passive</span></p>
+              <p>Every road read before it is walked: +2 attack and +1 defense.</p>
+              <p class="skill-facts">after Keen Eye</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Adder Fletching</strong> <span class="tag active">Active</span></p>
+              <p>Coat a long shot with venom to wear down a priority target.</p>
+              <p class="skill-facts">3 AP · range 4 · recharges in 2 turns · after Venom Shot</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Ridge Skewer</strong> <span class="tag active">Active</span></p>
+              <p>Pierce armor along a line with a clear opening.</p>
+              <p class="skill-facts">4 AP · range 2–5 · recharges in 2 turns · after Piercing Arrow</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Hawk&#39;s Patience</strong> <span class="tag passive">Passive</span></p>
+              <p>Wait for the one shot that counts: +3 attack.</p>
+              <p class="skill-facts">after Adder Fletching</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Blind Rain</strong> <span class="tag active">Active</span></p>
+              <p>Arc a volley over cover and slow enemies around its landing tile.</p>
+              <p class="skill-facts">5 AP · range 2–5 · recharges in 3 turns · arcs over cover · after Volley</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Horizon Shot</strong> <span class="tag active">Active</span></p>
+              <p>Spend the turn on a long armor-piercing shot with a stronger hit from behind.</p>
+              <p class="skill-facts">6 AP · range 2–6 · recharges in 4 turns · after Hunter&#39;s Mark</p>
             </li></ol>
           </details><details class="calling-sheet" id="arcanist" style="--accent:#a993d4">
-            <summary><span class="emblem small arcanist" aria-hidden="true"></span> <span class="sheet-title">Arcanist skills</span> <span class="count">9</span></summary>
+            <summary><span class="emblem small arcanist" aria-hidden="true"></span> <span class="sheet-title">Arcanist skills</span> <span class="count">16</span></summary>
             <dl class="stats"><div><dt>HP</dt><dd>36</dd></div><div><dt>Attack</dt><dd>9</dd></div><div><dt>Magic</dt><dd>16</dd></div><div><dt>Defense</dt><dd>2</dd></div></dl>
             <p class="fine">Basic attack: Spark, range 3, 3 AP, as often as your AP allows.</p>
             <ol class="skills"><li class="active">
@@ -219,9 +275,37 @@
               <p class="skill-head"><strong>Frost Nova</strong> <span class="tag active">Active</span></p>
               <p>Ice bursts on the target and all 8 tiles around it, slowing every foe.</p>
               <p class="skill-facts">5 AP · range 3 · recharges in 3 turns · after Frost Lance</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Echo Needle</strong> <span class="tag active">Active</span></p>
+              <p>Send a tight piercing spell down a clear line.</p>
+              <p class="skill-facts">3 AP · range 4 · recharges in 2 turns · after Frost Lance</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Ley Attunement</strong> <span class="tag passive">Passive</span></p>
+              <p>The old lines of power answer you: +2 magic and +1 defense.</p>
+              <p class="skill-facts">after Deep Focus</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Glassfire</strong> <span class="tag active">Active</span></p>
+              <p>A cross of hot glass exposes and burns clustered enemies.</p>
+              <p class="skill-facts">4 AP · range 4 · recharges in 2 turns · after Fireball</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Rime Prison</strong> <span class="tag active">Active</span></p>
+              <p>Slow a group and threaten the central target with a stun.</p>
+              <p class="skill-facts">5 AP · range 4 · recharges in 3 turns · after Frost Nova</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Echo Memory</strong> <span class="tag passive">Passive</span></p>
+              <p>The mist remembers every spell you cast: +3 magic.</p>
+              <p class="skill-facts">after Glassfire</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Folded Horizon</strong> <span class="tag active">Active</span></p>
+              <p>Open a line of arcane pressure and shove the target back.</p>
+              <p class="skill-facts">4 AP · range 5 · recharges in 3 turns · after Arcane Rift</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Living Echo</strong> <span class="tag active">Active</span></p>
+              <p>Release a wide burst over cover that punishes clustered enemies.</p>
+              <p class="skill-facts">6 AP · range 2–5 · recharges in 5 turns · arcs over cover · after Meteor</p>
             </li></ol>
           </details><details class="calling-sheet" id="cleric" style="--accent:#e5c987">
-            <summary><span class="emblem small cleric" aria-hidden="true"></span> <span class="sheet-title">Cleric skills</span> <span class="count">9</span></summary>
+            <summary><span class="emblem small cleric" aria-hidden="true"></span> <span class="sheet-title">Cleric skills</span> <span class="count">16</span></summary>
             <dl class="stats"><div><dt>HP</dt><dd>42</dd></div><div><dt>Attack</dt><dd>9</dd></div><div><dt>Magic</dt><dd>13</dd></div><div><dt>Defense</dt><dd>4</dd></div></dl>
             <p class="fine">Basic attack: Radiant Bolt, range 2, 3 AP, as often as your AP allows.</p>
             <ol class="skills"><li class="active">
@@ -260,6 +344,34 @@
               <p class="skill-head"><strong>Judgment</strong> <span class="tag active">Active</span></p>
               <p>Holy light that exposes a foe and scorches those beside them.</p>
               <p class="skill-facts">4 AP · range 3 · recharges in 2 turns · after Smite</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Hearth Lantern</strong> <span class="tag active">Active</span></p>
+              <p>Heal one ally and clear their conditions at range.</p>
+              <p class="skill-facts">3 AP · range 4 · recharges in 2 turns · after Purify</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Hearth Vigil</strong> <span class="tag passive">Passive</span></p>
+              <p>A lamp kept lit for the road home: +2 magic and +1 defense.</p>
+              <p class="skill-facts">after Devotion</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Vigil of Memory</strong> <span class="tag active">Active</span></p>
+              <p>Cast a protective ward on an ally across uneven ground.</p>
+              <p class="skill-facts">4 AP · range 4 · recharges in 3 turns · after Sanctuary</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Returning Light</strong> <span class="tag active">Active</span></p>
+              <p>Restore allies around the target and cleanse their conditions.</p>
+              <p class="skill-facts">5 AP · range 3 · recharges in 3 turns · after Renewal</p>
+            </li><li class="passive">
+              <p class="skill-head"><strong>Lantern Warden</strong> <span class="tag passive">Passive</span></p>
+              <p>Keeper of the light that brings the lost back: +2 magic and +2 defense.</p>
+              <p class="skill-facts">after Vigil of Memory</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Covenant Beacon</strong> <span class="tag active">Active</span></p>
+              <p>Strike a cross of foes with light and expose them for your allies.</p>
+              <p class="skill-facts">4 AP · range 4 · recharges in 2 turns · after Judgment</p>
+            </li><li class="active">
+              <p class="skill-head"><strong>Rite of Return</strong> <span class="tag active">Active</span></p>
+              <p>Restore a badly hurt ally and remove their conditions. Targets living allies.</p>
+              <p class="skill-facts">6 AP · range 4 · recharges in 5 turns · after Heal</p>
             </li></ol>
           </details></div>
       </div>
@@ -268,10 +380,10 @@
     <section class="band" id="mastery" aria-labelledby="mastery-title">
       <div class="wrap narrow">
         <h2 data-i18n="mastery.title" id="mastery-title">Skill mastery (every calling)</h2>
-        <div data-render="mastery"><p>Once a skill is learned, skill points raise its rank, up to rank 5. Rank 2 opens at level 12. Each rank adds 15% power to an active skill (more healing and shielding too) and adds a passive&#39;s bonus again. Heroes grow to level 200.</p>
+        <div data-render="mastery"><p>Once a skill is learned, skill points raise its rank, up to rank 10. Rank 2 opens at level 12. Ranks 2 to 5 each add 15% power to an active skill (more healing and shielding too); ranks 6 to 10, which open from level 45 to 175, add 6% more each. A passive adds its bonus again at every rank. Heroes grow to level 200.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="What each rank asks"><table class="table"><caption>What each rank asks</caption>
           <thead><tr><th scope="col">Rank</th><th scope="col">From level</th><th scope="col">Skill points</th></tr></thead>
-          <tbody><tr><th scope="row">Rank 2</th><td>Lv 12</td><td>1</td></tr><tr><th scope="row">Rank 3</th><td>Lv 20</td><td>1</td></tr><tr><th scope="row">Rank 4</th><td>Lv 24</td><td>2</td></tr><tr><th scope="row">Rank 5</th><td>Lv 28</td><td>3</td></tr></tbody></table></div></div>
+          <tbody><tr><th scope="row">Rank 2</th><td>Lv 12</td><td>1</td></tr><tr><th scope="row">Rank 3</th><td>Lv 20</td><td>1</td></tr><tr><th scope="row">Rank 4</th><td>Lv 24</td><td>2</td></tr><tr><th scope="row">Rank 5</th><td>Lv 28</td><td>3</td></tr><tr><th scope="row">Rank 6</th><td>Lv 45</td><td>1</td></tr><tr><th scope="row">Rank 7</th><td>Lv 70</td><td>1</td></tr><tr><th scope="row">Rank 8</th><td>Lv 100</td><td>1</td></tr><tr><th scope="row">Rank 9</th><td>Lv 130</td><td>2</td></tr><tr><th scope="row">Rank 10</th><td>Lv 175</td><td>1</td></tr></tbody></table></div></div>
         <h3 data-i18n="classes.next.title">Ready to choose?</h3>
         <p data-i18n="classes.next.text">You pick your calling when you create a hero. An account keeps up to three, so you can try more than one.</p>
         <div class="actions">
@@ -296,7 +408,7 @@
         <a href="https://github.com/Drakopit/HighlandTactics/issues" data-i18n="footer.issues">Report a problem</a>
       </nav>
       <p>Powered by <strong>GameForgeJS</strong> &amp; <strong>LostDreams</strong></p>
-      <p class="fine">© 2026 Highland Tactics · <span data-game-ref title="HighlandTactics3D 639c3d617ad4dd9e470216a6d8faa408b2a2fa37">game 639c3d6</span></p>
+      <p class="fine">© 2026 Highland Tactics · <span data-game-ref title="HighlandTactics3D 4dc5494e30c777f6a972f550b3ec87829bff6a75">game 4dc5494</span></p>
     </div>
   </footer>
 </body>

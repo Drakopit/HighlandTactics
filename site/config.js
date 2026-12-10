@@ -291,6 +291,42 @@ window.HighlandSite = {
   // Newest first. Dates are ISO (YYYY-MM-DD); the pages format them per language.
   news: [
     {
+      "date": "2026-12-09",
+      "title": "The road to level 200",
+      "body": "The climb past level 30 now pays all the way up. Every tenth level to 200 brings gold, potions and a passive bonus your hero keeps for good. Skills rank up to 10, each calling has a second and a third passive at levels 60 and 140, and Hearthvale's shops sell four new potions and five gear tiers as you reach their level.",
+      "pt": {
+        "title": "O caminho até o nível 200",
+        "body": "A subida além do nível 30 agora recompensa até o fim. A cada dez níveis até o 200 vêm ouro, poções e um bônus passivo que seu herói mantém para sempre. As habilidades sobem até o grau 10, cada vocação ganha uma segunda e uma terceira passiva nos níveis 60 e 140, e as lojas de Hearthvale vendem quatro novas poções e cinco níveis de equipamento conforme você alcança o nível deles."
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "title": "A new look for battle",
+      "body": "Every arena now has its own sky, clouds, distant hills and light, sits on a cliff shelf instead of a floating slab, and shows the horizon in the far corners. Torches and braziers burn in the crypts and the Hollow Barracks, and Duskmire is easier to read. The battle screen wears the new Highland interface: a heart with AP and MP gems, calling portraits and a tidier menu bar.",
+      "pt": {
+        "title": "Um novo visual para a batalha",
+        "body": "Cada arena agora tem seu próprio céu, nuvens, colinas ao longe e luz, fica sobre uma plataforma de rochedo em vez de uma laje flutuante e mostra o horizonte nos cantos do fundo. Tochas e braseiros queimam nas criptas e no Quartel Oco, e Duskmire ficou mais fácil de ler. A tela de batalha veste a nova interface de Highland: um coração com gemas de PA e PM, retratos das vocações e uma barra de menu mais organizada."
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Smarter foes and townsfolk who talk",
+      "body": "Ordinary foes now focus their attacks, step out of cover for a clear shot, take the high ground and fall back to their allies when badly hurt. The bosses of the Sunken Crypt and the Hollow Barracks plan their turns, and the Frostfang Pass fights are fairer. In Hearthvale, walk up to a vendor or a townsperson and press F to talk.",
+      "pt": {
+        "title": "Inimigos mais espertos e moradores que conversam",
+        "body": "Os inimigos comuns agora concentram os ataques, saem da cobertura para ter um tiro limpo, buscam o terreno alto e recuam para perto dos aliados quando estão muito feridos. Os chefes da Cripta Submersa e do Quartel Oco planejam seus turnos, e as lutas do Passo Presa-de-Gelo ficaram mais justas. Em Hearthvale, chegue perto de um mercador ou morador e aperte F para conversar."
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "title": "A new rhythm for the apps",
+      "body": "Every game update still reaches the browser right away and now ships new Windows and Linux apps. The macOS, Android and iOS apps are rebuilt in occasional full releases instead of with every update; until the next one, the Downloads page offers their newest build. This replaces the December 2 promise that every update ships all the apps.",
+      "pt": {
+        "title": "Um novo ritmo para os aplicativos",
+        "body": "Toda atualização do jogo continua chegando na hora ao navegador e agora traz novos aplicativos para Windows e Linux. Os aplicativos para macOS, Android e iOS são refeitos em lançamentos completos ocasionais, em vez de a cada atualização; até o próximo, a página de Downloads oferece a versão mais recente deles. Isto substitui a promessa de 2 de dezembro de que toda atualização traz todos os aplicativos."
+      }
+    },
+    {
       "date": "2026-12-07",
       "title": "A clearer way in",
       "body": "The sign-in screen now has separate Sign in and Create account tabs, tells you what it is doing while it connects, and explains in your language why a sign-in failed. It works better with password managers and screen readers, keeps the field you are typing in above a phone's keyboard, and has its own language button.",
@@ -401,6 +437,98 @@ window.HighlandSite = {
   ],
   // Newest first; each version gets its own anchor on the Updates page (updates/#v0.7.11).
   patches: [
+    {
+      "version": "alpha 0.7.19",
+      "date": "2026-12-09",
+      "lines": [
+        "The game's data now matches the live server after its December 9 update: the new potions, gear and skills, the shop stock and the skill scaling are the same online and offline.",
+        "Releases: automatic updates now build the browser, Windows and Linux versions. macOS, Android and iOS are built in occasional full releases; until then, the Downloads page offers their newest earlier build."
+      ],
+      "pt": {
+        "lines": [
+          "Os dados do jogo agora batem com o servidor depois da atualização de 9 de dezembro: as novas poções, equipamentos e habilidades, o estoque das lojas e o escalonamento das habilidades são os mesmos online e offline.",
+          "Lançamentos: as atualizações automáticas agora geram as versões para navegador, Windows e Linux. macOS, Android e iOS saem em lançamentos completos ocasionais; até lá, a página de Downloads oferece a versão anterior mais recente deles."
+        ]
+      }
+    },
+    {
+      "version": "alpha 0.7.18",
+      "date": "2026-12-09",
+      "lines": [
+        "Milestones every 10 levels up to 200: gold, potions of your level and a passive your hero keeps for good (+25 max HP on odd tens, +1 ATK, MAG and DEF on even tens, more every 50 levels). Heroes already past level 40 receive the milestones they passed once, when they load.",
+        "Mastery ranks 6 to 10: they open at levels 45, 70, 100, 130 and 175 and each adds 6% more power (plus healing and shielding). The Grimoire shows Rank n/10, with stars past rank 5.",
+        "A second and third passive for every calling, at levels 60 and 140: Unbroken Line and Citadel Heart (Vanguard), Trail Sense and Hawk's Patience (Ranger), Ley Attunement and Echo Memory (Arcanist), Hearth Vigil and Lantern Warden (Cleric). Every tree now has 16 skills.",
+        "New tiers past level 30, sold in Hearthvale's shops from their level: Greater, Grand, Highland Elixir and Heartwood Draught potions (levels 40, 80, 130 and 180) and Frostwatch, Lakestone, Duskmire, Echoforged and Mistsworn gear (levels 50, 75, 100, 150 and 200).",
+        "Hollow Barracks halls: flickering wall torches light the dim rooms. Duskmire Reach has more contrast, exploring and in battle."
+      ],
+      "pt": {
+        "lines": [
+          "Marcos a cada 10 níveis até o 200: ouro, poções do seu nível e uma passiva que seu herói mantém para sempre (+25 de PV máximo nas dezenas ímpares, +1 de ATQ, MAG e DEF nas pares, mais a cada 50 níveis). Heróis que já passaram do nível 40 recebem uma vez os marcos que passaram, ao carregar.",
+          "Graus de maestria 6 a 10: abrem nos níveis 45, 70, 100, 130 e 175 e cada um soma 6% a mais de poder (e também cura e escudo). O Grimório mostra Grau n/10, com estrelas acima do grau 5.",
+          "Uma segunda e uma terceira passiva para cada vocação, nos níveis 60 e 140: Unbroken Line e Citadel Heart (Vanguarda), Trail Sense e Hawk's Patience (Patrulheiro), Ley Attunement e Echo Memory (Arcanista), Hearth Vigil e Lantern Warden (Clérigo). Cada árvore agora tem 16 habilidades.",
+          "Novos níveis além do 30, vendidos nas lojas de Hearthvale a partir do nível deles: Poção Superior, Poção Suprema, Elixir das Highlands e Tônico de Cerne (níveis 40, 80, 130 e 180) e os equipamentos da Vigília Gélida, de Pedra-do-Lago, do Charco, Forjados no Eco e Jurados à Névoa (níveis 50, 75, 100, 150 e 200).",
+          "Salas do Quartel Oco: tochas de parede tremeluzentes iluminam os cômodos escuros. Duskmire Reach tem mais contraste, explorando e em batalha."
+        ]
+      }
+    },
+    {
+      "version": "alpha 0.7.17",
+      "date": "2026-12-09",
+      "lines": [
+        "Talk to Hearthvale's vendors and townsfolk: walk up and press F for a conversation.",
+        "Foes without a battle plan of their own play smarter: they focus fire, step out of cover for a clear shot, use cover and high ground, fall back to their allies when badly hurt, and use their support skills.",
+        "Dungeon bosses plan their turns: the Drowned Warden shields himself and sends a tidal surge; the Hollow Quartermaster hastes his troops. Frostfang Pass's elite and boss fights have a fairer foe mix, and the Frostfang Matriarch hits a little softer.",
+        "Lunge and Shield Throw now grow with Strength and Point Blank with Dexterity, like the rest of their calling's skills. Offline battles no longer repeat the same misses every fight.",
+        "Arenas: every arena and zone has its own sky, clouds, distant hills, fog and colour grade; arenas sit on a cliff shelf with rim stones, lakes and torches or braziers, and the battle view now shows the horizon and the sky in its far corners."
+      ],
+      "pt": {
+        "lines": [
+          "Converse com os mercadores e moradores de Hearthvale: chegue perto e aperte F.",
+          "Inimigos sem um plano de batalha próprio jogam melhor: concentram o fogo, saem da cobertura para um tiro limpo, usam cobertura e terreno alto, recuam para perto dos aliados quando muito feridos e usam suas habilidades de apoio.",
+          "Os chefes das masmorras planejam seus turnos: o Guardião Afogado se protege com escudo e lança uma onda; o Intendente Oco acelera suas tropas. As lutas de elite e de chefe do Passo Presa-de-Gelo têm uma mistura de inimigos mais justa, e a Matriarca Presa-de-Gelo bate um pouco mais fraco.",
+          "Investida e Arremesso de Escudo agora crescem com Força, e Tiro à Queima-Roupa com Destreza, como as outras habilidades da vocação. Batalhas offline não repetem mais os mesmos erros em toda luta.",
+          "Arenas: cada arena e zona tem seu próprio céu, nuvens, colinas ao longe, névoa e tonalidade; as arenas ficam sobre uma plataforma de rochedo com pedras na borda, lagos e tochas ou braseiros, e a vista de batalha agora mostra o horizonte e o céu nos cantos do fundo."
+        ]
+      }
+    },
+    {
+      "version": "alpha 0.7.16",
+      "date": "2026-12-08",
+      "lines": [
+        "A tidier interface: a menu bar of seven buttons with grouped pages, a quieter dock with hints, and button names you can see on touch screens. The heart sits between the AP and MP gems in exploration and battle.",
+        "Calling portraits in the hero frame and the initiative strip, with a Portrait setting in Settings → Display (female, male or the classic vector bust).",
+        "Hearthvale: afternoon sun, soft clouds and distant highland hills, a teal-green brook and waterfall, and its own sounds.",
+        "Aiming: tiles that cover hides are shaded while you aim, so you see where to step for a clear shot, and a failed aim says why (no line of sight, too close, too high, off the line, not enough AP).",
+        "Party battles: a marker on the floor shows the flag tile where the party's battle is. Twenty new skills, five per calling, unlock from level 40 to level 200."
+      ],
+      "pt": {
+        "lines": [
+          "Uma interface mais organizada: uma barra de menu com sete botões e páginas agrupadas, uma base mais discreta com dicas e nomes de botões visíveis em telas de toque. O coração fica entre as gemas de PA e PM, explorando e em batalha.",
+          "Retratos das vocações no quadro do herói e na faixa de iniciativa, com a opção Retrato em Configurações → Tela (feminino, masculino ou o busto vetorial clássico).",
+          "Hearthvale: sol de tarde, nuvens suaves e colinas ao longe, um riacho e uma cachoeira verde-azulados e sons próprios.",
+          "Mira: as casas escondidas pela cobertura ficam sombreadas enquanto você mira, para você ver aonde ir para um tiro limpo, e uma mira que falha diz por quê (sem linha de visão, perto demais, alto demais, fora da linha, PA insuficientes).",
+          "Batalhas em grupo: um marcador no chão mostra a casa da bandeira onde está a batalha do grupo. Vinte novas habilidades, cinco por vocação, se abrem do nível 40 ao 200."
+        ]
+      }
+    },
+    {
+      "version": "alpha 0.7.15",
+      "date": "2026-12-08",
+      "lines": [
+        "A themed Highland interface: the hero frame with a round portrait, a round minimap with zoom, ornate zone and quest plates, the battle hotbar, and a heart for HP with AP and MP gems beside it.",
+        "Battle: an initiative strip across the top, a new End Turn button, and team-coloured health bars over every unit. New icons for the four basic attacks.",
+        "Hearthvale from the forge to the bridge: a brook and waterfall, a water wheel and mill, the forge's fire and sparks, market stalls, lanterns, banners and flowers, with trees and flags in the wind.",
+        "Townsfolk now fill Hearthvale's streets, and name plates show who is a vendor or has a quest for you."
+      ],
+      "pt": {
+        "lines": [
+          "Uma interface temática de Highland: o quadro do herói com retrato redondo, um minimapa redondo com zoom, placas ornamentadas de zona e de missões, a barra de batalha e um coração para os PV com as gemas de PA e PM ao lado.",
+          "Batalha: uma faixa de iniciativa no alto, um novo botão Encerrar turno e barras de vida na cor de cada time sobre as unidades. Novos ícones para os quatro ataques básicos.",
+          "Hearthvale da forja até a ponte: um riacho e uma cachoeira, uma roda-d'água e um moinho, o fogo e as faíscas da forja, barracas de mercado, lanternas, estandartes e flores, com árvores e bandeiras ao vento.",
+          "Moradores agora enchem as ruas de Hearthvale, e as placas de nome mostram quem é mercador ou tem uma missão para você."
+        ]
+      }
+    },
     {
       "version": "alpha 0.7.14",
       "date": "2026-12-07",
