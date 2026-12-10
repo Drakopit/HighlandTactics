@@ -298,7 +298,7 @@ window.HighlandSite = {
     {
       "id": "glassmere",
       "awaits": "HighlandTactics3D #84",
-      "story": "North of the Whispering Woods the Mirrorfens lie so still that the water mirrors the sky, and the roofs of a drowned town show under it. Nobody in the Woods remembers who lived there before the water rose; the reed flats by the Woods path are quiet, but the old square and the sunken dais are not.",
+      "story": "North of the Whispering Woods the fens lie glass-still, so still that the water mirrors the sky, and the roofs of a drowned town show under it. Nobody in the Woods remembers who lived there before the water rose; the reed flats by the Woods path are quiet, but the old square and the sunken dais are not.",
       "people": [],
       "dangers": [
         "Glacier Stalkers",
@@ -309,7 +309,7 @@ window.HighlandSite = {
         "The Abyssal Warden"
       ],
       "pt": {
-        "story": "Ao norte do Bosque Sussurrante os Mirrorfens ficam tão parados que a água espelha o céu, e os telhados de uma cidade afogada aparecem por baixo dela. Ninguém no Bosque se lembra de quem morava ali antes de a água subir; a várzea de juncos junto à trilha do Bosque é tranquila, mas a velha praça e o estrado submerso não são.",
+        "story": "Ao norte do Bosque Sussurrante ficam os pântanos espelhados, tão parados que a água espelha o céu, e os telhados de uma cidade afogada aparecem por baixo dela. Ninguém no Bosque se lembra de quem morava ali antes de a água subir; a várzea de juncos junto à trilha do Bosque é tranquila, mas a velha praça e o estrado submerso não são.",
         "dangers": [
           "Espreitadores Glaciais",
           "Brutos Enregelados",
