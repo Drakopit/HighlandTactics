@@ -11,6 +11,18 @@ name: Game sync
 #      and fails unless every one is attached to the release;
 #   3. runs pages.yml, so highlandtactics.com/play serves the same game.
 #
+# The publish gate (scripts/game-gate.mjs): the game commit follows the live server, not master.
+# server.lock.json holds the HighlandTactics3D commit the last production deploy built into the
+# server; that commit is what gets published. Newer master commits go out on their own only when
+# they change nothing the server image is built from (src/, scenes/, config/resources.json), so a
+# new zone, a rule the server enforces or a protocol change waits for its server deploy. The
+# engine keeps following GameForgeJS master.
+#   - After a production deploy, record it: run this workflow with `deployed_game` (and
+#     `deployed_server`); it commits server.lock.json and publishes that game commit at once.
+#     Highland.Server's docs/DEPLOY-RUNBOOK.md has the command.
+#   - A client-only change in src/ that must not wait: run it with `publish_game` (a commit that
+#     contains the deployed one).
+#
 # It runs every 30 minutes, by hand (force: release even without a game change), or at once on a
 # `game-changed` repository_dispatch. Changes in this repository that affect the apps (src-tauri,
 # android, ios, capacitor.config.json, build scripts) need a version bump in the same pull request;
@@ -26,6 +38,15 @@ on:
         description: Release now even if the game did not change
         type: boolean
         default: false
+      deployed_game:
+        description: Record a production deploy - the HighlandTactics3D commit now in the server image (writes server.lock.json)
+        default: ''
+      deployed_server:
+        description: With deployed_game - the Highland.Server commit of that deploy
+        default: ''
+      publish_game:
+        description: Publish this client-only HighlandTactics3D commit now (it must contain the deployed one)
+        default: ''
 
 permissions:
   contents: write
@@ -44,27 +65,44 @@ jobs:
         with: { ref: main, fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Compare the game and engine with game.lock.json
+      - name: Record a production deploy in server.lock.json
+        id: deploy
+        if: github.event.inputs.deployed_game != ''
+        env:
+          GH_TOKEN: ${{ secrets.TOOLS_TOKEN }}
+          DEPLOYED_GAME: ${{ github.event.inputs.deployed_game }}
+          DEPLOYED_SERVER: ${{ github.event.inputs.deployed_server }}
+        run: |
+          game=$(gh api "repos/Drakopit/HighlandTactics3D/commits/$DEPLOYED_GAME" --jq .sha)
+          server=""
+          if [ -n "$DEPLOYED_SERVER" ]; then server=$(gh api "repos/Drakopit/Highland.Server/commits/$DEPLOYED_SERVER" --jq .sha); fi
+          node scripts/game-gate.mjs record "$game" "$server"
+          echo "recorded=true" >> "$GITHUB_OUTPUT"
+      - name: Compare the game and engine with game.lock.json, through the publish gate
         id: heads
         env:
           GH_TOKEN: ${{ secrets.TOOLS_TOKEN }}
           FORCE: ${{ github.event.inputs.force }}
+          PUBLISH: ${{ github.event.inputs.publish_game }}
+          RECORDED: ${{ steps.deploy.outputs.recorded }}
         run: |
           game=$(gh api 'repos/Drakopit/HighlandTactics3D/commits?sha=master&per_page=1' --jq '.[0].sha')
           engine=$(gh api 'repos/Drakopit/GameForgeJS/commits?sha=master&path=src&per_page=1' --jq '.[0].sha')
           if [ -z "$game" ] || [ -z "$engine" ]; then echo "::error::Could not read the game or engine commit (check TOOLS_TOKEN)."; exit 1; fi
+          publish=""
+          if [ -n "$PUBLISH" ]; then publish=$(gh api "repos/Drakopit/HighlandTactics3D/commits/$PUBLISH" --jq .sha); fi
           locked_game=$(node -p "const l = require('./game.lock.json'); l.game ?? l.demos")
           locked_engine=$(node -p "require('./game.lock.json').engine")
-          changed=false
-          if [ "$game" != "$locked_game" ] || [ "$engine" != "$locked_engine" ] || [ "$FORCE" = true ]; then changed=true; fi
-          echo "game $locked_game -> $game, engine $locked_engine -> $engine, release: $changed"
-          { echo "game=$game"; echo "engine=$engine"; echo "changed=$changed"; echo "locked_game=$locked_game"; echo "locked_engine=$locked_engine"; } >> "$GITHUB_OUTPUT"
+          { echo "master=$game"; echo "locked_game=$locked_game"; echo "locked_engine=$locked_engine"; } >> "$GITHUB_OUTPUT"
+          # Appends game, engine, changed, held, gated, reason, deployed and blockers to GITHUB_OUTPUT.
+          HEAD_GAME="$game" HEAD_ENGINE="$engine" PUBLISH_GAME="$publish" node scripts/game-gate.mjs
       - name: Bump the version, record the commits, tag
         id: bump
         if: steps.heads.outputs.changed == 'true'
         env:
           GAME: ${{ steps.heads.outputs.game }}
           ENGINE: ${{ steps.heads.outputs.engine }}
+          REASON: ${{ steps.heads.outputs.reason }}
         run: |
           git fetch -q --tags
           next=$(node scripts/version.mjs)
@@ -78,11 +116,21 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -q -m "Release v$next: game update" -m "Game: HighlandTactics3D ${GAME:0:7}. Engine: GameForgeJS ${ENGINE:0:7}."
+          git commit -q -m "Release v$next: game update" -m "Game: HighlandTactics3D ${GAME:0:7}. Engine: GameForgeJS ${ENGINE:0:7}. ${REASON}."
           git tag "v$next"
           git push origin HEAD:main
           git push origin "v$next"
           echo "tag=v$next" >> "$GITHUB_OUTPUT"
+      # A recorded deploy that publishes nothing new (the game was already at that commit).
+      - name: Commit the recorded deploy
+        if: steps.deploy.outputs.recorded == 'true' && steps.heads.outputs.changed != 'true'
+        run: |
+          if git diff --quiet -- server.lock.json; then echo "server.lock.json already records this deploy."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add server.lock.json
+          git commit -q -m "Record the server deploy: game $(node -p "require('./server.lock.json').game.slice(0, 7)")"
+          git push origin HEAD:main
       # Pushes made with this workflow's token start no workflows, so both are started here.
       - name: Build and publish the release, and redeploy /play
         id: dispatch
@@ -104,6 +152,12 @@ jobs:
           LOCKED_GAME: ${{ steps.heads.outputs.locked_game }}
           LOCKED_ENGINE: ${{ steps.heads.outputs.locked_engine }}
           CHANGED: ${{ steps.heads.outputs.changed }}
+          MASTER: ${{ steps.heads.outputs.master }}
+          DEPLOYED: ${{ steps.heads.outputs.deployed }}
+          HELD: ${{ steps.heads.outputs.held }}
+          GATED: ${{ steps.heads.outputs.gated }}
+          REASON: ${{ steps.heads.outputs.reason }}
+          RECORDED: ${{ steps.deploy.outcome }}
           FORCE: ${{ github.event.inputs.force }}
           TAG: ${{ steps.bump.outputs.tag }}
           HEADS: ${{ steps.heads.outcome }}
@@ -122,10 +176,14 @@ jobs:
             echo "- **Trigger:** ${GITHUB_EVENT_NAME}$([ "$FORCE" = true ] && echo ' (force)')"
             echo
             if [ -n "$GAME" ]; then
-              echo "| | Locked | Newest on master | Changed |"
+              echo "| | Locked | To publish | Changed |"
               echo "|---|---|---|---|"
               row "Game (HighlandTactics3D)" "$LOCKED_GAME" "$GAME"
               row "Engine (GameForgeJS src)" "$LOCKED_ENGINE" "$ENGINE"
+              echo
+              echo "- **Game commit:** ${REASON}"
+              echo "- **Deployed on the server (server.lock.json):** \`${DEPLOYED:0:7}\`$([ "$RECORDED" = success ] && echo ' (recorded by this run)')$([ "$GATED" = false ] && echo ' none: the gate is off, master is published')"
+              if [ "$HELD" = true ]; then echo "- **Waiting for a server deploy:** master \`${MASTER:0:7}\` changes what the server is built from; see the log of the compare step. Deploy it, or run with \`publish_game\` for a client-only change."; fi
               echo
             else
               echo "Could not read the newest game or engine commit (check the \`TOOLS_TOKEN\` secret)."
@@ -138,7 +196,8 @@ jobs:
             fi
             echo "| Step | Result |"
             echo "|---|---|"
-            echo "| Compare with game.lock.json | $(icon "$HEADS") |"
+            echo "| Record a deploy | $(icon "$RECORDED") |"
+            echo "| Compare with game.lock.json (publish gate) | $(icon "$HEADS") |"
             echo "| Bump, record, tag | $(icon "$BUMP") |"
             echo "| Start Release and Site | $(icon "$DISPATCH") |"
           } >> "$GITHUB_STEP_SUMMARY"
