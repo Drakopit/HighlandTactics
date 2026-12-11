@@ -75,7 +75,15 @@ jobs:
         run: |
           game=$(gh api "repos/Drakopit/HighlandTactics3D/commits/$DEPLOYED_GAME" --jq .sha)
           server=""
-          if [ -n "$DEPLOYED_SERVER" ]; then server=$(gh api "repos/Drakopit/Highland.Server/commits/$DEPLOYED_SERVER" --jq .sha); fi
+          # The server commit is only recorded, never checked out or published, and TOOLS_TOKEN may not reach
+          # Highland.Server: resolve it when the token can, else accept a full 40-character id as given.
+          if [ -n "$DEPLOYED_SERVER" ]; then
+            server=$(gh api "repos/Drakopit/Highland.Server/commits/$DEPLOYED_SERVER" --jq .sha 2>/dev/null) || server=""
+            if [ -z "$server" ]; then
+              if [[ "$DEPLOYED_SERVER" =~ ^[0-9a-f]{40}$ ]]; then server="$DEPLOYED_SERVER"; echo "::warning::Highland.Server is not readable with TOOLS_TOKEN; recording the server commit as given."
+              else echo "::error::deployed_server must be a full 40-character commit id when Highland.Server is not readable."; exit 1; fi
+            fi
+          fi
           node scripts/game-gate.mjs record "$game" "$server"
           echo "recorded=true" >> "$GITHUB_OUTPUT"
       - name: Compare the game and engine with game.lock.json, through the publish gate
