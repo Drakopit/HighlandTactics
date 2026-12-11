@@ -40,6 +40,22 @@ reaches players as source only.
   bumps the patch version, records the two commits, tags `vX.Y.Z`, runs the release for that tag and
   rebuilds highlandtactics.com/play from the same game commit. Run it by hand (Actions → Game sync)
   to release at once.
+- **The publish gate: the game follows the live server.** A HighlandTactics3D merge can need a
+  server deploy first (a new zone, a rule the server enforces, a protocol change), so Game sync does
+  not publish master as such. `server.lock.json` holds the game commit the last production deploy
+  built into the server, and that is the commit released and served on /play. Newer master commits
+  go out on the 30-minute schedule only when they change nothing the server image is built from
+  (HighlandTactics3D `src/`, `scenes/`, `config/resources.json`, what Highland.Server's `deploy.sh`
+  archives); anything else waits for its deploy. /play never moves back behind a published commit
+  that already contains the deployed one. The engine keeps following GameForgeJS master. The logic
+  is `scripts/game-gate.mjs` (tests: `npm run gate:test`).
+  - **After a production deploy** (Highland.Server `docs/DEPLOY-RUNBOOK.md`):
+    `gh workflow run game-sync.yml -R Drakopit/HighlandTactics -f deployed_game=$HIGHLAND_REF -f deployed_server=$SERVER_REF`
+    records it in `server.lock.json` and publishes that game commit.
+  - **A client-only change in `src/` that should not wait for a deploy:** run Game sync with
+    `publish_game=<commit>`. The commit must contain the deployed one; you vouch that the server
+    does not need it.
+  - Without `server.lock.json` the gate is off and master is published, as before.
 - **App changes in this repository** (`src-tauri`, `android`, `ios`, `capacitor.config.json`, the
   build scripts): bump the version in the same pull request. CI fails the pull request otherwise, and
   merging the bump releases it.

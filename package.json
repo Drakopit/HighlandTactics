@@ -21,8 +21,9 @@
     "site:preview": "node scripts/build-site.mjs && python3 -m http.server 8080 --directory site",
     "release:version": "node scripts/version.mjs set",
     "release:check": "node scripts/version.mjs check",
+    "gate:test": "node --test scripts/game-gate.test.mjs",
     "release": "node scripts/version.mjs release",
-    "test": "node scripts/check-site.mjs && node --test scripts/site.test.mjs && node scripts/version.mjs check && node --test launcher/launcher.test.mjs"
+    "test": "node scripts/check-site.mjs && node --test scripts/site.test.mjs && node scripts/version.mjs check && node --test launcher/launcher.test.mjs && node --test scripts/game-gate.test.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "^7.0.0",
