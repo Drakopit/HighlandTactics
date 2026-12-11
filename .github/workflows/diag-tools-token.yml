@@ -8,7 +8,7 @@ jobs:
       - name: HTTP status per repository (no secret printed)
         env: { GH_TOKEN: "${{ secrets.TOOLS_TOKEN }}" }
         run: |
-          [ -n "$GH_TOKEN" ] && echo "TOOLS_TOKEN is set (length ${#GH_TOKEN}, prefix ${GH_TOKEN:0:11})" || echo "TOOLS_TOKEN is EMPTY"
+          case "$GH_TOKEN" in "") echo "TOOLS_TOKEN is EMPTY";; github_pat_*) echo "TOOLS_TOKEN: fine-grained PAT";; ghp_*) echo "TOOLS_TOKEN: classic PAT";; *) echo "TOOLS_TOKEN: other token type";; esac
           for r in GameForgeJS.Tools HighlandTactics3D GameForgeJS.Demos Highland.Server GameForgeJS HighlandTactics; do
             code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Drakopit/$r")
             echo "Drakopit/$r -> $code"
