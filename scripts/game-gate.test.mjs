@@ -99,6 +99,14 @@ test('/play never moves back from a published commit that contains the deployed 
     assert.deepEqual([unrelated.game, unrelated.changed], [A, true]);
 });
 
+test('recording a deploy starts again from it, so a rollback rolls /play back', async () => {
+    // /play at C (contains A); the server is rolled back to A and the rollback recorded.
+    const rollback = await decide({ lock: Lock(C), server: { game: A }, recorded: true });
+    assert.deepEqual([rollback.game, rollback.changed, rollback.held], [A, true, true], 'C waits for its deploy again');
+    // The same lock on a plain scheduled run keeps C.
+    assert.equal((await decide({ lock: Lock(C), server: { game: A } })).game, C);
+});
+
 test('publish_game publishes a commit past the deploy by hand', async () => {
     const result = await decide({ lock: Lock(A), server: { game: A }, publish: D });
     assert.deepEqual([result.game, result.changed], [D, true]);

@@ -14,14 +14,15 @@
 //      so the server cannot tell the difference.
 //   4. A client-only change that does touch those paths is published by hand: game-sync with
 //      `publish_game`. That commit must contain the deployed one.
-//   5. /play never moves backwards: a commit already published (by 3 or 4) that contains the
-//      deployed one stays until something newer is allowed.
+//   5. /play does not move backwards on the schedule: a commit already published (by 3 or 4) that
+//      contains the deployed one stays until something newer is allowed. A run that records a deploy
+//      (`recorded`) starts again from the deployed commit, so recording a rollback also rolls /play back.
 //
 // The engine (GameForgeJS src) is not gated: it keeps following GameForgeJS master, as before.
 // Without server.lock.json the gate is off and master is published, as before (with a warning).
 //
 //   node scripts/game-gate.mjs                 decide (env: HEAD_GAME, HEAD_ENGINE, FORCE, PUBLISH_GAME,
-//                                              GH_TOKEN); prints the decision and appends it to GITHUB_OUTPUT
+//                                              RECORDED, GH_TOKEN); prints the decision and appends it to GITHUB_OUTPUT
 //   node scripts/game-gate.mjs record GAME [SERVER]   write server.lock.json (full commit SHAs)
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -49,10 +50,10 @@ export const CompareFileLimit = 300;
  * `{ status: 'ahead' | 'behind' | 'identical' | 'diverged', files: [{ filename, previous_filename? }] }`.
  *
  * @param {{ lock: { game: string, engine: string }, server: { game: string } | null, heads: { game: string, engine: string },
- *           force?: boolean, publish?: string | null, compare: (base: string, head: string) => Promise<{ status: string, files?: object[] }> }} input
+ *           force?: boolean, publish?: string | null, recorded?: boolean, compare: (base: string, head: string) => Promise<{ status: string, files?: object[] }> }} input
  * @returns {Promise<{ game: string, engine: string, changed: boolean, held: boolean, gated: boolean, reason: string, blockers: string[] }>}
  */
-export async function Decide({ lock, server, heads, force = false, publish = null, compare }) {
+export async function Decide({ lock, server, heads, force = false, publish = null, recorded = false, compare }) {
     const engine = heads.engine;
     const finish = (game, reason, extra = {}) => ({
         game, engine, reason, held: false, gated: true, blockers: [],
@@ -78,7 +79,7 @@ export async function Decide({ lock, server, heads, force = false, publish = nul
     // 2 and 5: the deployed commit, or what is already published when that contains it.
     let base = deployed;
     let reason = `the deployed game commit ${deployed.slice(0, 7)}`;
-    if (lock.game && lock.game !== deployed && (await compare(deployed, lock.game)).status === 'ahead') {
+    if (!recorded && lock.game && lock.game !== deployed && (await compare(deployed, lock.game)).status === 'ahead') {
         base = lock.game;
         reason = `already published ${lock.game.slice(0, 7)} (contains the deployed ${deployed.slice(0, 7)})`;
     }
@@ -125,13 +126,13 @@ async function Main(args) {
     }
     const lockFile = JSON.parse(readFileSync(path.join(root, 'game.lock.json'), 'utf8'));
     const lock = { game: lockFile.game ?? lockFile.demos, engine: lockFile.engine };
-    const { HEAD_GAME, HEAD_ENGINE, FORCE, PUBLISH_GAME } = process.env;
+    const { HEAD_GAME, HEAD_ENGINE, FORCE, PUBLISH_GAME, RECORDED } = process.env;
     if (!Sha.test(HEAD_GAME ?? '') || !Sha.test(HEAD_ENGINE ?? '')) throw new Error('HEAD_GAME and HEAD_ENGINE must be full commit SHAs.');
     if (PUBLISH_GAME && !Sha.test(PUBLISH_GAME)) throw new Error('PUBLISH_GAME must be a full commit SHA.');
     const server = ReadServerLock();
     const decision = await Decide({
         lock, server, heads: { game: HEAD_GAME, engine: HEAD_ENGINE },
-        force: FORCE === 'true', publish: PUBLISH_GAME || null, compare: async (base, head) => GitHubCompare(base, head),
+        force: FORCE === 'true', publish: PUBLISH_GAME || null, recorded: RECORDED === 'true', compare: async (base, head) => GitHubCompare(base, head),
     });
     if (!decision.gated) console.log('::warning::server.lock.json is missing: publishing HighlandTactics3D master without checking the server.');
     console.log(`game ${lock.game} -> ${decision.game} (${decision.reason}); engine ${lock.engine} -> ${decision.engine}; release: ${decision.changed}`);

@@ -84,6 +84,7 @@ jobs:
           GH_TOKEN: ${{ secrets.TOOLS_TOKEN }}
           FORCE: ${{ github.event.inputs.force }}
           PUBLISH: ${{ github.event.inputs.publish_game }}
+          RECORDED: ${{ steps.deploy.outputs.recorded }}
         run: |
           game=$(gh api 'repos/Drakopit/HighlandTactics3D/commits?sha=master&per_page=1' --jq '.[0].sha')
           engine=$(gh api 'repos/Drakopit/GameForgeJS/commits?sha=master&path=src&per_page=1' --jq '.[0].sha')

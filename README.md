@@ -46,8 +46,9 @@ reaches players as source only.
   built into the server, and that is the commit released and served on /play. Newer master commits
   go out on the 30-minute schedule only when they change nothing the server image is built from
   (HighlandTactics3D `src/`, `scenes/`, `config/resources.json`, what Highland.Server's `deploy.sh`
-  archives); anything else waits for its deploy. /play never moves back behind a published commit
-  that already contains the deployed one. The engine keeps following GameForgeJS master. The logic
+  archives); anything else waits for its deploy. Scheduled runs never move /play back behind a
+  published commit that already contains the deployed one; recording a deploy (or a rollback) starts
+  again from the deployed commit. The engine keeps following GameForgeJS master. The logic
   is `scripts/game-gate.mjs` (tests: `npm run gate:test`).
   - **After a production deploy** (Highland.Server `docs/DEPLOY-RUNBOOK.md`):
     `gh workflow run game-sync.yml -R Drakopit/HighlandTactics -f deployed_game=$HIGHLAND_REF -f deployed_server=$SERVER_REF`
