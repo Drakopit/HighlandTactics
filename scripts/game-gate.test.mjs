@@ -104,7 +104,7 @@ test('recording a deploy starts again from it, so a rollback rolls /play back', 
     const rollback = await decide({ lock: Lock(C), server: { game: A }, recorded: true });
     assert.deepEqual([rollback.game, rollback.changed, rollback.held], [A, true, true], 'C waits for its deploy again');
     // The same lock on a plain scheduled run keeps C.
-    assert.equal((await decide({ lock: Lock(C), server: { game: A } })).game, C);
+    assert.equal((await decide({ lock: Lock(C), server: { game: A }, heads: { game: C, engine: ENGINE } })).game, C);
 });
 
 test('publish_game publishes a commit past the deploy by hand', async () => {
